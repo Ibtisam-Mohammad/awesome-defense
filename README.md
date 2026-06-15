@@ -370,6 +370,9 @@
 - [Gqrx](https://github.com/gqrx-sdr/gqrx) - SDR receiver powered by GNU Radio and Qt. `OSS`
 - [SDR++](https://github.com/AlexandreRouma/SDRPlusPlus) - Cross-platform SDR receiver software. `OSS`
 - [OpenWebRX+](https://github.com/0xAF/openwebrxplus) - Web-based, multi-user SDR receiver software. `OSS` `Fork`
+- [rtl_433](https://github.com/merbanan/rtl_433) - SDR decoder for radio transmissions from ISM-band sensors, weather stations, utility meters, and related low-power devices. `OSS` `Active`
+- [dumpvdl2](https://github.com/szpajder/dumpvdl2) - VDL Mode 2 message decoder and protocol analyzer for aviation datalink monitoring with SDR receivers. `OSS` `Active`
+- [tezuka_fw](https://github.com/F5OEO/tezuka_fw) - Firmware builder for Zynq/AD9363 and PlutoSDR-class software-defined radio platforms. `OSS` `Active`
 - [QSpectrumAnalyzer](https://github.com/xmikos/qspectrumanalyzer) - Historical SDR spectrum analyzer for rtl-sdr, HackRF, Airspy, LimeSDR, SDRplay, USRP, and SoapySDR backends. `OSS` `Archive`
 - [RFAnalyzer](https://github.com/demantz/RFAnalyzer) - Android SDR spectrum analysis app. `OSS`
 - [SigMF](https://github.com/sigmf/SigMF) - Metadata standard and tooling for recorded signal datasets. `OSS` `Standard`
@@ -716,6 +719,7 @@
 
 - [dump1090](https://github.com/antirez/dump1090) - Mode S / ADS-B decoder for RTL-SDR devices. `OSS`
 - [readsb](https://github.com/wiedehopf/readsb) - ADS-B decoder derived from dump1090-fa. `Source-available`
+- [stream1090](https://github.com/mgrone/stream1090) - Mode S demodulator using CRC-based framing for ADS-B receiver pipelines. `OSS` `Active`
 - [tar1090](https://github.com/wiedehopf/tar1090) - Web interface for aircraft tracking with readsb/dump1090-style backends. `Source-available`
 - [Stratux](https://github.com/b3nn0/stratux) - Open-source DIY ADS-B and flight-data system for aviation situational awareness. `OSS` `HW`
 - [pyModeS](https://github.com/junzis/pyModeS) - Python decoder for Mode-S and ADS-B messages. `OSS`
