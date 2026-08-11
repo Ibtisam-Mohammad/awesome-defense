@@ -630,7 +630,6 @@
 - [OpenSpace](https://github.com/OpenSpace/OpenSpace) - Open-source interactive data visualization software for space and Earth science. `Source-available`
 - [WorldWind Java](https://github.com/NASAWorldWind/WorldWindJava) - NASA virtual globe SDK for geospatial visualization. `Source-available` `Archive`
 - [StarPerf](https://github.com/SpaceNetLab/StarPerf_Simulator) - Performance simulation platform for large satellite constellations, dynamic inter-satellite links, latency, and coverage analysis. `Source-available` `Active`
-- [OpenGlobus](https://github.com/openglobus/openglobus) - Open-source TypeScript/WebGL library for high-precision, real-time 3D globe and map visualization with terrain, imagery, vector data, and 3D objects. `OSS`
 
 ## Video, Telemetry Links, And Payload Streaming
 
@@ -655,6 +654,7 @@
 - [OpenDroneMap](https://github.com/OpenDroneMap/ODM) - Command-line toolkit for drone imagery processing and reconstruction. `OSS`
 - [WebODM](https://github.com/OpenDroneMap/WebODM) - Web interface for processing aerial imagery. `OSS`
 - [DroneDB](https://github.com/DroneDB/DroneDB) - Open-source platform for geospatial data storage, visualization, and sharing. `OSS`
+- [OpenGlobus](https://github.com/openglobus/openglobus) - Open-source TypeScript/WebGL library for high-precision, real-time 3D globe and map visualization with terrain, imagery, vector data, and 3D objects. `OSS`
 - [GeoQ](https://github.com/ngageoint/geoq) - Historical NGA tasking and workflow platform for geographic event response. `OSS` `Archive`
 - [Hootenanny](https://github.com/ngageoint/hootenanny) - Geospatial conflation and data translation tools. `OSS`
 - [GeoPackage JS](https://github.com/ngageoint/geopackage-js) - JavaScript GeoPackage library. `OSS`

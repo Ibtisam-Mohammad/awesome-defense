@@ -8,9 +8,9 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ## Summary
 
-- Resource entries: 607
-- Unique literal resource URLs: 475
-- Unique canonical resource URLs: 475
+- Resource entries: 608
+- Unique literal resource URLs: 476
+- Unique canonical resource URLs: 476
 - Duplicate URL groups: 97
 - Duplicate display-name groups with different URLs: 0
 
@@ -18,7 +18,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/USNavalResearchLaboratory/TrackerComponentLibrary`
 
-- `ADS-B And Air Tracking` line 728: Tracker Component Library
+- `ADS-B And Air Tracking` line 729: Tracker Component Library
 - `AI-Assisted Drone Detection And Sensor Fusion` line 465: Tracker Component Library
 - `Air Picture, C2, And Sensor Analysis` line 492: Tracker Component Library
 - `Autonomous Perception, Tracking, And Guidance` line 304: Tracker Component Library
@@ -38,13 +38,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 - `Air Picture, C2, And Sensor Analysis` line 491: Stone Soup
 - `Autonomous Perception, Tracking, And Guidance` line 303: Stone Soup
 - `Counter-UAS Detection Infrastructure` line 459: Stone Soup
-- `Training And Simulation Interoperability` line 738: Stone Soup
+- `Training And Simulation Interoperability` line 739: Stone Soup
 
 ### `https://github.com/ArduPilot/ardupilot`
 
 - `Drone And UxV Autopilots` line 131: ArduPilot
-- `Ground, Surface, And Underwater Robotics` line 765: ArduPilot Rover And Sub
-- `Maritime USVs And Naval Drone Operations` line 794: ArduPilot Rover And Sub
+- `Ground, Surface, And Underwater Robotics` line 766: ArduPilot Rover And Sub
+- `Maritime USVs And Naval Drone Operations` line 795: ArduPilot Rover And Sub
 - `Start Here` line 79: ArduPilot
 
 ### `https://github.com/OpenHD/OpenHD`
@@ -64,7 +64,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/mavlink/qgroundcontrol`
 
 - `Ground Control And MAVLink` line 200: QGroundControl
-- `Maritime USVs And Naval Drone Operations` line 795: QGroundControl
+- `Maritime USVs And Naval Drone Operations` line 796: QGroundControl
 - `Mission Planning, Survey, And Photogrammetry Workflows` line 228: QGroundControl
 - `Start Here` line 81: QGroundControl
 
@@ -73,13 +73,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 - `Air Picture, C2, And Sensor Analysis` line 483: Open-DIS
 - `Defence Engagement Simulation And C2` line 350: Open-DIS
 - `Start Here` line 84: Open-DIS
-- `Training And Simulation Interoperability` line 732: Open-DIS
+- `Training And Simulation Interoperability` line 733: Open-DIS
 
 ### `https://github.com/DroneDetectionThesis/Drone-detection-dataset`
 
 - `Counter-UAS Detection And Tracking` line 441: Drone Detection Dataset
 - `Counter-UAS Detection Infrastructure` line 452: Drone Detection Dataset
-- `Research Datasets` line 824: Drone-detection-dataset
+- `Research Datasets` line 825: Drone-detection-dataset
 
 ### `https://github.com/ExpressLRS/ExpressLRS`
 
@@ -97,7 +97,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `Air Picture, C2, And Sensor Analysis` line 484: OpenC2SIM
 - `Defence Engagement Simulation And C2` line 351: OpenC2SIM
-- `Training And Simulation Interoperability` line 733: OpenC2SIM
+- `Training And Simulation Interoperability` line 734: OpenC2SIM
 
 ### `https://github.com/OpenDroneMap/ODM`
 
@@ -121,7 +121,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `AI-Assisted Drone Detection And Sensor Fusion` line 466: SAPIENT Proto Files
 - `Counter-UAS Detection Infrastructure` line 456: SAPIENT Proto Files
-- `Training And Simulation Interoperability` line 739: SAPIENT Proto Files
+- `Training And Simulation Interoperability` line 740: SAPIENT Proto Files
 
 ### `https://github.com/hmakelin/gisnav`
 
@@ -133,12 +133,12 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `Battlefield C2, Drone Tasking, And Shared Air Picture` line 567: ws_uspace_control_room
 - `Drone Coordination, Deconfliction, And Detect-And-Avoid` line 333: ws_uspace_control_room
-- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 755: ws_uspace_control_room
+- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 756: ws_uspace_control_room
 
 ### `https://github.com/mavlink/mavlink`
 
 - `Drone Payloads And Payload Integration` line 188: MAVLink
-- `Maritime USVs And Naval Drone Operations` line 796: MAVLink
+- `Maritime USVs And Naval Drone Operations` line 797: MAVLink
 - `Resilient Links, Mesh, And GNSS-Denied Navigation` line 592: MAVLink
 
 ### `https://github.com/mavlink/mavros`
@@ -157,7 +157,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `Counter-UAS Detection And Tracking` line 437: MMAUD
 - `Counter-UAS Detection Infrastructure` line 455: MMAUD
-- `Research Datasets` line 822: MMAUD
+- `Research Datasets` line 823: MMAUD
 
 ### `https://github.com/syncpoint/ODINv2`
 
@@ -179,12 +179,12 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/AF-GRILL/DISPluginForUnity`
 
 - `Defence Engagement Simulation And C2` line 355: DISPluginForUnity
-- `Training And Simulation Interoperability` line 735: DISPluginForUnity
+- `Training And Simulation Interoperability` line 736: DISPluginForUnity
 
 ### `https://github.com/AF-GRILL/DISPluginForUnreal`
 
 - `Defence Engagement Simulation And C2` line 354: DISPluginForUnreal
-- `Training And Simulation Interoperability` line 734: DISPluginForUnreal
+- `Training And Simulation Interoperability` line 735: DISPluginForUnreal
 
 ### `https://github.com/Airspace-Encounter-Models`
 
@@ -208,13 +208,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/Ben93kie/SeaDronesSee`
 
-- `Emergency Response, Search And Rescue, And Disaster Mapping` line 703: SeaDronesSee
-- `Maritime USVs And Naval Drone Operations` line 805: SeaDronesSee
+- `Emergency Response, Search And Rescue, And Disaster Mapping` line 704: SeaDronesSee
+- `Maritime USVs And Naval Drone Operations` line 806: SeaDronesSee
 
 ### `https://github.com/DIUx-xView/xView2_baseline`
 
 - `Camouflage Detection And Remote-Sensing Tooling` line 519: xView2 Baseline
-- `Critical Infrastructure Protection And Damage Assessment` line 684: xView2 Baseline
+- `Critical Infrastructure Protection And Damage Assessment` line 685: xView2 Baseline
 
 ### `https://github.com/Fields2Cover/Fields2Cover`
 
@@ -224,7 +224,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/HwangBo94/Anti-UAV410`
 
 - `Counter-UAS Detection Infrastructure` line 454: Anti-UAV410
-- `Research Datasets` line 821: Anti-UAV410
+- `Research Datasets` line 822: Anti-UAV410
 
 ### `https://github.com/JacopoPan/aerial-autonomy-stack`
 
@@ -284,12 +284,12 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/VisDrone/VisDrone-Dataset`
 
 - `Autonomous Perception, Tracking, And Guidance` line 299: VisDrone Dataset
-- `Research Datasets` line 823: VisDrone Dataset
+- `Research Datasets` line 824: VisDrone Dataset
 
 ### `https://github.com/aau-cns/Ardupilot_Multiagent_Simulation`
 
 - `Drone Coordination, Deconfliction, And Detect-And-Avoid` line 331: Ardupilot Multiagent Simulation
-- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 754: ArduPilot Multiagent Simulation
+- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 755: ArduPilot Multiagent Simulation
 
 ### `https://github.com/arall/sigint`
 
@@ -298,8 +298,8 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/azavea/raster-vision`
 
-- `Critical Infrastructure Protection And Damage Assessment` line 689: Raster Vision
-- `Geospatial Intelligence, Mapping, And Imagery` line 665: Raster Vision
+- `Critical Infrastructure Protection And Damage Assessment` line 690: Raster Vision
+- `Geospatial Intelligence, Mapping, And Imagery` line 666: Raster Vision
 
 ### `https://github.com/batear-io/batear`
 
@@ -349,7 +349,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/dstl/SAPIENT-Middleware-and-Test-Harness`
 
 - `Counter-UAS Detection Infrastructure` line 458: SAPIENT Middleware And Test Harness
-- `Training And Simulation Interoperability` line 740: SAPIENT Middleware And Test Harness
+- `Training And Simulation Interoperability` line 741: SAPIENT Middleware And Test Harness
 
 ### `https://github.com/gnss-sdr/gnss-sdr`
 
@@ -363,7 +363,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/hotosm/openaerialmap`
 
-- `Emergency Response, Search And Rescue, And Disaster Mapping` line 709: OpenAerialMap
+- `Emergency Response, Search And Rescue, And Disaster Mapping` line 710: OpenAerialMap
 - `Mission Planning, Survey, And Photogrammetry Workflows` line 242: OpenAerialMap
 
 ### `https://github.com/interuss/dss`
@@ -398,8 +398,8 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/microsoft/torchgeo`
 
-- `Critical Infrastructure Protection And Damage Assessment` line 688: TorchGeo
-- `Geospatial Intelligence, Mapping, And Imagery` line 664: TorchGeo
+- `Critical Infrastructure Protection And Damage Assessment` line 689: TorchGeo
+- `Geospatial Intelligence, Mapping, And Imagery` line 665: TorchGeo
 
 ### `https://github.com/missioncommand/mil-sym-ts`
 
@@ -413,13 +413,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/nasa-jpl/open-source-rover`
 
-- `Ground, Surface, And Underwater Robotics` line 764: NASA Open Source Rover
-- `UGV Logistics, CASEVAC, And Ground Robotics` line 770: Open Source Rover
+- `Ground, Surface, And Underwater Robotics` line 765: NASA Open Source Rover
+- `UGV Logistics, CASEVAC, And Ground Robotics` line 771: Open Source Rover
 
 ### `https://github.com/ngageoint/mage-server`
 
 - `Battlefield C2, Drone Tasking, And Shared Air Picture` line 570: MAGE Server
-- `Geospatial Intelligence, Mapping, And Imagery` line 660: MAGE Server
+- `Geospatial Intelligence, Mapping, And Imagery` line 661: MAGE Server
 
 ### `https://github.com/opendroneid/opendroneid-core-c`
 
@@ -458,8 +458,8 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/pfeinsper/drone-swarm-search`
 
-- `Emergency Response, Search And Rescue, And Disaster Mapping` line 705: Drone Swarm Search Environment
-- `Maritime USVs And Naval Drone Operations` line 806: Drone Swarm Search Environment
+- `Emergency Response, Search And Rescue, And Disaster Mapping` line 706: Drone Swarm Search Environment
+- `Maritime USVs And Naval Drone Operations` line 807: Drone Swarm Search Environment
 
 ### `https://github.com/pixhawk/Pixhawk-Standards`
 
@@ -479,7 +479,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/ros-navigation/navigation2`
 
 - `Guidance, Navigation, And Path Planning` line 259: Navigation2
-- `UGV Logistics, CASEVAC, And Ground Robotics` line 773: Navigation2
+- `UGV Logistics, CASEVAC, And Ground Robotics` line 774: Navigation2
 
 ### `https://github.com/rpng/MINS`
 
@@ -494,7 +494,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/snstac/aiscot`
 
 - `Battlefield C2, Drone Tasking, And Shared Air Picture` line 558: aiscot
-- `Maritime USVs And Naval Drone Operations` line 807: aiscot
+- `Maritime USVs And Naval Drone Operations` line 808: aiscot
 
 ### `https://github.com/snstac/pytak`
 
@@ -534,7 +534,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/xwmaxwma/rschange`
 
 - `Camouflage Detection And Remote-Sensing Tooling` line 521: rschange
-- `Critical Infrastructure Protection And Damage Assessment` line 686: rschange
+- `Critical Infrastructure Protection And Damage Assessment` line 687: rschange
 
 ## Duplicate Display Names
 
