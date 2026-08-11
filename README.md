@@ -656,6 +656,7 @@
 - [OpenDroneMap](https://github.com/OpenDroneMap/ODM) - Command-line toolkit for drone imagery processing and reconstruction. `OSS`
 - [WebODM](https://github.com/OpenDroneMap/WebODM) - Web interface for processing aerial imagery. `OSS`
 - [DroneDB](https://github.com/DroneDB/DroneDB) - Open-source platform for geospatial data storage, visualization, and sharing. `OSS`
+- [OpenGlobus](https://github.com/openglobus/openglobus) - Open-source TypeScript/WebGL library for high-precision, real-time 3D globe and map visualization with terrain, imagery, vector data, and 3D objects. `OSS`
 - [CloudCompare](https://github.com/CloudCompare/CloudCompare) - Open-source desktop software for inspecting, processing, registering, and comparing large 3D point clouds and meshes. `OSS`
 - [PDAL](https://github.com/PDAL/PDAL) - Open-source point-cloud processing framework for translating, filtering, classifying, and converting LiDAR and photogrammetric data. `OSS` `Active`
 - [PDAL Wrench](https://github.com/PDAL/wrench) - Command-line point-cloud toolkit for classification, noise filtering, tiling, raster generation, comparison, and virtual point-cloud workflows. `OSS` `Active`
