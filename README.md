@@ -220,6 +220,7 @@
 - [pymavlink](https://github.com/ArduPilot/pymavlink) - Python MAVLink interface and utilities, including log-dump and message tooling. `Source-available` `Active`
 - [px4tools](https://github.com/dronecrew/px4tools) - Python and notebook-based PX4 flight-data plotting, system identification, and control-analysis tools. `OSS` `Archive`
 - [Open DroneLog](https://github.com/arpanghosh8453/open-dronelog) - Local-first DJI and Litchi flight-log analytics dashboard. `OSS`
+- [DJI Drone Metadata Embedder](https://github.com/CallMarcus/dji-drone-metadata-embedder) - Local toolkit for converting, mapping, embedding, and validating DJI video, photo, and SRT telemetry metadata. `OSS`
 - [UAV Insight Toolkit](https://github.com/Tartistbz/UAV-Insight-Toolkit) - Python telemetry-analysis dashboard for PX4 and ArduPilot logs with vibration, PID, optical-flow, and 3D trajectory review. `OSS`
 - [TiPlot](https://github.com/tilak-io/tiplot) - An open-source 3D and 2D flight log visualization dashboard that supports PX4 (.ulg), ArduPilot (.BIN), QGroundControl (.tlog), and DJI (.DAT) formats. `OSS`
 
@@ -230,6 +231,7 @@
 - [DroneRoute](https://github.com/fcsonline/droneroute) - Open-source DJI mission planner with 3D map planning, obstacle-zone modeling, templates, sharing, and KMZ export. `OSS`
 - [GeoFlight Planner](https://github.com/OpenGeoOne/qgis-drone-flight-planner) - QGIS plugin for terrain-following photogrammetry, vertical inspections, circular paths, and Litchi-compatible outputs. `OSS`
 - [uavRmp](https://github.com/gisma/uavRmp) - R-based UAV mission-planning package for surveys, battery-aware chunking, and Pixhawk/Litchi workflows. `OSS`
+- [RTKLIB](https://github.com/tomojitakasu/RTKLIB) - Open-source GNSS positioning suite for RINEX conversion and real-time or post-processed RTK/PPK survey workflows. `OSS`
 - [tmplanner](https://github.com/ethz-asl/tmplanner) - Real-time informative motion-planning framework for UAV-based terrain monitoring. `Source-available` `Archive`
 - [Fields2Cover](https://github.com/Fields2Cover/Fields2Cover) - Coverage path-planning library for robotic survey, agriculture, and area-coverage missions. `OSS`
 - [OpenDroneMap](https://github.com/OpenDroneMap/ODM) - Command-line toolkit for turning aerial images into maps, point clouds, 3D models, and DEMs. `OSS`
@@ -655,6 +657,10 @@
 - [WebODM](https://github.com/OpenDroneMap/WebODM) - Web interface for processing aerial imagery. `OSS`
 - [DroneDB](https://github.com/DroneDB/DroneDB) - Open-source platform for geospatial data storage, visualization, and sharing. `OSS`
 - [OpenGlobus](https://github.com/openglobus/openglobus) - Open-source TypeScript/WebGL library for high-precision, real-time 3D globe and map visualization with terrain, imagery, vector data, and 3D objects. `OSS`
+- [CloudCompare](https://github.com/CloudCompare/CloudCompare) - Open-source desktop software for inspecting, processing, registering, and comparing large 3D point clouds and meshes. `OSS`
+- [PDAL](https://github.com/PDAL/PDAL) - Open-source point-cloud processing framework for translating, filtering, classifying, and converting LiDAR and photogrammetric data. `OSS` `Active`
+- [PDAL Wrench](https://github.com/PDAL/wrench) - Command-line point-cloud toolkit for classification, noise filtering, tiling, raster generation, comparison, and virtual point-cloud workflows. `OSS` `Active`
+- [Potree](https://github.com/potree/potree) - Open-source WebGL viewer for publishing and interacting with large LiDAR and photogrammetric point clouds in a browser. `OSS`
 - [GeoQ](https://github.com/ngageoint/geoq) - Historical NGA tasking and workflow platform for geographic event response. `OSS` `Archive`
 - [Hootenanny](https://github.com/ngageoint/hootenanny) - Geospatial conflation and data translation tools. `OSS`
 - [GeoPackage JS](https://github.com/ngageoint/geopackage-js) - JavaScript GeoPackage library. `OSS`
