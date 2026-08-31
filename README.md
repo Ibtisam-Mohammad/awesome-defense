@@ -49,6 +49,8 @@
 - [Geospatial Intelligence, Mapping, And Imagery](#geospatial-intelligence-mapping-and-imagery)
 - [Critical Infrastructure Protection And Damage Assessment](#critical-infrastructure-protection-and-damage-assessment)
 - [Emergency Response, Search And Rescue, And Disaster Mapping](#emergency-response-search-and-rescue-and-disaster-mapping)
+- [CBRN, Hazard Modeling, And Environmental Monitoring](#cbrn-hazard-modeling-and-environmental-monitoring)
+- [Field Medical And Health Logistics](#field-medical-and-health-logistics)
 - [ADS-B And Air Tracking](#ads-b-and-air-tracking)
 - [Training And Simulation Interoperability](#training-and-simulation-interoperability)
 - [High-Fidelity Simulation, Digital Twins, And Synthetic Data](#high-fidelity-simulation-digital-twins-and-synthetic-data)
@@ -245,6 +247,7 @@
 
 ## Autonomy, Robotics, And Simulation
 
+- [MRS UAV System](https://github.com/ctu-mrs/mrs_uav_system) - Field-tested multi-UAV flight stack for control, estimation, mapping, planning, and decentralized operations, deployed in the DARPA Subterranean Challenge. `OSS` `Active`
 - [aerial-autonomy-stack](https://github.com/JacopoPan/aerial-autonomy-stack) - ROS2 stack for simulating and deploying perception-based PX4/ArduPilot drone swarms with YOLO, LiDAR, and Jetson support. `OSS` `Active`
 - [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones) - PyBullet Gymnasium environments for single and multi-agent quadcopter control. `OSS`
 - [DiffPhysDrone](https://github.com/HenryHuYu/DiffPhysDrone) - Research code for learning vision-based agile quadrotor flight with differentiable physics. `Source-available`
@@ -582,6 +585,7 @@
 - [LoRaMesher](https://github.com/LoRaMesher/LoRaMesher) - Distributed mesh communication library for LoRa devices. `OSS`
 - [MeshCore](https://github.com/meshcore-dev/MeshCore) - A multi-platform, open-source C++ library and system designed for secure, text-based communications over LoRa radio hardware. It features lightweight hybrid routing, self-healing mesh behavior, and offline capabilities for disaster response. `OSS` `Active`
 - [dson](https://github.com/helsing-ai/dson) - A space-efficient Rust crate implementing delta-based Conflict-Free Replicated Data Types (CRDT) for JSON-like data. It was developed by defense startup Helsing to enable robust state synchronization over unstable networks. `OSS` `Active` `Dual-use`
+- [AREDN Firmware](https://github.com/aredn/aredn) - OpenWrt-based firmware for rapidly deployable, long-range IP mesh networks used in emergency communications. `OSS` `Active`
 
 ## Resilient Links, Mesh, And GNSS-Denied Navigation
 
@@ -616,6 +620,9 @@
 
 ## Space, Satellite Communications, And ISR
 
+- [NanoSat MO Framework](https://github.com/esa/nanosat-mo-framework) - ESA end-to-end small-satellite software framework and SDK covering onboard applications, ground services, and simulation; flown on OPS-SAT. `OSS` `Active`
+- [Yamcs](https://github.com/yamcs/yamcs) - Mission-control framework for telemetry, commanding, archiving, alarms, procedures, and CCSDS links, used by ESA, NASA, DLR, and other operators. `OSS` `Active`
+- [NASA Open MCT](https://github.com/nasa/openmct) - Web-based mission-data visualization framework used across NASA spacecraft and rover missions, including Mars 2020 and Landsat 9. `OSS` `Active`
 - [SatDump](https://github.com/SatDump/SatDump) - Generic satellite data processing, decoding, and live reception software. `OSS`
 - [SatNOGS Client](https://gitlab.com/librespacefoundation/satnogs/satnogs-client) - Libre Space Foundation open-source satellite ground-station client. `OSS`
 - [SatNOGS Network](https://gitlab.com/librespacefoundation/satnogs/satnogs-network) - Open network for scheduling and sharing satellite ground-station observations. `OSS`
@@ -722,6 +729,17 @@
 - [fire-rs-saop](https://github.com/laas/fire-rs-saop) - Historical situation assessment and observation-planning tools for wildfire monitoring with UAV fleets. `OSS` `Archive`
 - [OpenDrift Leeway WebGUI](https://github.com/digitalfabrik/opendrift-leeway-webgui) - Experimental web interface for OpenDrift leeway simulations in search-and-rescue operations. `OSS`
 
+## CBRN, Hazard Modeling, And Environmental Monitoring
+
+- [Safecast bGeigieZen](https://github.com/Safecast/bGeigieZen) - Open-source, GPS-enabled radiation-monitor hardware and firmware for field survey, logging, mapping, and Safecast data upload. `OSS` `HW` `Active`
+- [NOAA HYSPLIT](https://www.ready.noaa.gov/HYSPLIT.php) - Official hub for the operational atmospheric transport and dispersion model, public runs, downloads, documentation, and emergency-response training. `Index` `Dual-use`
+
+## Field Medical And Health Logistics
+
+- [OpenLMIS Reference Distribution](https://github.com/OpenLMIS/openlmis-ref-distro) - Authoritative deployable distribution of the health-commodity logistics platform used across more than 10,000 facilities in eight African geographies. `OSS` `Active`
+- [Bahmni](https://github.com/Bahmni) - Repository hub for the offline-capable electronic medical-record and hospital-management system deployed at more than 500 sites across over 50 countries. `Index` `Active`
+- [Glia Tourniquet](https://github.com/GliaX/tourniquet) - Open-source, field-deployed tourniquet design and test documentation for local production where medical supply chains are constrained. `OSS` `HW` `Active`
+
 ## ADS-B And Air Tracking
 
 - [dump1090](https://github.com/antirez/dump1090) - Mode S / ADS-B decoder for RTL-SDR devices. `OSS`
@@ -794,6 +812,7 @@
 
 ## Maritime USVs And Naval Drone Operations
 
+- [OpenCPN](https://github.com/OpenCPN/OpenCPN) - Open-source marine chartplotter and navigation system with electronic charts, GPS, AIS tracking, routing, alarms, and plugin support. `OSS` `Active`
 - [MOOS-IvP](https://github.com/moos-ivp/moos-ivp) - Open-source autonomy modules for robotic platforms, especially autonomous marine vehicles. `Source-available`
 - [Virtual RobotX](https://github.com/osrf/vrx) - Gazebo and ROS2 simulation environment for uncrewed surface vehicle autonomy and RobotX-style tasks. `OSS` `Active`
 - [BlueOS](https://github.com/bluerobotics/BlueOS) - Open-source onboard platform for ROV, USV, and robotic-system operation, development, and expansion. `Source-available`
@@ -815,6 +834,7 @@
 
 ## Mine Action, EOD, And Humanitarian Demining
 
+- [UN SaferGuard IATG](https://unsaferguard.org/) - UN standards and implementation toolkit for safe and secure conventional-ammunition lifecycle and stockpile management. `Standard`
 - [MineInsight](https://github.com/mariomlz99/MineInsight) - Multi-sensor, multi-spectral dataset for humanitarian demining robotics in off-road environments. `Dataset`
 - [MineInsight Paper](https://arxiv.org/abs/2506.04842) - Paper describing the MineInsight UGV and robotic-arm demining dataset. `Paper` `Dataset`
 - [SULAND Dataset](https://github.com/miccunifi/SULAND-Dataset) - Surface landmine detection dataset for optical-imaging research. `Dataset`
