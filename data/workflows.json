@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "evidenceTypes": {
+    "direct": {
+      "label": "Directly documented",
+      "description": "The cited primary source directly supports the capability, output, or handoff shown."
+    },
+    "cross-source": {
+      "label": "Cross-source, format-backed",
+      "description": "Separate primary sources support the producer and consumer sides of a file handoff. Native integration is not claimed."
+    }
+  },
+  "sources": [
+    {
+      "id": "qgc-survey-v5-1",
+      "title": "Survey (Plan Pattern)",
+      "publisher": "QGroundControl",
+      "type": "official-documentation",
+      "url": "https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/plan_view/pattern_survey.html",
+      "accessed": "2026-08-31",
+      "supports": [
+        "QGroundControl can create a polygonal survey grid and configure camera settings for geotagged imagery.",
+        "Terrain variation can change effective image overlap and flight clearance when a survey is planned against flat ground."
+      ]
+    },
+    {
+      "id": "odm-image-geolocation-3-6",
+      "title": "Image Geolocation Files",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "url": "https://docs.opendronemap.org/geo/",
+      "accessed": "2026-08-31",
+      "supports": [
+        "OpenDroneMap uses GPS information embedded in images when available.",
+        "OpenDroneMap accepts an image geolocation file when embedded GPS information is unavailable or should be overridden."
+      ]
+    },
+    {
+      "id": "odm-readme-quickstart",
+      "title": "ODM README: Quickstart and Viewing Results",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "url": "https://github.com/OpenDroneMap/ODM#quickstart",
+      "accessed": "2026-08-31",
+      "supports": [
+        "ODM documents JPEG, TIFF, and DNG files as supported image inputs in its quickstart.",
+        "ODM identifies QGIS as a viewer for its generated GeoTIFF orthophoto."
+      ]
+    },
+    {
+      "id": "odm-outputs-3-6",
+      "title": "OpenDroneMap Outputs",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "url": "https://docs.opendronemap.org/outputs/",
+      "accessed": "2026-08-31",
+      "supports": [
+        "OpenDroneMap produces a GeoTIFF orthophoto and georeferenced point-cloud outputs.",
+        "The documented OpenDroneMap orthophoto can be used in QGIS as a raster layer.",
+        "DTM and DSM outputs are optional and require their corresponding processing options."
+      ]
+    },
+    {
+      "id": "odm-map-accuracy-3-6",
+      "title": "High Precision Workflows: Map Accuracy",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "url": "https://docs.opendronemap.org/map-accuracy/",
+      "accessed": "2026-08-31",
+      "supports": [
+        "Relative and absolute accuracy are different properties of a reconstruction.",
+        "Accuracy requirements and suitable control methods depend on the project."
+      ]
+    },
+    {
+      "id": "qgis-supported-data-3-44",
+      "title": "Exploring Data Formats and Fields",
+      "publisher": "QGIS",
+      "type": "official-documentation",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/supported_data.html",
+      "accessed": "2026-08-31",
+      "supports": [
+        "QGIS uses georeferencing information embedded in raster layers such as GeoTIFF to display them correctly."
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "uav-survey-orthophoto-review",
+      "title": "UAV survey to orthophoto review",
+      "category": "Mapping And Imagery",
+      "summary": "Plan image coverage, process a geotagged image set into a GeoTIFF orthophoto, and open the result as a GIS raster layer.",
+      "outcome": "A georeferenced orthophoto loaded for GIS review, with the underlying processing outputs retained for validation.",
+      "evidenceType": "cross-source",
+      "reviewed": "2026-08-31",
+      "claimBoundary": "This recipe is a source-backed sequence of capabilities and file handoffs. It is not evidence of a native three-application integration, a specific hardware configuration, or field deployment.",
+      "assumptions": [
+        "The selected vehicle, autopilot, and camera are compatible with the mission plan and can capture the required imagery.",
+        "An operator can transfer the camera files from the vehicle or payload storage to the processing host.",
+        "Flight authorization, site safety, weather, and data-handling requirements are resolved outside this software recipe."
+      ],
+      "stages": [
+        {
+          "id": "plan-survey",
+          "title": "Plan coverage and capture",
+          "resourceUrl": "https://github.com/mavlink/qgroundcontrol",
+          "purpose": "Define a polygonal survey pattern and configure camera overlap, altitude or ground resolution, and trigger behavior.",
+          "inputs": [
+            "Survey boundary",
+            "Vehicle and camera profile",
+            "Required altitude or ground resolution"
+          ],
+          "outputs": [
+            "Survey mission",
+            "Planned image overlap and camera trigger settings"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "qgc-survey-v5-1"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Review terrain variation before flight; flat-ground planning can change overlap and clearance.",
+              "evidence": [
+                "qgc-survey-v5-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "process-images",
+          "title": "Process the image set",
+          "resourceUrl": "https://github.com/OpenDroneMap/ODM",
+          "purpose": "Use the geotagged aerial image set to produce a georeferenced reconstruction and orthophoto.",
+          "inputs": [
+            "Geotagged JPG or TIFF images",
+            "Optional image geolocation or ground-control data"
+          ],
+          "outputs": [
+            "GeoTIFF orthophoto",
+            "Georeferenced point cloud",
+            "Processing logs"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "odm-readme-quickstart",
+            "odm-image-geolocation-3-6",
+            "odm-map-accuracy-3-6",
+            "odm-outputs-3-6"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Confirm the image positions and coordinate reference information are appropriate for the intended result.",
+              "evidence": [
+                "odm-image-geolocation-3-6",
+                "odm-map-accuracy-3-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspect-raster",
+          "title": "Open and inspect the orthophoto",
+          "resourceUrl": "https://github.com/qgis/QGIS",
+          "purpose": "Load the OpenDroneMap GeoTIFF as a raster layer and inspect its georeferenced placement.",
+          "inputs": [
+            "OpenDroneMap GeoTIFF orthophoto"
+          ],
+          "outputs": [
+            "Georeferenced raster layer in QGIS"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "odm-outputs-3-6",
+            "qgis-supported-data-3-44"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Check that the layer opens in the expected location and coordinate reference system before analysis.",
+              "evidence": [
+                "qgis-supported-data-3-44"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "plan-survey",
+          "to": "process-images",
+          "label": "Captured image set",
+          "method": "Operator-managed file transfer",
+          "artifact": "Geotagged JPG or TIFF images from the vehicle camera",
+          "relationshipType": "operator-mediated",
+          "evidenceType": "cross-source",
+          "explanation": "QGroundControl documents planning camera-triggered survey imagery, while OpenDroneMap documents geotagged image inputs. The camera files bridge the stages; no native QGroundControl-to-OpenDroneMap integration is claimed.",
+          "evidence": [
+            "qgc-survey-v5-1",
+            "odm-readme-quickstart",
+            "odm-image-geolocation-3-6"
+          ]
+        },
+        {
+          "from": "process-images",
+          "to": "inspect-raster",
+          "label": "Orthophoto handoff",
+          "method": "Documented file compatibility",
+          "artifact": "GeoTIFF orthophoto",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "OpenDroneMap explicitly documents its GeoTIFF orthophoto as usable in QGIS as a raster layer.",
+          "evidence": [
+            "odm-outputs-3-6",
+            "qgis-supported-data-3-44"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "terrain-and-overlap",
+          "label": "Terrain and overlap reviewed",
+          "detail": "The survey plan accounts for terrain variation, clearance, and the resulting change in image overlap.",
+          "evidence": [
+            "qgc-survey-v5-1"
+          ]
+        },
+        {
+          "id": "image-geolocation",
+          "label": "Image geolocation checked",
+          "detail": "Embedded GPS or supplied geolocation data uses the intended coordinate reference information.",
+          "evidence": [
+            "odm-image-geolocation-3-6"
+          ]
+        },
+        {
+          "id": "output-artifacts",
+          "label": "Expected artifacts present",
+          "detail": "The GeoTIFF orthophoto, retained reconstruction outputs, and processing logs are available for review.",
+          "evidence": [
+            "odm-outputs-3-6"
+          ]
+        },
+        {
+          "id": "accuracy-requirement",
+          "label": "Accuracy tested against the project need",
+          "detail": "A successful reconstruction is not treated as proof that relative or absolute accuracy is sufficient.",
+          "evidence": [
+            "odm-map-accuracy-3-6"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Relative accuracy and absolute accuracy are different; a visually coherent map can still be misplaced globally.",
+          "evidence": [
+            "odm-map-accuracy-3-6"
+          ]
+        },
+        {
+          "text": "DTM and DSM products are not assumed in this baseline because OpenDroneMap only creates them when the corresponding options are used.",
+          "evidence": [
+            "odm-outputs-3-6"
+          ]
+        }
+      ]
+    }
+  ]
+}

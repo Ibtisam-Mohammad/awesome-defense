@@ -1,0 +1,1397 @@
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/source-code-pro/wght.css";
+import "./styles.css";
+
+const PAGE_SIZE = 48;
+const REPOSITORY_URL = "https://github.com/Ibtisam-Mohammad/awesome-defense";
+const SHORTLIST_KEY = "awesome-defence-shortlist";
+
+const elements = {
+  activeDomainLabel: document.querySelector("#active-domain-label"),
+  activeFilterRow: document.querySelector("#active-filter-row"),
+  activeFilters: document.querySelector("#active-filters"),
+  appModeLinks: document.querySelectorAll("[data-app-mode]"),
+  catalogueModeSections: document.querySelectorAll('[data-mode-section="catalogue"]'),
+  clearFilters: document.querySelector("#clear-filters"),
+  domainCountLabel: document.querySelector("#domain-count-label"),
+  domainNav: document.querySelector("#domain-nav"),
+  domainTotal: document.querySelector("#domain-total"),
+  featuredOnly: document.querySelector("#featured-only"),
+  grid: document.querySelector("#resource-grid"),
+  gridView: document.querySelector("#grid-view"),
+  listView: document.querySelector("#list-view"),
+  loadMore: document.querySelector("#load-more"),
+  loadMoreRow: document.querySelector("#load-more-row"),
+  mobileDomain: document.querySelector("#mobile-domain"),
+  mobileGroup: document.querySelector("#mobile-group"),
+  resourceDialog: document.querySelector("#resource-dialog"),
+  resourceDialogClose: document.querySelector("#resource-dialog-close"),
+  resourceDialogContent: document.querySelector("#resource-dialog-content"),
+  resourceTotal: document.querySelector("#resource-total"),
+  resultCount: document.querySelector("#catalogue-title"),
+  savedFilterCount: document.querySelector("#saved-filter-count"),
+  savedOnly: document.querySelector("#saved-only"),
+  search: document.querySelector("#catalog-search"),
+  searchClear: document.querySelector("#search-clear"),
+  shortlistClose: document.querySelector("#shortlist-close"),
+  shortlistContent: document.querySelector("#shortlist-content"),
+  shortlistCopy: document.querySelector("#shortlist-copy"),
+  shortlistCount: document.querySelector("#shortlist-count"),
+  shortlistDialog: document.querySelector("#shortlist-dialog"),
+  shortlistDownload: document.querySelector("#shortlist-download"),
+  shortlistOpen: document.querySelector("#shortlist-open"),
+  shownCount: document.querySelector("#shown-count"),
+  sortOrder: document.querySelector("#sort-order"),
+  statusToast: document.querySelector("#status-toast"),
+  tagFilters: document.querySelector("#tag-filters"),
+  tagTotal: document.querySelector("#tag-total"),
+  themeToggle: document.querySelector("#theme-toggle"),
+  workflowCountLabel: document.querySelector("#workflow-count-label"),
+  workflowDetail: document.querySelector("#workflow-detail"),
+  workflowIndex: document.querySelector("#workflow-index"),
+  workflowModeSections: document.querySelectorAll('[data-mode-section="workflows"]'),
+  workflowNavCount: document.querySelector("#workflow-nav-count"),
+};
+
+const state = {
+  catalogue: null,
+  featured: false,
+  group: "",
+  mode: "catalogue",
+  query: "",
+  resourceId: "",
+  saved: new Set(),
+  savedOnly: false,
+  section: "",
+  sort: "curated",
+  tags: new Set(),
+  view: localStorage.getItem("awesome-defence-view") === "list" ? "list" : "grid",
+  visible: PAGE_SIZE,
+  workflowId: "",
+};
+
+const indexes = {
+  groups: new Map(),
+  resources: new Map(),
+  sections: new Map(),
+  workflowSources: new Map(),
+  workflows: new Map(),
+};
+
+let toastTimer;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function canUseViewTransition() {
+  return Boolean(document.startViewTransition)
+    && !reducedMotion.matches
+    && document.visibilityState === "visible";
+}
+
+function updateWithTransition(update, type) {
+  if (!canUseViewTransition()) {
+    update();
+    return;
+  }
+
+  document.documentElement.dataset.viewTransition = type;
+  const transition = document.startViewTransition(update);
+  transition.finished.finally(() => {
+    if (document.documentElement.dataset.viewTransition === type) {
+      delete document.documentElement.dataset.viewTransition;
+    }
+  });
+}
+
+function icon(name) {
+  return `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function initials(name) {
+  const words = name.match(/[A-Za-z0-9]+/g) || ["AD"];
+  return words.slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+}
+
+function resultLabel(count) {
+  return `${count.toLocaleString()} ${count === 1 ? "resource" : "resources"}`;
+}
+
+function toneFor(resource) {
+  if (resource.tags.includes("Dataset")) return "orange";
+  if (resource.tags.includes("HW")) return "acid";
+  if (resource.tags.includes("Standard")) return "blue";
+  if (resource.tags.includes("Paper")) return "magenta";
+  if (resource.tags.includes("Index")) return "green";
+  return "ink";
+}
+
+function resourceMark(resource, modifier = "") {
+  const avatar = resource.githubOwner
+    ? `<img class="resource-avatar" src="https://github.com/${encodeURIComponent(resource.githubOwner)}.png?size=80" width="48" height="48" alt="" loading="lazy" data-avatar />`
+    : "";
+  return `<div class="resource-mark ${modifier}" aria-hidden="true">
+    <span>${escapeHtml(initials(resource.name))}</span>
+    ${avatar}
+  </div>`;
+}
+
+function loadSavedIds() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(SHORTLIST_KEY) || "[]");
+    return Array.isArray(stored) ? stored.filter((value) => typeof value === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistSavedIds() {
+  localStorage.setItem(SHORTLIST_KEY, JSON.stringify([...state.saved]));
+}
+
+function buildIndexes() {
+  indexes.groups = new Map(state.catalogue.groups.map((group) => [group.id, group]));
+  indexes.resources = new Map(state.catalogue.resources.map((resource) => [resource.id, resource]));
+  indexes.sections = new Map(state.catalogue.sections.map((section) => [section.title, section]));
+  indexes.workflowSources = new Map(
+    state.catalogue.workflowSources.map((source) => [source.id, source]),
+  );
+  indexes.workflows = new Map(
+    state.catalogue.workflows.map((workflow) => [workflow.id, workflow]),
+  );
+
+  state.saved = new Set(loadSavedIds().filter((id) => indexes.resources.has(id)));
+  persistSavedIds();
+}
+
+function readUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  const availableTags = new Set(state.catalogue.tags.map((tag) => tag.name));
+  const section = params.get("section") || "";
+  const group = params.get("group") || "";
+  const resourceId = params.get("resource") || "";
+  const workflowId = params.get("workflow") || "";
+
+  state.mode = params.get("mode") === "workflows" && indexes.workflows.size
+    ? "workflows"
+    : "catalogue";
+  state.workflowId = indexes.workflows.has(workflowId)
+    ? workflowId
+    : state.catalogue.workflows[0]?.id || "";
+
+  state.query = params.get("q") || "";
+  state.section = indexes.sections.has(section) ? section : "";
+  state.group = indexes.groups.has(group) ? group : "";
+  if (state.section && state.group && indexes.sections.get(state.section).groupId !== state.group) {
+    state.group = "";
+  }
+  state.tags = new Set(
+    (params.get("tags") || "")
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter((tag) => availableTags.has(tag)),
+  );
+  state.featured = params.get("featured") === "1";
+  state.savedOnly = params.get("saved") === "1";
+  state.resourceId = indexes.resources.has(resourceId) ? resourceId : "";
+  state.sort = params.get("sort") === "az" ? "az" : "curated";
+  if (["grid", "list"].includes(params.get("view"))) state.view = params.get("view");
+  state.visible = PAGE_SIZE;
+}
+
+function writeUrlState(mode = "replace") {
+  const params = new URLSearchParams();
+  if (state.mode === "workflows") {
+    params.set("mode", "workflows");
+    if (state.workflowId && state.workflowId !== state.catalogue.workflows[0]?.id) {
+      params.set("workflow", state.workflowId);
+    }
+  } else {
+    if (state.query) params.set("q", state.query);
+    if (state.group) params.set("group", state.group);
+    if (state.section) params.set("section", state.section);
+    if (state.tags.size) params.set("tags", [...state.tags].join(","));
+    if (state.featured) params.set("featured", "1");
+    if (state.savedOnly) params.set("saved", "1");
+    if (state.sort !== "curated") params.set("sort", state.sort);
+    if (state.view !== "grid") params.set("view", state.view);
+  }
+  if (state.resourceId) params.set("resource", state.resourceId);
+  const query = params.toString();
+  const url = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+  const historyState = mode === "push"
+    ? { resourceDialog: true }
+    : state.resourceId && history.state?.resourceDialog
+      ? { resourceDialog: true }
+      : {};
+  history[`${mode}State`](historyState, "", url);
+}
+
+function normalize(value) {
+  return value.toLocaleLowerCase().normalize("NFKD");
+}
+
+function searchScore(resource, query) {
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  if (!terms.length) return 0;
+
+  const name = normalize(resource.name);
+  const description = normalize(resource.description);
+  const sections = normalize(resource.sections.join(" "));
+  const tags = normalize(resource.tags.join(" "));
+  const groups = normalize(resource.groups.map((id) => indexes.groups.get(id)?.title || "").join(" "));
+  const host = normalize(resource.host);
+  const fullText = `${name} ${description} ${sections} ${tags} ${groups} ${host}`;
+
+  if (!terms.every((term) => fullText.includes(term))) return -1;
+
+  return terms.reduce((score, term) => {
+    if (name === term) return score + 160;
+    if (name.startsWith(term)) return score + 110;
+    if (name.includes(term)) score += 80;
+    if (tags.includes(term)) score += 28;
+    if (sections.includes(term)) score += 22;
+    if (groups.includes(term)) score += 16;
+    if (description.includes(term)) score += 12;
+    if (host.includes(term)) score += 6;
+    return score;
+  }, 0);
+}
+
+function filteredResources() {
+  const matches = [];
+  for (const resource of state.catalogue.resources) {
+    if (state.group && !resource.groups.includes(state.group)) continue;
+    if (state.section && !resource.sections.includes(state.section)) continue;
+    if (state.featured && !resource.featured) continue;
+    if (state.savedOnly && !state.saved.has(resource.id)) continue;
+    if ([...state.tags].some((tag) => !resource.tags.includes(tag))) continue;
+    const score = searchScore(resource, state.query);
+    if (score < 0) continue;
+    matches.push({ resource, score });
+  }
+
+  matches.sort((left, right) => {
+    if (state.query && left.score !== right.score) return right.score - left.score;
+    if (state.sort === "az") return left.resource.name.localeCompare(right.resource.name);
+    return left.resource.order - right.resource.order;
+  });
+  return matches.map((match) => match.resource);
+}
+
+function renderDomainNavigation() {
+  const allCount = state.catalogue.meta.resourceCount;
+  const sectionNumber = new Map(
+    state.catalogue.sections.map((section, index) => [section.title, String(index + 1).padStart(2, "0")]),
+  );
+
+  const groups = state.catalogue.groups.map((group) => {
+    const sectionLinks = group.sections.map((title) => {
+      const section = indexes.sections.get(title);
+      return `<button type="button" data-section="${escapeHtml(title)}" aria-pressed="false">
+        <span><i>${sectionNumber.get(title)}</i>${escapeHtml(title)}</span>
+        <span>${section.count.toLocaleString()}</span>
+      </button>`;
+    }).join("");
+
+    return `<div class="domain-group" data-group-container="${escapeHtml(group.id)}" data-group-tone="${escapeHtml(group.tone)}">
+      <button
+        class="capability-button"
+        type="button"
+        data-filter-group="${escapeHtml(group.id)}"
+        aria-pressed="false"
+        title="${escapeHtml(group.description)}"
+      >
+        <span>${icon("layers")}<b>${escapeHtml(group.shortTitle)}</b></span>
+        <span>${group.count.toLocaleString()}</span>
+      </button>
+      <div class="domain-group-sections">${sectionLinks}</div>
+    </div>`;
+  }).join("");
+
+  elements.domainNav.innerHTML = `<button class="all-domains-button" type="button" data-section="" aria-pressed="true">
+    <span>All domains</span><span>${allCount.toLocaleString()}</span>
+  </button>${groups}`;
+
+  elements.mobileGroup.innerHTML = [
+    `<option value="">All capabilities (${allCount.toLocaleString()})</option>`,
+    ...state.catalogue.groups.map(
+      (group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(group.shortTitle)} (${group.count})</option>`,
+    ),
+  ].join("");
+
+  elements.mobileDomain.innerHTML = [
+    `<option value="">All domains (${allCount.toLocaleString()})</option>`,
+    ...state.catalogue.groups.map((group) => `<optgroup label="${escapeHtml(group.shortTitle)}">
+      ${group.sections.map((title) => {
+        const section = indexes.sections.get(title);
+        return `<option value="${escapeHtml(title)}">${escapeHtml(title)} (${section.count})</option>`;
+      }).join("")}
+    </optgroup>`),
+  ].join("");
+}
+
+function renderTagFilters() {
+  elements.tagFilters.innerHTML = state.catalogue.tags
+    .filter((tag) => tag.count > 0)
+    .map(
+      (tag) => `<button
+        type="button"
+        class="tag-filter"
+        data-tag="${escapeHtml(tag.name)}"
+        aria-label="Filter by ${escapeHtml(tag.name)}"
+        aria-pressed="${state.tags.has(tag.name)}"
+        title="${escapeHtml(tag.description)}"
+      ><span>${escapeHtml(tag.name)}</span><small>${tag.count}</small></button>`,
+    )
+    .join("");
+}
+
+function formatReviewDate(value) {
+  return new Intl.DateTimeFormat("en", {
+    day: "2-digit",
+    month: "short",
+    timeZone: "UTC",
+    year: "numeric",
+  }).format(new Date(`${value}T00:00:00Z`));
+}
+
+function evidenceBadge(type) {
+  const definition = state.catalogue.evidenceTypes[type];
+  if (!definition) return "";
+  const badgeIcon = type === "direct" ? "shield-check" : "workflow";
+  return `<span class="evidence-badge" data-evidence-type="${escapeHtml(type)}" title="${escapeHtml(definition.description)}">
+    ${icon(badgeIcon)}
+    ${escapeHtml(definition.label)}
+  </span>`;
+}
+
+function evidenceLinks(sourceIds, label = "Evidence") {
+  const sources = sourceIds.map((id) => indexes.workflowSources.get(id)).filter(Boolean);
+  return `<div class="evidence-links">
+    <span>${escapeHtml(label)}</span>
+    <ul>
+      ${sources.map((source) => `<li>
+        <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">
+          ${escapeHtml(source.publisher)}: ${escapeHtml(source.title)} ${icon("external")}
+        </a>
+      </li>`).join("")}
+    </ul>
+  </div>`;
+}
+
+function workflowDataList(title, items) {
+  return `<div class="workflow-data-list">
+    <strong>${escapeHtml(title)}</strong>
+    <ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+  </div>`;
+}
+
+function renderWorkflowIndex() {
+  const workflowCount = state.catalogue.workflows.length;
+  elements.workflowCountLabel.textContent = `${String(workflowCount).padStart(2, "0")} ${workflowCount === 1 ? "workflow" : "workflows"}`;
+  elements.workflowIndex.innerHTML = state.catalogue.workflows.map((workflow, index) => `
+    <button
+      type="button"
+      data-workflow="${escapeHtml(workflow.id)}"
+      aria-pressed="${workflow.id === state.workflowId}"
+    >
+      <span class="workflow-index-number">${String(index + 1).padStart(2, "0")}</span>
+      <span>
+        <strong>${escapeHtml(workflow.title)}</strong>
+        <small>${escapeHtml(workflow.category)}</small>
+      </span>
+      ${icon("chevron")}
+    </button>
+  `).join("");
+}
+
+function renderWorkflowStage(stage, handoff, stageIndex) {
+  const resource = indexes.resources.get(stage.resourceId);
+  if (!resource) return "";
+  const checks = stage.operatorChecks.map((check) => `<li>
+    ${icon("circle-check")}
+    <div>
+      <p>${escapeHtml(check.text)}</p>
+      ${evidenceLinks(check.evidence, "Check source")}
+    </div>
+  </li>`).join("");
+
+  const handoffMarkup = handoff ? `<div class="workflow-handoff" data-relationship-type="${escapeHtml(handoff.relationshipType)}">
+    <div class="handoff-rail" aria-hidden="true">
+      <span></span>
+      <svg class="icon"><use href="#icon-file"></use></svg>
+      <span></span>
+    </div>
+    <div class="handoff-content">
+      <div class="handoff-heading">
+        <div>
+          <p>${escapeHtml(handoff.method)}</p>
+          <h6>${escapeHtml(handoff.label)}</h6>
+        </div>
+        ${evidenceBadge(handoff.evidenceType)}
+      </div>
+      <dl>
+        <div><dt>Artifact</dt><dd>${escapeHtml(handoff.artifact)}</dd></div>
+        <div><dt>Relationship</dt><dd>${escapeHtml(handoff.relationshipType.replaceAll("-", " "))}</dd></div>
+      </dl>
+      <p class="handoff-explanation">${escapeHtml(handoff.explanation)}</p>
+      ${evidenceLinks(handoff.evidence)}
+    </div>
+  </div>` : "";
+
+  return `<li class="workflow-stage-item">
+    <section class="workflow-stage" aria-labelledby="workflow-stage-${escapeHtml(stage.id)}">
+      <div class="workflow-stage-rail" aria-hidden="true">
+        <span>${String(stageIndex + 1).padStart(2, "0")}</span>
+      </div>
+      <div class="workflow-stage-body">
+        <header class="workflow-stage-heading">
+          <div class="workflow-resource-identity">
+            ${resourceMark(resource, "workflow-resource-mark")}
+            <div>
+              <p>${escapeHtml(resource.host)} / ${escapeHtml(resource.primarySection)}</p>
+              <h5 id="workflow-stage-${escapeHtml(stage.id)}">${escapeHtml(stage.title)}</h5>
+              <strong>${escapeHtml(resource.name)}</strong>
+            </div>
+          </div>
+          ${evidenceBadge(stage.evidenceType)}
+        </header>
+        <p class="workflow-stage-purpose">${escapeHtml(stage.purpose)}</p>
+        <div class="workflow-data-grid">
+          ${workflowDataList("Inputs", stage.inputs)}
+          ${workflowDataList("Outputs", stage.outputs)}
+        </div>
+        <div class="workflow-stage-actions">
+          <a href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer">
+            Open project ${icon("external")}
+          </a>
+          <button type="button" data-open-resource="${escapeHtml(resource.id)}">
+            Inspect catalogue record ${icon("arrow-right")}
+          </button>
+        </div>
+        <div class="operator-checks">
+          <strong>Operator check</strong>
+          <ul>${checks}</ul>
+        </div>
+        ${evidenceLinks(stage.evidence)}
+      </div>
+    </section>
+    ${handoffMarkup}
+  </li>`;
+}
+
+function renderWorkflow() {
+  const workflow = indexes.workflows.get(state.workflowId);
+  if (!workflow) {
+    elements.workflowDetail.innerHTML = `<div class="empty-state error-state" role="alert">
+      <span class="empty-index">ERR</span>
+      <h3>Workflow unavailable</h3>
+      <p>The selected recipe is not present in the generated data.</p>
+    </div>`;
+    return;
+  }
+
+  const stages = workflow.stages.map((stage, index) => (
+    renderWorkflowStage(stage, workflow.handoffs[index], index)
+  )).join("");
+  const validation = workflow.validation.map((gate, index) => `<li>
+    <span class="validation-number">${String(index + 1).padStart(2, "0")}</span>
+    <div>
+      <h5>${escapeHtml(gate.label)}</h5>
+      <p>${escapeHtml(gate.detail)}</p>
+      ${evidenceLinks(gate.evidence, "Basis")}
+    </div>
+  </li>`).join("");
+  const limitations = workflow.limitations.map((limitation) => `<li>
+    <p>${escapeHtml(limitation.text)}</p>
+    ${evidenceLinks(limitation.evidence, "Basis")}
+  </li>`).join("");
+  const sources = workflow.sourceIds.map((id, index) => {
+    const source = indexes.workflowSources.get(id);
+    if (!source) return "";
+    return `<li id="workflow-source-${escapeHtml(source.id)}">
+      <span class="source-number">${String(index + 1).padStart(2, "0")}</span>
+      <div>
+        <h5>
+          <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">
+            ${escapeHtml(source.title)} ${icon("external")}
+          </a>
+        </h5>
+        <p>${escapeHtml(source.publisher)} / ${escapeHtml(source.type.replaceAll("-", " "))} / accessed ${escapeHtml(source.accessed)}</p>
+        <ul>${source.supports.map((claim) => `<li>${escapeHtml(claim)}</li>`).join("")}</ul>
+      </div>
+    </li>`;
+  }).join("");
+
+  elements.workflowDetail.innerHTML = `<div class="workflow-record">
+    <header class="workflow-record-header">
+      <div class="workflow-record-meta">
+        <span>${escapeHtml(workflow.category)}</span>
+        ${evidenceBadge(workflow.evidenceType)}
+      </div>
+      <h3 id="workflow-detail-title">${escapeHtml(workflow.title)}</h3>
+      <p class="workflow-summary">${escapeHtml(workflow.summary)}</p>
+      <dl class="workflow-facts">
+        <div><dt>Stages</dt><dd>${workflow.stages.length}</dd></div>
+        <div><dt>Tools</dt><dd>${workflow.resourceIds.length}</dd></div>
+        <div><dt>Sources</dt><dd>${workflow.sourceIds.length}</dd></div>
+        <div><dt>Reviewed</dt><dd>${escapeHtml(formatReviewDate(workflow.reviewed))}</dd></div>
+      </dl>
+      <div class="workflow-outcome">
+        <span>Verified outcome boundary</span>
+        <p>${escapeHtml(workflow.outcome)}</p>
+      </div>
+    </header>
+
+    <section class="claim-boundary" aria-labelledby="claim-boundary-title">
+      ${icon("shield-check")}
+      <div>
+        <h4 id="claim-boundary-title">What this recipe does not claim</h4>
+        <p>${escapeHtml(workflow.claimBoundary)}</p>
+      </div>
+    </section>
+
+    <section class="workflow-record-section" aria-labelledby="workflow-sequence-title">
+      <div class="workflow-section-heading">
+        <div>
+          <p>Documented sequence</p>
+          <h4 id="workflow-sequence-title">Tools and handoffs</h4>
+        </div>
+        <span>${workflow.handoffs.length} ${workflow.handoffs.length === 1 ? "relationship" : "relationships"}</span>
+      </div>
+      <ol class="workflow-sequence">${stages}</ol>
+    </section>
+
+    <section class="workflow-record-section" aria-labelledby="workflow-validation-title">
+      <div class="workflow-section-heading">
+        <div>
+          <p>Acceptance criteria</p>
+          <h4 id="workflow-validation-title">Validation gates</h4>
+        </div>
+        <span>${workflow.validation.length} checks</span>
+      </div>
+      <ol class="workflow-validation">${validation}</ol>
+    </section>
+
+    <div class="workflow-notes-grid">
+      <section class="workflow-record-section" aria-labelledby="workflow-assumptions-title">
+        <div class="workflow-section-heading">
+          <div>
+            <p>Declared, not inferred</p>
+            <h4 id="workflow-assumptions-title">Assumptions</h4>
+          </div>
+        </div>
+        <ul class="workflow-assumptions">
+          ${workflow.assumptions.map((assumption) => `<li>${escapeHtml(assumption)}</li>`).join("")}
+        </ul>
+      </section>
+      <section class="workflow-record-section" aria-labelledby="workflow-limitations-title">
+        <div class="workflow-section-heading">
+          <div>
+            <p>Known boundaries</p>
+            <h4 id="workflow-limitations-title">Limitations</h4>
+          </div>
+        </div>
+        <ul class="workflow-limitations">${limitations}</ul>
+      </section>
+    </div>
+
+    <section class="workflow-record-section source-ledger-section" aria-labelledby="workflow-sources-title">
+      <div class="workflow-section-heading">
+        <div>
+          <p>Primary references</p>
+          <h4 id="workflow-sources-title">Evidence ledger</h4>
+        </div>
+        <span>${workflow.sourceIds.length} sources</span>
+      </div>
+      <ol class="workflow-source-ledger">${sources}</ol>
+    </section>
+  </div>`;
+  attachAvatarFallbacks(elements.workflowDetail);
+}
+
+function renderMode() {
+  const showingWorkflows = state.mode === "workflows";
+  elements.catalogueModeSections.forEach((section) => {
+    section.hidden = showingWorkflows;
+  });
+  elements.workflowModeSections.forEach((section) => {
+    section.hidden = !showingWorkflows;
+  });
+  elements.appModeLinks.forEach((link) => {
+    if (link.dataset.appMode === state.mode) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  document.title = showingWorkflows
+    ? "Workflows | Awesome Defence"
+    : "Awesome Defence | Open systems catalogue";
+
+  if (showingWorkflows) {
+    renderWorkflowIndex();
+    renderWorkflow();
+  }
+}
+
+function resourceCard(resource, index = 0, animate = true) {
+  const additionalSections = Math.max(0, resource.sections.length - 1);
+  const sectionSuffix = additionalSections
+    ? `<span class="domain-overflow" title="${escapeHtml(resource.sections.slice(1).join(", "))}">+${additionalSections}</span>`
+    : "";
+  const featured = resource.featured
+    ? `<span class="field-pick">${icon("star")} Start here</span>`
+    : "";
+  const primarySection = indexes.sections.has(resource.primarySection)
+    ? `<button type="button" data-filter-section="${escapeHtml(resource.primarySection)}">${escapeHtml(resource.primarySection)}</button>`
+    : `<span class="start-here-context">${escapeHtml(resource.primarySection)}</span>`;
+  const saved = state.saved.has(resource.id);
+  const transitionCard = index < 9;
+
+  return `<article class="resource-card${animate ? " resource-card-enter" : ""}" data-resource-id="${escapeHtml(resource.id)}" data-tone="${toneFor(resource)}" data-transition-card="${transitionCard}" style="--card-index: ${Math.min(index, 10)}; --card-transition-name: resource-${escapeHtml(resource.id)}">
+    <div class="resource-card-head">
+      ${resourceMark(resource)}
+      <div class="resource-heading">
+        <div class="resource-context">
+          ${primarySection}
+          ${sectionSuffix}
+          <span class="host-label">${escapeHtml(resource.host)}</span>
+        </div>
+        <h3>
+          <a href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(resource.name)} project">
+            ${escapeHtml(resource.name)}
+            ${icon("external")}
+          </a>
+        </h3>
+      </div>
+    </div>
+    <p class="resource-description">${escapeHtml(resource.description)}</p>
+    <footer class="resource-footer">
+      <div class="resource-meta">
+        <div class="resource-tags">
+          ${resource.tags.map(
+            (tag) => `<button type="button" data-filter-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`,
+          ).join("")}
+        </div>
+        ${featured}
+      </div>
+      <div class="resource-card-actions">
+        <button
+          class="card-icon-button save-resource-button"
+          type="button"
+          data-save-resource="${escapeHtml(resource.id)}"
+          aria-label="${saved ? "Remove" : "Save"} ${escapeHtml(resource.name)} ${saved ? "from" : "to"} shortlist"
+          aria-pressed="${saved}"
+          title="${saved ? "Remove from shortlist" : "Save to shortlist"}"
+        >${icon("bookmark")}</button>
+        <button class="details-button" type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}">
+          Details ${icon("arrow-right")}
+        </button>
+      </div>
+    </footer>
+  </article>`;
+}
+
+function activeContextLabel() {
+  if (state.section) {
+    const group = indexes.groups.get(indexes.sections.get(state.section).groupId);
+    return `${group.shortTitle} / ${state.section}`;
+  }
+  if (state.group) return indexes.groups.get(state.group).title;
+  return "All domains";
+}
+
+function renderActiveFilters() {
+  const filters = [];
+  if (state.query) filters.push({ type: "query", label: `Search: ${state.query}` });
+  if (state.group) filters.push({ type: "group", label: indexes.groups.get(state.group).shortTitle });
+  if (state.section) filters.push({ type: "section", label: state.section });
+  for (const tag of state.tags) filters.push({ type: "tag", value: tag, label: tag });
+  if (state.featured) filters.push({ type: "featured", label: "Start here" });
+  if (state.savedOnly) filters.push({ type: "saved", label: "Saved" });
+
+  elements.activeFilterRow.hidden = filters.length === 0;
+  elements.activeFilters.innerHTML = filters
+    .map(
+      (filter) => `<button type="button" data-remove="${filter.type}" ${filter.value ? `data-value="${escapeHtml(filter.value)}"` : ""}>
+        <span>${escapeHtml(filter.label)}</span>${icon("x")}
+      </button>`,
+    )
+    .join("");
+}
+
+function attachAvatarFallbacks(root = document) {
+  root.querySelectorAll("img[data-avatar]").forEach((avatar) => {
+    avatar.addEventListener("error", () => avatar.remove(), { once: true });
+  });
+}
+
+function updateNavigationState() {
+  elements.domainNav.querySelectorAll("[data-section]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.section === state.section));
+  });
+  elements.domainNav.querySelectorAll("[data-filter-group]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filterGroup === state.group));
+  });
+  elements.domainNav.querySelectorAll("[data-group-container]").forEach((container) => {
+    const containsSection = state.section
+      && indexes.sections.get(state.section)?.groupId === container.dataset.groupContainer;
+    container.classList.toggle("contains-active", Boolean(containsSection));
+  });
+}
+
+function updateShortlistSummary() {
+  const count = state.saved.size;
+  elements.shortlistCount.textContent = count.toLocaleString();
+  elements.savedFilterCount.textContent = count.toLocaleString();
+  elements.savedOnly.checked = state.savedOnly;
+  elements.shortlistOpen.setAttribute("aria-label", `Open shortlist, ${resultLabel(count)} saved`);
+  elements.shortlistOpen.classList.toggle("has-saved", count > 0);
+}
+
+function renderResults({ animateCards = true } = {}) {
+  const resources = filteredResources();
+  const shown = resources.slice(0, state.visible);
+  const remaining = resources.length - shown.length;
+
+  elements.resultCount.textContent = resultLabel(resources.length);
+  elements.activeDomainLabel.textContent = activeContextLabel();
+  elements.search.value = state.query;
+  elements.searchClear.hidden = !state.query;
+  elements.mobileGroup.value = state.group;
+  elements.mobileDomain.value = state.section;
+  elements.featuredOnly.checked = state.featured;
+  elements.sortOrder.value = state.sort;
+  elements.grid.dataset.view = state.view;
+  elements.gridView.setAttribute("aria-pressed", String(state.view === "grid"));
+  elements.listView.setAttribute("aria-pressed", String(state.view === "list"));
+  elements.grid.setAttribute("aria-busy", "false");
+
+  updateNavigationState();
+  updateShortlistSummary();
+  elements.tagFilters.querySelectorAll("[data-tag]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(state.tags.has(button.dataset.tag)));
+  });
+
+  if (shown.length) {
+    elements.grid.innerHTML = shown.map((resource, index) => resourceCard(resource, index, animateCards)).join("");
+    attachAvatarFallbacks(elements.grid);
+  } else {
+    const emptyTitle = state.savedOnly && state.saved.size === 0
+      ? "Your shortlist is empty."
+      : "No resources match this set.";
+    const emptyCopy = state.savedOnly && state.saved.size === 0
+      ? "Save resources from the catalogue to build a working set."
+      : "Change the search terms or remove a filter.";
+    elements.grid.innerHTML = `<div class="empty-state">
+      <span class="empty-index">00</span>
+      <h3>${emptyTitle}</h3>
+      <p>${emptyCopy}</p>
+      <button type="button" data-clear-empty>Clear filters</button>
+    </div>`;
+  }
+
+  elements.loadMoreRow.hidden = remaining <= 0;
+  elements.shownCount.textContent = remaining > 0
+    ? `Showing ${shown.length.toLocaleString()} of ${resources.length.toLocaleString()}`
+    : "";
+  renderActiveFilters();
+}
+
+function render({ animate = true, animateCards, historyMode = "replace", transitionType = "catalogue" } = {}) {
+  const useViewTransition = animate && canUseViewTransition();
+  const shouldAnimateCards = animateCards ?? !useViewTransition;
+  const update = () => {
+    renderMode();
+    if (state.mode === "catalogue") renderResults({ animateCards: shouldAnimateCards });
+    else updateShortlistSummary();
+    writeUrlState(historyMode);
+  };
+  if (useViewTransition) updateWithTransition(update, transitionType);
+  else update();
+}
+
+function resetVisible() {
+  state.visible = PAGE_SIZE;
+}
+
+function clearFilters() {
+  state.query = "";
+  state.group = "";
+  state.section = "";
+  state.tags.clear();
+  state.featured = false;
+  state.savedOnly = false;
+  resetVisible();
+  render();
+}
+
+function setGroup(group) {
+  state.group = group;
+  state.section = "";
+  resetVisible();
+  render();
+}
+
+function setSection(section) {
+  state.section = section;
+  state.group = "";
+  resetVisible();
+  render();
+}
+
+function toggleTag(tag) {
+  if (state.tags.has(tag)) state.tags.delete(tag);
+  else state.tags.add(tag);
+  resetVisible();
+  render();
+}
+
+function showToast(message) {
+  clearTimeout(toastTimer);
+  const toastHost = elements.resourceDialog.open
+    ? elements.resourceDialog
+    : elements.shortlistDialog.open
+      ? elements.shortlistDialog
+      : document.body;
+  toastHost.append(elements.statusToast);
+  elements.statusToast.textContent = message;
+  elements.statusToast.classList.add("is-visible");
+  toastTimer = setTimeout(() => elements.statusToast.classList.remove("is-visible"), 2200);
+}
+
+function syncSavedButtons() {
+  document.querySelectorAll("[data-save-resource]").forEach((button) => {
+    const resource = indexes.resources.get(button.dataset.saveResource);
+    if (!resource) return;
+    const saved = state.saved.has(resource.id);
+    button.setAttribute("aria-pressed", String(saved));
+    button.setAttribute("aria-label", `${saved ? "Remove" : "Save"} ${resource.name} ${saved ? "from" : "to"} shortlist`);
+    button.title = saved ? "Remove from shortlist" : "Save to shortlist";
+    const label = button.querySelector("[data-save-label]");
+    if (label) label.textContent = saved ? "Saved" : "Save";
+  });
+}
+
+function toggleSaved(resourceId) {
+  const resource = indexes.resources.get(resourceId);
+  if (!resource) return;
+  const removing = state.saved.has(resourceId);
+  if (removing) state.saved.delete(resourceId);
+  else state.saved.add(resourceId);
+  persistSavedIds();
+  updateShortlistSummary();
+
+  if (state.savedOnly) render();
+  else syncSavedButtons();
+  if (elements.shortlistDialog.open) renderShortlist();
+  showToast(removing ? `${resource.name} removed from shortlist` : `${resource.name} saved to shortlist`);
+}
+
+function relatedResources(resource) {
+  return state.catalogue.resources
+    .filter((candidate) => candidate.id !== resource.id)
+    .map((candidate) => {
+      const sharedSections = candidate.sections.filter((section) => resource.sections.includes(section));
+      const sharedGroups = candidate.groups.filter((group) => resource.groups.includes(group));
+      const sharedTags = candidate.tags.filter((tag) => resource.tags.includes(tag));
+      const score = sharedSections.length * 9 + sharedGroups.length * 3 + sharedTags.length * 2 + Number(candidate.featured);
+      const reason = sharedSections[0]
+        || (sharedGroups[0] && indexes.groups.get(sharedGroups[0]).shortTitle)
+        || sharedTags[0]
+        || "Catalogue neighbour";
+      return { candidate, reason, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((left, right) => right.score - left.score || left.candidate.order - right.candidate.order)
+    .slice(0, 4);
+}
+
+function workflowsForResource(resourceId) {
+  return state.catalogue.workflows.flatMap((workflow) => {
+    const stageIndex = workflow.stages.findIndex((stage) => stage.resourceId === resourceId);
+    return stageIndex >= 0 ? [{ workflow, stage: workflow.stages[stageIndex], stageIndex }] : [];
+  });
+}
+
+function renderResourceDialog(resource) {
+  const saved = state.saved.has(resource.id);
+  const groups = resource.groups.map((id) => indexes.groups.get(id)).filter(Boolean);
+  const relatedItems = relatedResources(resource);
+  const workflowItems = workflowsForResource(resource.id);
+  const appearances = resource.appearances.map((appearance) => `<li>
+    <a href="${REPOSITORY_URL}/blob/main/README.md#L${appearance.sourceLine}" target="_blank" rel="noreferrer">
+      <span>${escapeHtml(appearance.section)}</span>
+      <small>README L${appearance.sourceLine} ${icon("external")}</small>
+    </a>
+  </li>`).join("");
+  const related = relatedItems.map(({ candidate, reason }) => `<button type="button" class="related-resource" data-open-resource="${escapeHtml(candidate.id)}">
+    <span>
+      <strong>${escapeHtml(candidate.name)}</strong>
+      <small>${escapeHtml(reason)}</small>
+    </span>
+    ${icon("arrow-right")}
+  </button>`).join("");
+  const workflowLinks = workflowItems.map(({ workflow, stage, stageIndex }) => `<button type="button" class="related-resource workflow-reference" data-open-workflow="${escapeHtml(workflow.id)}">
+    <span>
+      <strong>${escapeHtml(workflow.title)}</strong>
+      <small>Stage ${stageIndex + 1}: ${escapeHtml(stage.title)}</small>
+    </span>
+    ${icon("arrow-right")}
+  </button>`).join("");
+
+  elements.resourceDialogContent.innerHTML = `<div class="resource-record" data-tone="${toneFor(resource)}">
+    <section class="record-intro">
+      <div class="record-identity">
+        ${resourceMark(resource, "record-mark")}
+        <div>
+          <p>${escapeHtml(resource.host)} / ${String(resource.order + 1).padStart(3, "0")}</p>
+          <h2 id="resource-dialog-title">${escapeHtml(resource.name)}</h2>
+        </div>
+      </div>
+      <p class="record-description">${escapeHtml(resource.description)}</p>
+      <div class="record-actions">
+        <a class="primary-action" href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer">
+          Open project ${icon("external")}
+        </a>
+        <button class="secondary-action save-resource-button" type="button" data-save-resource="${escapeHtml(resource.id)}" aria-pressed="${saved}">
+          ${icon("bookmark")} <span data-save-label>${saved ? "Saved" : "Save"}</span>
+        </button>
+        <button class="icon-action" type="button" data-copy-resource-link aria-label="Copy link to this resource" title="Copy resource link">
+          ${icon("copy")}
+        </button>
+      </div>
+    </section>
+
+    <dl class="record-facts">
+      <div><dt>Capability</dt><dd>${groups.map((group) => escapeHtml(group.shortTitle)).join(", ") || "Cross-domain"}</dd></div>
+      <div><dt>Domains</dt><dd>${resource.sections.length.toLocaleString()}</dd></div>
+      <div><dt>Catalogue entries</dt><dd>${resource.duplicateCount.toLocaleString()}</dd></div>
+      <div><dt>Host</dt><dd>${escapeHtml(resource.host)}</dd></div>
+    </dl>
+
+    <section class="record-section" aria-labelledby="record-domains-title">
+      <div class="record-section-heading">
+        <h3 id="record-domains-title">Catalogue placement</h3>
+        <span>${resource.sections.length.toLocaleString()}</span>
+      </div>
+      <div class="record-chips">
+        ${resource.sections.map((section) => indexes.sections.has(section)
+          ? `<button type="button" data-detail-section="${escapeHtml(section)}">${escapeHtml(section)}</button>`
+          : `<span>${escapeHtml(section)}</span>`).join("")}
+      </div>
+      <div class="record-tags">
+        ${resource.tags.map((tag) => `<button type="button" data-detail-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join("")}
+      </div>
+    </section>
+
+    <section class="record-section" aria-labelledby="record-trail-title">
+      <div class="record-section-heading">
+        <h3 id="record-trail-title">Curation trail</h3>
+        <span>${resource.appearances.length.toLocaleString()}</span>
+      </div>
+      <ul class="appearance-list">${appearances}</ul>
+    </section>
+
+    ${workflowItems.length ? `<section class="record-section" aria-labelledby="record-workflows-title">
+      <div class="record-section-heading">
+        <h3 id="record-workflows-title">Used in workflows</h3>
+        <span>${workflowItems.length.toLocaleString()}</span>
+      </div>
+      <div class="related-list">${workflowLinks}</div>
+    </section>` : ""}
+
+    <section class="record-section" aria-labelledby="related-title">
+      <div class="record-section-heading">
+        <h3 id="related-title">Related in the catalogue</h3>
+        <span>${relatedItems.length.toLocaleString()}</span>
+      </div>
+      <div class="related-list">${related}</div>
+    </section>
+  </div>`;
+  attachAvatarFallbacks(elements.resourceDialogContent);
+  syncSavedButtons();
+}
+
+function openResource(resourceId) {
+  const resource = indexes.resources.get(resourceId);
+  if (!resource) return;
+  const replacing = Boolean(state.resourceId);
+  if (elements.shortlistDialog.open) elements.shortlistDialog.close();
+  state.resourceId = resourceId;
+  renderResourceDialog(resource);
+  if (!elements.resourceDialog.open) elements.resourceDialog.showModal();
+  writeUrlState(replacing ? "replace" : "push");
+  elements.resourceDialogContent.scrollTop = 0;
+}
+
+function closeResource(useHistory = true) {
+  const returnThroughHistory = useHistory && history.state?.resourceDialog === true;
+  state.resourceId = "";
+  if (elements.resourceDialog.open) elements.resourceDialog.close();
+  if (returnThroughHistory) history.back();
+  else writeUrlState();
+}
+
+function syncResourceDialog() {
+  if (state.resourceId) {
+    const resource = indexes.resources.get(state.resourceId);
+    if (!resource) return;
+    renderResourceDialog(resource);
+    if (!elements.resourceDialog.open) elements.resourceDialog.showModal();
+  } else if (elements.resourceDialog.open) {
+    elements.resourceDialog.close();
+  }
+}
+
+function leaveResourceForFilter(updateFilter) {
+  state.resourceId = "";
+  state.mode = "catalogue";
+  if (elements.resourceDialog.open) elements.resourceDialog.close();
+  updateFilter();
+  resetVisible();
+  render();
+  document.querySelector("#catalogue").scrollIntoView({ block: "start" });
+}
+
+function bindModeEvents() {
+  elements.appModeLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const mode = link.dataset.appMode;
+      if (mode === state.mode) {
+        document.querySelector(mode === "workflows" ? "#workflows" : "#catalogue")
+          ?.scrollIntoView({ block: "start" });
+        return;
+      }
+      state.mode = mode;
+      state.resourceId = "";
+      if (elements.resourceDialog.open) elements.resourceDialog.close();
+      render({ historyMode: "push", transitionType: "mode" });
+      requestAnimationFrame(() => {
+        document.querySelector(mode === "workflows" ? "#workflows" : "#catalogue")
+          ?.scrollIntoView({ block: "start" });
+      });
+    });
+  });
+
+  elements.workflowIndex.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-workflow]");
+    if (!button || !indexes.workflows.has(button.dataset.workflow)) return;
+    state.workflowId = button.dataset.workflow;
+    updateWithTransition(() => {
+      renderWorkflowIndex();
+      renderWorkflow();
+      writeUrlState("push");
+    }, "mode");
+    elements.workflowDetail.focus({ preventScroll: true });
+  });
+
+  elements.workflowDetail.addEventListener("click", (event) => {
+    const details = event.target.closest("button[data-open-resource]");
+    if (details) openResource(details.dataset.openResource);
+  });
+}
+
+function savedResources() {
+  return [...state.saved].map((id) => indexes.resources.get(id)).filter(Boolean);
+}
+
+function shortlistMarkdown() {
+  const items = savedResources().map(
+    (resource) => `- [${resource.name.replaceAll("]", "\\]")}](${resource.url}) - ${resource.description}`,
+  );
+  return `# Awesome Defence shortlist\n\n${items.join("\n")}\n`;
+}
+
+function renderShortlist() {
+  const resources = savedResources();
+  const list = resources.map((resource) => `<li class="shortlist-item">
+    <button class="shortlist-item-main" type="button" data-open-resource="${escapeHtml(resource.id)}">
+      <span>${escapeHtml(resource.name)}</span>
+      <small>${escapeHtml(resource.primarySection)}</small>
+    </button>
+    <div class="shortlist-item-actions">
+      <a href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(resource.name)} project" title="Open project">
+        ${icon("external")}
+      </a>
+      <button type="button" data-remove-saved="${escapeHtml(resource.id)}" aria-label="Remove ${escapeHtml(resource.name)} from shortlist" title="Remove from shortlist">
+        ${icon("trash")}
+      </button>
+    </div>
+  </li>`).join("");
+
+  elements.shortlistContent.innerHTML = `<div class="shortlist-intro">
+    <p>Working set / local to this browser</p>
+    <h2 id="shortlist-title">${resultLabel(resources.length)} saved</h2>
+  </div>
+  ${resources.length
+    ? `<ul class="shortlist-list">${list}</ul>`
+    : `<div class="shortlist-empty">
+        ${icon("bookmark")}
+        <h3>No saved resources</h3>
+        <p>Use the bookmark control on any catalogue record.</p>
+      </div>`}`;
+  elements.shortlistCopy.disabled = resources.length === 0;
+  elements.shortlistDownload.disabled = resources.length === 0;
+}
+
+function openShortlist() {
+  renderShortlist();
+  if (!elements.shortlistDialog.open) elements.shortlistDialog.showModal();
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+}
+
+function downloadShortlist() {
+  const blob = new Blob([shortlistMarkdown()], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "awesome-defence-shortlist.md";
+  anchor.click();
+  URL.revokeObjectURL(url);
+  showToast("Shortlist downloaded");
+}
+
+function bindCatalogueEvents() {
+  let searchTimer;
+  elements.search.addEventListener("input", (event) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.query = event.target.value.trim();
+      resetVisible();
+      render({ animate: false, animateCards: false });
+    }, 80);
+  });
+
+  elements.searchClear.addEventListener("click", () => {
+    state.query = "";
+    resetVisible();
+    render();
+    elements.search.focus();
+  });
+
+  elements.domainNav.addEventListener("click", (event) => {
+    const group = event.target.closest("button[data-filter-group]");
+    const section = event.target.closest("button[data-section]");
+    if (group) setGroup(group.dataset.filterGroup);
+    else if (section) setSection(section.dataset.section);
+  });
+
+  elements.mobileGroup.addEventListener("change", (event) => setGroup(event.target.value));
+  elements.mobileDomain.addEventListener("change", (event) => setSection(event.target.value));
+
+  elements.tagFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-tag]");
+    if (button) toggleTag(button.dataset.tag);
+  });
+
+  elements.grid.addEventListener("click", (event) => {
+    const section = event.target.closest("button[data-filter-section]");
+    const tag = event.target.closest("button[data-filter-tag]");
+    const clear = event.target.closest("button[data-clear-empty]");
+    const save = event.target.closest("button[data-save-resource]");
+    const details = event.target.closest("button[data-open-resource]");
+    if (section) setSection(section.dataset.filterSection);
+    else if (tag) toggleTag(tag.dataset.filterTag);
+    else if (clear) clearFilters();
+    else if (save) toggleSaved(save.dataset.saveResource);
+    else if (details) openResource(details.dataset.openResource);
+  });
+
+  elements.activeFilters.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-remove]");
+    if (!button) return;
+    if (button.dataset.remove === "query") state.query = "";
+    if (button.dataset.remove === "group") state.group = "";
+    if (button.dataset.remove === "section") state.section = "";
+    if (button.dataset.remove === "tag") state.tags.delete(button.dataset.value);
+    if (button.dataset.remove === "featured") state.featured = false;
+    if (button.dataset.remove === "saved") state.savedOnly = false;
+    resetVisible();
+    render();
+  });
+
+  elements.featuredOnly.addEventListener("change", (event) => {
+    state.featured = event.target.checked;
+    resetVisible();
+    render();
+  });
+
+  elements.savedOnly.addEventListener("change", (event) => {
+    state.savedOnly = event.target.checked;
+    resetVisible();
+    render();
+  });
+
+  elements.sortOrder.addEventListener("change", (event) => {
+    state.sort = event.target.value;
+    render();
+  });
+
+  elements.gridView.addEventListener("click", () => {
+    state.view = "grid";
+    localStorage.setItem("awesome-defence-view", state.view);
+    render();
+  });
+
+  elements.listView.addEventListener("click", () => {
+    state.view = "list";
+    localStorage.setItem("awesome-defence-view", state.view);
+    render();
+  });
+
+  elements.clearFilters.addEventListener("click", clearFilters);
+  elements.loadMore.addEventListener("click", () => {
+    state.visible += PAGE_SIZE;
+    renderResults();
+  });
+}
+
+function bindDialogEvents() {
+  elements.shortlistOpen.addEventListener("click", openShortlist);
+  elements.shortlistClose.addEventListener("click", () => elements.shortlistDialog.close());
+  elements.shortlistDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    elements.shortlistDialog.close();
+  });
+  elements.shortlistDialog.addEventListener("click", (event) => {
+    if (event.target === elements.shortlistDialog) elements.shortlistDialog.close();
+  });
+  elements.shortlistContent.addEventListener("click", (event) => {
+    const remove = event.target.closest("button[data-remove-saved]");
+    const details = event.target.closest("button[data-open-resource]");
+    if (remove) toggleSaved(remove.dataset.removeSaved);
+    else if (details) openResource(details.dataset.openResource);
+  });
+  elements.shortlistCopy.addEventListener("click", async () => {
+    await copyText(shortlistMarkdown());
+    showToast("Shortlist copied as Markdown");
+  });
+  elements.shortlistDownload.addEventListener("click", downloadShortlist);
+
+  elements.resourceDialogClose.addEventListener("click", () => closeResource());
+  elements.resourceDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeResource();
+  });
+  elements.resourceDialog.addEventListener("click", (event) => {
+    if (event.target === elements.resourceDialog) closeResource();
+  });
+  elements.resourceDialogContent.addEventListener("click", async (event) => {
+    const save = event.target.closest("button[data-save-resource]");
+    const details = event.target.closest("button[data-open-resource]");
+    const section = event.target.closest("button[data-detail-section]");
+    const tag = event.target.closest("button[data-detail-tag]");
+    const copy = event.target.closest("button[data-copy-resource-link]");
+    const workflow = event.target.closest("button[data-open-workflow]");
+    if (save) toggleSaved(save.dataset.saveResource);
+    else if (details) openResource(details.dataset.openResource);
+    else if (workflow && indexes.workflows.has(workflow.dataset.openWorkflow)) {
+      state.resourceId = "";
+      state.mode = "workflows";
+      state.workflowId = workflow.dataset.openWorkflow;
+      if (elements.resourceDialog.open) elements.resourceDialog.close();
+      render({ historyMode: "replace", transitionType: "mode" });
+      requestAnimationFrame(() => document.querySelector("#workflows")?.scrollIntoView({ block: "start" }));
+    }
+    else if (section) leaveResourceForFilter(() => {
+      state.section = section.dataset.detailSection;
+      state.group = "";
+    });
+    else if (tag) leaveResourceForFilter(() => {
+      state.tags.add(tag.dataset.detailTag);
+    });
+    else if (copy) {
+      await copyText(window.location.href);
+      showToast("Resource link copied");
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    readUrlState();
+    render({ animate: false, animateCards: false });
+    syncResourceDialog();
+  });
+}
+
+function setTheme(theme, persist = true) {
+  document.documentElement.dataset.theme = theme;
+  if (persist) localStorage.setItem("awesome-defence-theme", theme);
+  const dark = theme === "dark";
+  elements.themeToggle.innerHTML = icon(dark ? "sun" : "moon");
+  elements.themeToggle.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
+  elements.themeToggle.title = dark ? "Use light theme" : "Use dark theme";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#11130f" : "#f2f0e8";
+}
+
+function bindTheme() {
+  setTheme(document.documentElement.dataset.theme, false);
+  elements.themeToggle.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    updateWithTransition(() => setTheme(theme), "theme");
+  });
+}
+
+async function initialize() {
+  bindTheme();
+  try {
+    const response = await fetch("./catalog.json");
+    if (!response.ok) throw new Error(`Catalogue request failed with ${response.status}`);
+    state.catalogue = await response.json();
+    buildIndexes();
+    readUrlState();
+
+    elements.resourceTotal.textContent = state.catalogue.meta.resourceCount.toLocaleString();
+    elements.domainTotal.textContent = state.catalogue.meta.sectionCount.toLocaleString();
+    elements.tagTotal.textContent = state.catalogue.meta.tagCount.toLocaleString();
+    elements.workflowNavCount.textContent = state.catalogue.meta.workflowCount.toLocaleString();
+    elements.workflowNavCount.setAttribute(
+      "aria-label",
+      `${state.catalogue.meta.workflowCount} ${state.catalogue.meta.workflowCount === 1 ? "workflow" : "workflows"}`,
+    );
+    elements.domainCountLabel.textContent = `${String(state.catalogue.meta.sectionCount).padStart(2, "0")} domains / ${state.catalogue.meta.groupCount} capabilities`;
+
+    renderDomainNavigation();
+    renderTagFilters();
+    bindCatalogueEvents();
+    bindModeEvents();
+    bindDialogEvents();
+    render({ animate: false });
+    syncResourceDialog();
+  } catch (error) {
+    console.error(error);
+    elements.resultCount.textContent = "Catalogue unavailable";
+    elements.grid.setAttribute("aria-busy", "false");
+    elements.grid.innerHTML = `<div class="empty-state error-state" role="alert">
+      <span class="empty-index">ERR</span>
+      <h3>The generated index could not be loaded.</h3>
+      <p>The complete catalogue remains available in the repository.</p>
+      <a href="${REPOSITORY_URL}" target="_blank" rel="noreferrer">Open the README ${icon("external")}</a>
+    </div>`;
+  }
+}
+
+initialize();

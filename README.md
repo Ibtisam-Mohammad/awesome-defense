@@ -5,7 +5,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/Ibtisam-Mohammad/awesome-defense.svg?style=social&label=Star)](https://github.com/Ibtisam-Mohammad/awesome-defense/stargazers)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-> A curated list of open-source and public resources for physical defence, defence equipment, emergency-response, unmanned systems, sensing, field communications, geospatial intelligence, simulation, and command-and-control.
+> A curated list of open-source and public resources for physical defence, defence equipment, emergency-response, unmanned systems, sensing, field communications, geospatial intelligence, simulation, and command-and-control. **[Browse the searchable catalogue and source-backed workflows](https://ibtisam-mohammad.github.io/awesome-defense/).**
 
 ## Contents
 

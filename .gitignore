@@ -4,6 +4,9 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 node_modules/
+dist/
+playwright-report/
+test-results/
 .cache/
 .tmp/
 data/audit/*.json

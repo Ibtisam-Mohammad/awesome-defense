@@ -25,6 +25,9 @@ jobs:
       - name: Validate README structure and duplicate report
         run: python3 scripts/validate_readme.py --check-duplicate-report docs/duplicate-urls.md
 
+      - name: Check generated website catalogue
+        run: python3 scripts/build_site_data.py --check
+
       - name: Audit resource metadata shape
         run: python3 scripts/audit_resources.py --write-report /tmp/resource-audit.md --fail-on-severity high
 
@@ -53,3 +56,30 @@ jobs:
           args: --config lychee.toml './**/*.md'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build and test website
+        run: npm test

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A searchable catalogue of open-source and public resources for physical defence, unmanned systems, sensing, communications, geospatial intelligence, simulation, and emergency response."
+    />
+    <meta name="theme-color" content="#f2f0e8" />
+    <title>Awesome Defence | Open systems catalogue</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        const saved = localStorage.getItem("awesome-defence-theme");
+        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <defs>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24">
+          <path d="M15 3h6v6"></path>
+          <path d="M10 14 21 3"></path>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        </symbol>
+        <symbol id="icon-github" viewBox="0 0 24 24">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.7-1.6 6.7-7.3A5.7 5.7 0 0 0 19.2 3a5.3 5.3 0 0 0-.1-3S17.9-.4 15 1.5a13.4 13.4 0 0 0-7 0C5.1-.4 3.9 0 3.9 0a5.3 5.3 0 0 0-.1 3 5.7 5.7 0 0 0-1.5 4.2c0 5.7 3.4 6.9 6.7 7.3A4.8 4.8 0 0 0 8 18v4"></path>
+          <path d="M8 19c-3 .9-3-1.5-4-2"></path>
+        </symbol>
+        <symbol id="icon-grid" viewBox="0 0 24 24">
+          <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+          <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+          <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+          <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+        </symbol>
+        <symbol id="icon-list" viewBox="0 0 24 24">
+          <path d="M8 6h13"></path>
+          <path d="M8 12h13"></path>
+          <path d="M8 18h13"></path>
+          <path d="M3 6h.01"></path>
+          <path d="M3 12h.01"></path>
+          <path d="M3 18h.01"></path>
+        </symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"></path>
+        </symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.42 1.42"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6"></path>
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24">
+          <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1Z"></path>
+        </symbol>
+        <symbol id="icon-bookmark" viewBox="0 0 24 24">
+          <path d="M19 21 12 16l-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+          <rect width="14" height="14" x="8" y="8" rx="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <path d="m7 10 5 5 5-5"></path>
+          <path d="M12 15V3"></path>
+        </symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24">
+          <path d="M3 6h18"></path>
+          <path d="M8 6V4h8v2"></path>
+          <path d="M19 6 18 21H6L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path d="m12.8 2.6 8.4 4.2a.9.9 0 0 1 0 1.6l-8.4 4.2a1.8 1.8 0 0 1-1.6 0L2.8 8.4a.9.9 0 0 1 0-1.6l8.4-4.2a1.8 1.8 0 0 1 1.6 0Z"></path>
+          <path d="m22 12-9.2 4.6a1.8 1.8 0 0 1-1.6 0L2 12"></path>
+          <path d="m22 16-9.2 4.6a1.8 1.8 0 0 1-1.6 0L2 16"></path>
+        </symbol>
+        <symbol id="icon-workflow" viewBox="0 0 24 24">
+          <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+          <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+          <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+        </symbol>
+        <symbol id="icon-shield-check" viewBox="0 0 24 24">
+          <path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </symbol>
+        <symbol id="icon-file" viewBox="0 0 24 24">
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </symbol>
+        <symbol id="icon-circle-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m9 12 2 2 4-4"></path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Awesome Defence home">
+        <span class="brand-mark" aria-hidden="true">AD</span>
+        <span class="brand-name">Awesome Defence</span>
+      </a>
+      <nav class="app-nav" aria-label="Primary">
+        <a href="./" data-app-mode="catalogue" aria-current="page">Catalogue</a>
+        <a href="?mode=workflows" data-app-mode="workflows">
+          Workflows
+          <span id="workflow-nav-count" aria-label="Loading workflow count">...</span>
+        </a>
+      </nav>
+      <nav class="header-actions" aria-label="Project links">
+        <a
+          class="header-link"
+          href="https://github.com/Ibtisam-Mohammad/awesome-defense/blob/main/CONTRIBUTING.md"
+          target="_blank"
+          rel="noreferrer"
+        >Contribute</a>
+        <a
+          class="icon-button github-button"
+          href="https://github.com/Ibtisam-Mohammad/awesome-defense"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View source on GitHub"
+          title="View source on GitHub"
+        >
+          <svg class="icon"><use href="#icon-github"></use></svg>
+        </a>
+        <button class="shortlist-button" id="shortlist-open" type="button" aria-label="Open shortlist">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+          <span class="shortlist-label">Shortlist</span>
+          <span class="shortlist-count" id="shortlist-count">0</span>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Use dark theme" title="Use dark theme">
+          <svg class="icon"><use href="#icon-moon"></use></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="masthead" aria-labelledby="page-title">
+        <img
+          class="masthead-image"
+          src="./assets/blue-marble-february.jpg"
+          width="5400"
+          height="2700"
+          alt=""
+          fetchpriority="high"
+        />
+        <div class="masthead-scrim" aria-hidden="true"></div>
+        <div class="masthead-inner">
+          <p class="eyebrow">Open systems / public knowledge / physical defence</p>
+          <h1 id="page-title">Awesome Defence</h1>
+          <p class="masthead-copy">
+            A curated field index for unmanned systems, sensing, communications, geospatial intelligence,
+            simulation, infrastructure, and emergency response.
+          </p>
+          <dl class="masthead-stats" aria-label="Catalogue summary">
+            <div>
+              <dt id="resource-total">...</dt>
+              <dd>unique resources</dd>
+            </div>
+            <div>
+              <dt id="domain-total">...</dt>
+              <dd>operational domains</dd>
+            </div>
+            <div>
+              <dt id="tag-total">...</dt>
+              <dd>evidence tags</dd>
+            </div>
+          </dl>
+        </div>
+        <a
+          class="image-credit"
+          href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
+          target="_blank"
+          rel="noreferrer"
+        >NASA Blue Marble</a>
+      </section>
+
+      <section class="search-band" aria-label="Catalogue search" data-mode-section="catalogue">
+        <div class="search-band-inner">
+          <div class="search-field">
+            <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <label class="sr-only" for="catalog-search">Search the catalogue</label>
+            <input
+              id="catalog-search"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              placeholder="Search tools, workflows, standards, datasets..."
+            />
+            <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
+              <svg class="icon"><use href="#icon-x"></use></svg>
+            </button>
+          </div>
+
+          <div class="mobile-filter-controls">
+            <label class="mobile-domain-control" for="mobile-group">
+              <span>Capability</span>
+              <select id="mobile-group">
+                <option value="">All capabilities</option>
+              </select>
+            </label>
+            <label class="mobile-domain-control" for="mobile-domain">
+              <span>Domain</span>
+              <select id="mobile-domain">
+                <option value="">All domains</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title" data-mode-section="catalogue">
+        <aside class="domain-panel" aria-label="Filter by domain">
+          <div class="panel-heading">
+            <p class="panel-label">Coverage index</p>
+            <span id="domain-count-label">00 domains</span>
+          </div>
+          <nav id="domain-nav" class="domain-nav" aria-label="Catalogue domains"></nav>
+        </aside>
+
+        <div class="results-panel">
+          <div class="results-heading">
+            <div>
+              <p class="section-index">Catalogue / <span id="active-domain-label">All domains</span></p>
+              <h2 id="catalogue-title" data-testid="result-count" aria-live="polite">Loading catalogue...</h2>
+            </div>
+            <div class="view-options">
+              <label class="sort-control" for="sort-order">
+                <span>Sort</span>
+                <select id="sort-order">
+                  <option value="curated">Curated order</option>
+                  <option value="az">A to Z</option>
+                </select>
+              </label>
+              <div class="segmented-control" aria-label="Result layout">
+                <button type="button" id="grid-view" aria-label="Grid view" title="Grid view" aria-pressed="true">
+                  <svg class="icon"><use href="#icon-grid"></use></svg>
+                </button>
+                <button type="button" id="list-view" aria-label="List view" title="List view" aria-pressed="false">
+                  <svg class="icon"><use href="#icon-list"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-filters" aria-label="Quick filters">
+            <div class="binary-filters">
+              <label class="featured-toggle">
+                <input id="featured-only" type="checkbox" />
+                <span class="toggle-track" aria-hidden="true"><span></span></span>
+                <span>Start here</span>
+              </label>
+              <label class="featured-toggle saved-toggle">
+                <input id="saved-only" type="checkbox" />
+                <span class="toggle-track" aria-hidden="true"><span></span></span>
+                <span>Saved <small id="saved-filter-count">0</small></span>
+              </label>
+            </div>
+            <div class="tag-filters" id="tag-filters"></div>
+          </div>
+
+          <div class="active-filter-row" id="active-filter-row" hidden>
+            <div id="active-filters" class="active-filters"></div>
+            <button class="text-button" id="clear-filters" type="button">Clear all filters</button>
+          </div>
+
+          <div class="resource-grid" id="resource-grid" aria-busy="true">
+            <div class="loading-state" role="status">Building the index...</div>
+          </div>
+
+          <div class="load-more-row" id="load-more-row" hidden>
+            <button class="load-more-button" id="load-more" type="button">Load more</button>
+            <span id="shown-count"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow-library" id="workflows" aria-labelledby="workflow-library-title" data-mode-section="workflows" hidden>
+        <header class="workflow-library-heading">
+          <div>
+            <p class="eyebrow">Source-backed task recipes</p>
+            <h2 id="workflow-library-title">Workflows</h2>
+            <p>
+              Trace a task across tools, file handoffs, assumptions, and validation gates without treating proximity in the catalogue as integration evidence.
+            </p>
+          </div>
+          <div class="workflow-method-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
+            <div>
+              <strong>Evidence rule</strong>
+              <p>Every stage, relationship, check, and factual limitation must cite a reviewed primary source.</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="workflow-workspace">
+          <aside class="workflow-index-panel" aria-labelledby="workflow-index-title">
+            <div class="panel-heading">
+              <p class="panel-label" id="workflow-index-title">Recipe index</p>
+              <span id="workflow-count-label">00 workflows</span>
+            </div>
+            <nav class="workflow-index" id="workflow-index" aria-label="Available workflows"></nav>
+          </aside>
+          <article class="workflow-detail" id="workflow-detail" tabindex="-1">
+            <div class="loading-state" role="status">Loading workflow evidence...</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="source-band" aria-labelledby="source-title">
+        <div>
+          <p class="eyebrow">Curated in public</p>
+          <h2 id="source-title">Every entry. Every claim. Traceable.</h2>
+        </div>
+        <p>
+          Catalogue records come from the project README. Workflow relationships live in a separate reviewed data file and cannot build without known resources and evidence references.
+        </p>
+        <div class="source-links">
+          <a href="https://github.com/Ibtisam-Mohammad/awesome-defense" target="_blank" rel="noreferrer">
+            View source
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+          <a href="https://github.com/Ibtisam-Mohammad/awesome-defense/issues/new/choose" target="_blank" rel="noreferrer">
+            Suggest a resource
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+          <a href="https://github.com/Ibtisam-Mohammad/awesome-defense/blob/main/data/workflows.json" target="_blank" rel="noreferrer">
+            Review workflow data
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Awesome Defence. Public resources for physical systems and operational research.</p>
+      <p>Catalogue content released under CC0 1.0.</p>
+    </footer>
+
+    <dialog class="side-dialog resource-dialog" id="resource-dialog" aria-labelledby="resource-dialog-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Resource record</span>
+          </div>
+          <button class="icon-button" id="resource-dialog-close" type="button" aria-label="Close resource details" title="Close">
+            <svg class="icon"><use href="#icon-x"></use></svg>
+          </button>
+        </header>
+        <div class="dialog-content" id="resource-dialog-content"></div>
+      </div>
+    </dialog>
+
+    <dialog class="side-dialog shortlist-dialog" id="shortlist-dialog" aria-labelledby="shortlist-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+            <span>Research shortlist</span>
+          </div>
+          <button class="icon-button" id="shortlist-close" type="button" aria-label="Close shortlist" title="Close">
+            <svg class="icon"><use href="#icon-x"></use></svg>
+          </button>
+        </header>
+        <div class="dialog-content shortlist-content" id="shortlist-content"></div>
+        <footer class="dialog-footer">
+          <button type="button" class="secondary-action" id="shortlist-copy">
+            <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+            Copy Markdown
+          </button>
+          <button type="button" class="primary-action" id="shortlist-download">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+            Download
+          </button>
+        </footer>
+      </div>
+    </dialog>
+
+    <div class="status-toast" id="status-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="noscript">JavaScript is required for catalogue search. The complete list remains available in the project README.</div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
