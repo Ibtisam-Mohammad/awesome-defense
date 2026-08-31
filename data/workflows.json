@@ -10,12 +10,41 @@
       "description": "Separate primary sources support the producer and consumer sides of a file handoff. Native integration is not claimed."
     }
   },
+  "evidenceClasses": {
+    "documentation": {
+      "label": "Maintainer documentation",
+      "description": "A maintainer-controlled source documents a capability, format, interface, or constraint. This does not prove a successful deployment."
+    },
+    "worked-example": {
+      "label": "Maintainer worked example",
+      "description": "A maintainer-controlled source provides concrete sample data, commands, or an exercised sequence. This is stronger than a feature statement but is not field-use evidence."
+    },
+    "usage-report": {
+      "label": "Named public usage report",
+      "description": "A named organization publicly reports using the resource in a real activity. This class must identify the user, context, and source."
+    }
+  },
+  "sourceTypes": {
+    "official-documentation": {
+      "label": "Official documentation",
+      "description": "Documentation or a README controlled by the project maintainer."
+    },
+    "official-worked-example": {
+      "label": "Official worked example",
+      "description": "A maintainer-published tutorial or example with concrete inputs and outputs."
+    },
+    "official-sample-data": {
+      "label": "Official sample data",
+      "description": "A maintainer-published sample or test-data index suitable for reproducing part of a workflow."
+    }
+  },
   "sources": [
     {
       "id": "qgc-survey-v5-1",
       "title": "Survey (Plan Pattern)",
       "publisher": "QGroundControl",
       "type": "official-documentation",
+      "evidenceClass": "documentation",
       "url": "https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/plan_view/pattern_survey.html",
       "accessed": "2026-08-31",
       "supports": [
@@ -28,6 +57,7 @@
       "title": "Image Geolocation Files",
       "publisher": "OpenDroneMap",
       "type": "official-documentation",
+      "evidenceClass": "documentation",
       "url": "https://docs.opendronemap.org/geo/",
       "accessed": "2026-08-31",
       "supports": [
@@ -40,6 +70,7 @@
       "title": "ODM README: Quickstart and Viewing Results",
       "publisher": "OpenDroneMap",
       "type": "official-documentation",
+      "evidenceClass": "documentation",
       "url": "https://github.com/OpenDroneMap/ODM#quickstart",
       "accessed": "2026-08-31",
       "supports": [
@@ -52,6 +83,7 @@
       "title": "OpenDroneMap Outputs",
       "publisher": "OpenDroneMap",
       "type": "official-documentation",
+      "evidenceClass": "documentation",
       "url": "https://docs.opendronemap.org/outputs/",
       "accessed": "2026-08-31",
       "supports": [
@@ -65,6 +97,7 @@
       "title": "High Precision Workflows: Map Accuracy",
       "publisher": "OpenDroneMap",
       "type": "official-documentation",
+      "evidenceClass": "documentation",
       "url": "https://docs.opendronemap.org/map-accuracy/",
       "accessed": "2026-08-31",
       "supports": [
@@ -77,10 +110,188 @@
       "title": "Exploring Data Formats and Fields",
       "publisher": "QGIS",
       "type": "official-documentation",
+      "evidenceClass": "documentation",
       "url": "https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/supported_data.html",
       "accessed": "2026-08-31",
       "supports": [
         "QGIS uses georeferencing information embedded in raster layers such as GeoTIFF to display them correctly."
+      ]
+    },
+    {
+      "id": "odmdata-index",
+      "title": "ODMData Example Dataset Index",
+      "publisher": "OpenDroneMap",
+      "type": "official-sample-data",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/OpenDroneMap/ODMdata",
+      "accessed": "2026-09-01",
+      "supports": [
+        "OpenDroneMap maintains an index of example image datasets with image counts, download sizes, geolocation characteristics, and notes.",
+        "The index identifies datasets with known successful processing separately from other examples."
+      ]
+    },
+    {
+      "id": "px4-logging-main",
+      "title": "PX4 Logging",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/PX4/PX4-Autopilot/blob/main/docs/en/dev_log/logging.md",
+      "accessed": "2026-09-01",
+      "supports": [
+        "The PX4 system logger writes ULog output and normally creates a new log for each arming session on the SD card.",
+        "The default logging configuration is intended to collect logs for Flight Review.",
+        "PX4 mission logs are smaller additional logs and cannot be used with Flight Review."
+      ]
+    },
+    {
+      "id": "px4-flight-review-readme",
+      "title": "Flight Review README",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/PX4/flight_review",
+      "accessed": "2026-09-01",
+      "supports": [
+        "Flight Review accepts ULog flight logs and analyzes them in a browser.",
+        "The application can be run locally with a named ULog file.",
+        "The repository documents uploading ULog files with a tool from PX4-Autopilot."
+      ]
+    },
+    {
+      "id": "px4-flight-review-guide-main",
+      "title": "Log Analysis Using Flight Review",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.px4.io/main/en/log/flight_review",
+      "accessed": "2026-09-01",
+      "supports": [
+        "Flight Review plots can be used to analyze general vehicle condition.",
+        "Interpreting acceptable plot ranges requires experience and should draw on multiple charts.",
+        "The guide documents checks for vibration, actuator output, GPS uncertainty, estimator state, sampling regularity, and logged messages."
+      ]
+    },
+    {
+      "id": "px4-plotjuggler-sample",
+      "title": "PX4 Boat Testing ULog Example",
+      "publisher": "PX4",
+      "type": "official-sample-data",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/PX4/PX4-Autopilot/blob/main/docs/en/log/plotjuggler_log_analysis.md",
+      "accessed": "2026-09-01",
+      "supports": [
+        "PX4 publishes a boat-testing ULog and an analysis layout as sample data for log analysis.",
+        "The sample is a ULog file, which is the input format accepted by Flight Review."
+      ]
+    },
+    {
+      "id": "meshtastic-tak-guide",
+      "title": "TAK Integration",
+      "publisher": "Meshtastic",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/meshtastic/meshtastic/blob/master/docs/software/android/user/tak.md",
+      "accessed": "2026-09-01",
+      "supports": [
+        "Meshtastic documents TAK-compatible CoT position sharing and the Meshtastic ATAK Plugin as a bridge between ATAK and the mesh.",
+        "Once configured, Meshtastic nodes can appear as markers, chat can bridge, and position updates can flow between Meshtastic and TAK.",
+        "TAK integration requires specific node roles and module configuration, and channel settings must match."
+      ]
+    },
+    {
+      "id": "meshtastic-atak-plugin-readme",
+      "title": "Meshtastic ATAK Plugin README",
+      "publisher": "Meshtastic",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/meshtastic/ATAK-Plugin",
+      "accessed": "2026-09-01",
+      "supports": [
+        "The plugin sends and receives PLI, GeoChat, and other CoT events through the Meshtastic Android service.",
+        "The plugin documents the conversion path between ATAK CoT events and Meshtastic protobuf packets.",
+        "Channel, hop, reporting, relay, and file-transfer settings affect the resulting data flow."
+      ]
+    },
+    {
+      "id": "readsb-readme",
+      "title": "readsb README and JSON Output",
+      "publisher": "readsb",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/wiedehopf/readsb",
+      "accessed": "2026-09-01",
+      "supports": [
+        "readsb can decode ADS-B data and periodically write JSON output, including aircraft.json.",
+        "The decoder exposes controls for output intervals, receiver location, input devices, and network feeds.",
+        "The project warns that it is continually developed and may contain defects."
+      ]
+    },
+    {
+      "id": "adsbcot-readme",
+      "title": "ADSBCOT README",
+      "publisher": "Sensors and Signals",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/snstac/adsbcot/blob/main/README.md",
+      "accessed": "2026-09-01",
+      "supports": [
+        "ADSBCOT converts ADS-B messages into Cursor on Target events while retaining aircraft track metadata.",
+        "ADSBCOT lists readsb as a supported decoder.",
+        "The gateway documents CoT compatibility with TAK products and TAK Server."
+      ]
+    },
+    {
+      "id": "aryaos-air-adsb",
+      "title": "Deploy Aircraft ADS-B",
+      "publisher": "AryaOS / Sensors and Signals",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/snstac/aryaos/blob/main/docs/deploy/air-adsb.md",
+      "accessed": "2026-09-01",
+      "supports": [
+        "The deployment guide documents readsb writing aircraft.json for ADSBCOT to read and convert to CoT.",
+        "The guide provides concrete service, file, and output checks for the decoder-to-gateway sequence."
+      ]
+    },
+    {
+      "id": "tak-protocol-readme",
+      "title": "TAK Protocol README",
+      "publisher": "TAK Product Center",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/TAK-Product-Center/atak-civ/blob/main/takproto/README.txt",
+      "accessed": "2026-09-01",
+      "supports": [
+        "Traditional TAK streaming connections exchange XML Cursor on Target event messages with TAK servers.",
+        "TAK clients and servers negotiate protocol support while retaining the traditional CoT XML path."
+      ]
+    },
+    {
+      "id": "pdal-las-reader",
+      "title": "PDAL LAS Reader",
+      "publisher": "PDAL",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://pdal.io/en/latest/stages/readers.las.html",
+      "accessed": "2026-09-01",
+      "supports": [
+        "PDAL provides a LAS reader for LAS and compressed LAZ point-cloud files.",
+        "Reader metadata and spatial-reference handling should be inspected before transformation."
+      ]
+    },
+    {
+      "id": "pdal-denoising-2-9-1",
+      "title": "PDAL Workshop: Removing Noise",
+      "publisher": "PDAL",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://pdal.io/en/2.9.1/workshop/manipulation/denoising/denoising.html",
+      "accessed": "2026-09-01",
+      "supports": [
+        "The workshop runs a PDAL pipeline over an airborne LAZ file, classifies and removes selected outliers, and writes LAZ and COPC outputs.",
+        "The workshop explicitly opens the resulting COPC file in QGIS.",
+        "The outlier filter requires the full dataset in memory and its aggressiveness is controlled by parameters."
       ]
     }
   ],
@@ -98,6 +309,17 @@
         "The selected vehicle, autopilot, and camera are compatible with the mission plan and can capture the required imagery.",
         "An operator can transfer the camera files from the vehicle or payload storage to the processing host.",
         "Flight authorization, site safety, weather, and data-handling requirements are resolved outside this software recipe."
+      ],
+      "sampleData": [
+        {
+          "title": "OpenDroneMap example datasets",
+          "format": "Aerial image collections",
+          "url": "https://github.com/OpenDroneMap/ODMdata",
+          "note": "Use an example marked as having known successful processing; dataset sizes and geolocation characteristics vary.",
+          "evidence": [
+            "odmdata-index"
+          ]
+        }
       ],
       "stages": [
         {
@@ -260,6 +482,619 @@
           "text": "DTM and DSM products are not assumed in this baseline because OpenDroneMap only creates them when the corresponding options are used.",
           "evidence": [
             "odm-outputs-3-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "px4-log-to-flight-review",
+      "title": "PX4 flight log to browser review",
+      "category": "Flight Operations",
+      "summary": "Retain a full PX4 ULog from a vehicle run and open it in PX4 Flight Review for structured browser-based inspection.",
+      "outcome": "A PX4 ULog loaded in Flight Review with plots and logged messages available for an experienced reviewer.",
+      "evidenceType": "direct",
+      "reviewed": "2026-09-01",
+      "claimBoundary": "This recipe verifies a documented log handoff and review surface. It does not diagnose a vehicle automatically, prove airworthiness, or replace inspection and domain judgment.",
+      "assumptions": [
+        "The PX4 target has suitable logging storage or a supported log-streaming path.",
+        "The retained log is authorized for the selected local or hosted Flight Review instance.",
+        "A reviewer understands the vehicle configuration and the operating context represented by the log."
+      ],
+      "sampleData": [
+        {
+          "title": "PX4 boat-testing ULog",
+          "format": "ULog (.ulg)",
+          "url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/main/docs/assets/flight_log_analysis/plot_juggler/sample_log_boat_testing_2022-7-28-13-31-16.ulg",
+          "note": "PX4 publishes this sample for log-analysis practice. Its vehicle and test context are not representative of every PX4 configuration.",
+          "evidence": [
+            "px4-plotjuggler-sample"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "record-full-ulog",
+          "title": "Record a full flight log",
+          "resourceUrl": "https://github.com/PX4/PX4-Autopilot",
+          "purpose": "Use the PX4 logger to retain the configured uORB topics in a ULog suitable for flight reporting and review.",
+          "inputs": [
+            "PX4 vehicle runtime data",
+            "Logging profile and storage configuration"
+          ],
+          "outputs": [
+            "Full ULog flight file (.ulg)"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "px4-logging-main"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Retain the full ULog rather than the small PX4 mission log, which is not accepted by Flight Review.",
+              "evidence": [
+                "px4-logging-main"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "review-ulog",
+          "title": "Open and inspect the ULog",
+          "resourceUrl": "https://github.com/PX4/flight_review",
+          "purpose": "Load the ULog in Flight Review and inspect plots, logged messages, and vehicle-condition indicators relevant to the review question.",
+          "inputs": [
+            "Full PX4 ULog flight file (.ulg)"
+          ],
+          "outputs": [
+            "Browser-based flight plots",
+            "Logged-message and condition review notes"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "px4-flight-review-readme",
+            "px4-flight-review-guide-main"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Review multiple relevant plots and the logging-quality indicators; do not infer condition from a single chart.",
+              "evidence": [
+                "px4-flight-review-guide-main"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "record-full-ulog",
+          "to": "review-ulog",
+          "label": "PX4 ULog handoff",
+          "method": "Documented native log upload or local file open",
+          "artifact": "Full ULog flight file (.ulg)",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "PX4 documents ULog as its logger output and Flight Review explicitly accepts ULog files, including a PX4-Autopilot upload utility.",
+          "evidence": [
+            "px4-logging-main",
+            "px4-flight-review-readme"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "full-log-present",
+          "label": "Full ULog retained",
+          "detail": "The artifact is a readable full ULog, not the reduced mission-log format.",
+          "evidence": [
+            "px4-logging-main"
+          ]
+        },
+        {
+          "id": "review-loads",
+          "label": "Flight Review loads the file",
+          "detail": "The selected Flight Review instance parses the ULog and presents the expected plots and logged messages.",
+          "evidence": [
+            "px4-flight-review-readme",
+            "px4-flight-review-guide-main"
+          ]
+        },
+        {
+          "id": "logging-quality-reviewed",
+          "label": "Logging quality reviewed",
+          "detail": "Sampling regularity and log dropouts are considered before the plots are used for conclusions.",
+          "evidence": [
+            "px4-flight-review-guide-main"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "PX4 states that interpreting acceptable plot ranges requires experience; the review surface is not an automatic diagnosis.",
+          "evidence": [
+            "px4-flight-review-guide-main"
+          ]
+        },
+        {
+          "text": "The published sample is a boat-testing ULog and should be treated as format practice rather than a baseline for another airframe.",
+          "evidence": [
+            "px4-plotjuggler-sample"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meshtastic-position-chat-atak",
+      "title": "Meshtastic position and chat into ATAK",
+      "category": "Tactical Communications",
+      "summary": "Configure Meshtastic TAK participation and use the official ATAK plugin to bridge supported position and chat traffic between the mesh and ATAK.",
+      "outcome": "Configured Meshtastic nodes and supported PLI or GeoChat messages represented in ATAK on connected Android devices.",
+      "evidenceType": "direct",
+      "reviewed": "2026-09-01",
+      "claimBoundary": "This recipe documents the software bridge. It does not establish radio range, spectrum authorization, traffic capacity, cryptographic suitability, or reliable service in a specific environment.",
+      "assumptions": [
+        "Compatible Meshtastic radio hardware, the Meshtastic Android app, ATAK-CIV, and the plugin are installed.",
+        "All participating nodes use the intended region, channel, and key configuration.",
+        "The Android device can connect to its Meshtastic radio over a supported link."
+      ],
+      "stages": [
+        {
+          "id": "configure-mesh-tak",
+          "title": "Configure mesh TAK participation",
+          "resourceUrl": "https://github.com/meshtastic/firmware",
+          "purpose": "Enable the TAK module and assign compatible node roles, channels, and position reporting on the Meshtastic network.",
+          "inputs": [
+            "Meshtastic radio hardware",
+            "Region, channel, role, and position settings"
+          ],
+          "outputs": [
+            "TAK-capable Meshtastic packet flow",
+            "Node position and supported message traffic"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "meshtastic-tak-guide"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Confirm the TAK module and required node role are enabled and every participant uses the same intended channel configuration.",
+              "evidence": [
+                "meshtastic-tak-guide"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bridge-into-atak",
+          "title": "Bridge supported events into ATAK",
+          "resourceUrl": "https://github.com/meshtastic/ATAK-Plugin",
+          "purpose": "Use the plugin and Meshtastic Android service to translate between ATAK CoT events and Meshtastic packets.",
+          "inputs": [
+            "Meshtastic packet flow through the Android service",
+            "ATAK PLI or GeoChat events"
+          ],
+          "outputs": [
+            "Meshtastic nodes on the ATAK map",
+            "Supported PLI and GeoChat events in ATAK"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "meshtastic-tak-guide",
+            "meshtastic-atak-plugin-readme"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Verify plugin connection state and test both position and chat with known participating nodes before relying on the display.",
+              "evidence": [
+                "meshtastic-tak-guide",
+                "meshtastic-atak-plugin-readme"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "configure-mesh-tak",
+          "to": "bridge-into-atak",
+          "label": "Meshtastic-to-ATAK bridge",
+          "method": "Official plugin through the Meshtastic Android service",
+          "artifact": "Meshtastic TAK packets and supported CoT event payloads",
+          "relationshipType": "documented-plugin",
+          "evidenceType": "direct",
+          "explanation": "Meshtastic documentation identifies the official plugin as the bridge, and the plugin documents its packet and CoT conversion path.",
+          "evidence": [
+            "meshtastic-tak-guide",
+            "meshtastic-atak-plugin-readme"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "mesh-config-matches",
+          "label": "Mesh configuration matches",
+          "detail": "TAK participation, node roles, channels, and encryption settings match across the test nodes.",
+          "evidence": [
+            "meshtastic-tak-guide"
+          ]
+        },
+        {
+          "id": "known-node-pli",
+          "label": "Known-node PLI observed",
+          "detail": "A known test node's current position is represented in ATAK through the plugin path.",
+          "evidence": [
+            "meshtastic-tak-guide",
+            "meshtastic-atak-plugin-readme"
+          ]
+        },
+        {
+          "id": "round-trip-chat",
+          "label": "Chat path exercised",
+          "detail": "A controlled GeoChat exchange is observed in both intended directions before broader use.",
+          "evidence": [
+            "meshtastic-atak-plugin-readme"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Standard Meshtastic client nodes do not automatically participate in TAK traffic; documented roles and module settings are required.",
+          "evidence": [
+            "meshtastic-tak-guide"
+          ]
+        },
+        {
+          "text": "Plugin reporting intervals, hop limits, and file-transfer constraints affect what can be carried over the mesh.",
+          "evidence": [
+            "meshtastic-atak-plugin-readme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adsb-decoder-to-tak-server",
+      "title": "Local ADS-B tracks to TAK Server",
+      "category": "Airspace Awareness",
+      "summary": "Decode a local ADS-B feed with readsb, convert its aircraft JSON into Cursor on Target events with ADSBCOT, and send the resulting stream to TAK Server.",
+      "outcome": "Current decoded aircraft reports transformed into CoT events and delivered to a configured TAK Server input.",
+      "evidenceType": "direct",
+      "reviewed": "2026-09-01",
+      "claimBoundary": "This recipe verifies a public decoder-to-gateway-to-server data path. It does not claim complete airspace coverage, authoritative identity, target-quality tracking, or suitability for safety-critical separation.",
+      "assumptions": [
+        "Reception and processing of the selected ADS-B source is lawful in the operating jurisdiction.",
+        "A supported receiver or network feed supplies readsb with usable reports.",
+        "TAK Server connectivity, authentication, certificates, and client distribution are configured separately."
+      ],
+      "stages": [
+        {
+          "id": "decode-adsb",
+          "title": "Decode ADS-B reports",
+          "resourceUrl": "https://github.com/wiedehopf/readsb",
+          "purpose": "Decode the selected ADS-B input and maintain periodically refreshed aircraft JSON output.",
+          "inputs": [
+            "Supported ADS-B receiver or network feed",
+            "Receiver location and decoder configuration"
+          ],
+          "outputs": [
+            "aircraft.json with current decoded aircraft reports"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "readsb-readme"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Confirm aircraft.json is present, recently modified, and populated by the intended receiver before starting the gateway.",
+              "evidence": [
+                "readsb-readme",
+                "aryaos-air-adsb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "convert-to-cot",
+          "title": "Convert aircraft reports to CoT",
+          "resourceUrl": "https://github.com/snstac/adsbcot",
+          "purpose": "Read the decoder output and transform supported aircraft fields into Cursor on Target events.",
+          "inputs": [
+            "readsb aircraft.json"
+          ],
+          "outputs": [
+            "Aircraft Cursor on Target events"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "adsbcot-readme",
+            "aryaos-air-adsb"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Verify the ADSBCOT service remains active and emits CoT after aircraft.json changes.",
+              "evidence": [
+                "aryaos-air-adsb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "route-through-tak-server",
+          "title": "Deliver CoT to TAK Server",
+          "resourceUrl": "https://github.com/TAK-Product-Center/Server",
+          "purpose": "Accept the configured CoT stream through the TAK Server messaging path for downstream authorized clients.",
+          "inputs": [
+            "Aircraft CoT event stream",
+            "Server endpoint and authentication material"
+          ],
+          "outputs": [
+            "Aircraft CoT events accepted by TAK Server"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "adsbcot-readme",
+            "tak-protocol-readme"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Confirm the server receives current test events through the intended authenticated connection before exposing them to clients.",
+              "evidence": [
+                "adsbcot-readme",
+                "tak-protocol-readme"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "decode-adsb",
+          "to": "convert-to-cot",
+          "label": "Aircraft JSON handoff",
+          "method": "Documented local file interface",
+          "artifact": "readsb aircraft.json",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "The AryaOS deployment guide explicitly documents readsb writing aircraft.json and ADSBCOT reading it.",
+          "evidence": [
+            "readsb-readme",
+            "adsbcot-readme",
+            "aryaos-air-adsb"
+          ]
+        },
+        {
+          "from": "convert-to-cot",
+          "to": "route-through-tak-server",
+          "label": "CoT stream handoff",
+          "method": "Documented TAK streaming connection",
+          "artifact": "XML Cursor on Target event stream",
+          "relationshipType": "documented-protocol",
+          "evidenceType": "direct",
+          "explanation": "ADSBCOT documents TAK Server as a supported CoT destination, and TAK documentation defines server streaming connections carrying CoT events.",
+          "evidence": [
+            "adsbcot-readme",
+            "tak-protocol-readme"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "decoder-output-current",
+          "label": "Decoder output is current",
+          "detail": "aircraft.json is updating and contains reports from the intended source.",
+          "evidence": [
+            "aryaos-air-adsb"
+          ]
+        },
+        {
+          "id": "cot-conversion-active",
+          "label": "CoT conversion is active",
+          "detail": "ADSBCOT emits aircraft events after new decoder reports arrive.",
+          "evidence": [
+            "adsbcot-readme",
+            "aryaos-air-adsb"
+          ]
+        },
+        {
+          "id": "server-ingest-confirmed",
+          "label": "Server ingest confirmed",
+          "detail": "TAK Server accepts current test CoT events over the configured streaming connection.",
+          "evidence": [
+            "adsbcot-readme",
+            "tak-protocol-readme"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "readsb is continually developed and its maintainer explicitly warns that defects can occur; service health and output freshness require monitoring.",
+          "evidence": [
+            "readsb-readme"
+          ]
+        },
+        {
+          "text": "This sequence stops at TAK Server ingest; authorized client configuration and confirmation of what each client renders remain separate checks.",
+          "evidence": [
+            "tak-protocol-readme"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odm-point-cloud-to-qgis",
+      "title": "ODM point cloud to QGIS review",
+      "category": "Mapping And Imagery",
+      "summary": "Take OpenDroneMap's georeferenced LAZ output, apply a declared PDAL preparation pipeline, write COPC, and open the result in QGIS.",
+      "outcome": "A prepared COPC point cloud loaded in QGIS with the source and processing artifacts retained for comparison.",
+      "evidenceType": "cross-source",
+      "reviewed": "2026-09-01",
+      "claimBoundary": "This recipe verifies file compatibility and a documented preparation pattern. It does not certify survey accuracy, prescribe universal outlier thresholds, or prove that filtered points were erroneous.",
+      "assumptions": [
+        "OpenDroneMap completed with a georeferenced LAZ output and retained processing metadata.",
+        "The processing host has enough memory for the selected PDAL filters and dataset size.",
+        "The operator has a reasoned, reviewable filter policy for the specific dataset."
+      ],
+      "sampleData": [
+        {
+          "title": "OpenDroneMap example datasets",
+          "format": "Aerial image collections",
+          "url": "https://github.com/OpenDroneMap/ODMdata",
+          "note": "Process a suitable example to create the LAZ input; the index records dataset size and geolocation characteristics.",
+          "evidence": [
+            "odmdata-index",
+            "odm-readme-quickstart"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "retain-odm-laz",
+          "title": "Retain the georeferenced point cloud",
+          "resourceUrl": "https://github.com/OpenDroneMap/ODM",
+          "purpose": "Use the OpenDroneMap reconstruction output as the source point cloud and retain its processing context.",
+          "inputs": [
+            "Processed aerial image project"
+          ],
+          "outputs": [
+            "Georeferenced LAZ point cloud",
+            "OpenDroneMap processing outputs and logs"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "odm-readme-quickstart",
+            "odm-outputs-3-6"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Confirm the LAZ belongs to the intended project and retain the coordinate-reference and reconstruction context before filtering.",
+              "evidence": [
+                "odm-outputs-3-6",
+                "odm-map-accuracy-3-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prepare-copc",
+          "title": "Prepare and convert the point cloud",
+          "resourceUrl": "https://github.com/PDAL/PDAL",
+          "purpose": "Read the LAZ through an explicit PDAL pipeline, apply reviewed filters, and write a COPC artifact for inspection.",
+          "inputs": [
+            "OpenDroneMap LAZ point cloud",
+            "Reviewed PDAL pipeline and filter parameters"
+          ],
+          "outputs": [
+            "Prepared COPC point cloud",
+            "Pipeline definition and execution record"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "pdal-las-reader",
+            "pdal-denoising-2-9-1"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Compare point counts, bounds, spatial reference, and removed classifications against the source before accepting the output.",
+              "evidence": [
+                "pdal-las-reader",
+                "pdal-denoising-2-9-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspect-copc",
+          "title": "Open the COPC in QGIS",
+          "resourceUrl": "https://github.com/qgis/QGIS",
+          "purpose": "Load the prepared COPC layer and visually compare its extent and retained structure with the source-processing context.",
+          "inputs": [
+            "Prepared COPC point cloud"
+          ],
+          "outputs": [
+            "COPC point-cloud layer in QGIS",
+            "Visual review notes"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "pdal-denoising-2-9-1"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Verify the layer extent and coordinate placement, then inspect whether filtering removed features that should have been retained.",
+              "evidence": [
+                "pdal-denoising-2-9-1",
+                "odm-map-accuracy-3-6"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "retain-odm-laz",
+          "to": "prepare-copc",
+          "label": "LAZ point-cloud handoff",
+          "method": "Cross-source file compatibility",
+          "artifact": "Georeferenced LAZ point cloud",
+          "relationshipType": "format-compatible",
+          "evidenceType": "cross-source",
+          "explanation": "OpenDroneMap documents LAZ output and PDAL separately documents LAS/LAZ input. Native OpenDroneMap-to-PDAL integration is not claimed.",
+          "evidence": [
+            "odm-outputs-3-6",
+            "pdal-las-reader"
+          ]
+        },
+        {
+          "from": "prepare-copc",
+          "to": "inspect-copc",
+          "label": "COPC visualization handoff",
+          "method": "Documented worked-example compatibility",
+          "artifact": "COPC point cloud (.copc.laz)",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "The PDAL workshop explicitly writes a COPC output and opens it in QGIS.",
+          "evidence": [
+            "pdal-denoising-2-9-1"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "source-metadata-retained",
+          "label": "Source context retained",
+          "detail": "The original LAZ, processing logs, and spatial-reference context remain available beside the derived COPC.",
+          "evidence": [
+            "odm-outputs-3-6",
+            "pdal-las-reader"
+          ]
+        },
+        {
+          "id": "filter-delta-reviewed",
+          "label": "Filter delta reviewed",
+          "detail": "Point counts, classifications, bounds, and removed structures are compared before the prepared result is accepted.",
+          "evidence": [
+            "pdal-denoising-2-9-1"
+          ]
+        },
+        {
+          "id": "copc-opens-in-qgis",
+          "label": "COPC opens in QGIS",
+          "detail": "The output loads at the expected extent and can be inspected as a point-cloud layer.",
+          "evidence": [
+            "pdal-denoising-2-9-1"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The PDAL outlier filter used in the worked example requires the full dataset in memory, so large inputs may require another partitioning strategy.",
+          "evidence": [
+            "pdal-denoising-2-9-1"
+          ]
+        },
+        {
+          "text": "Filter aggressiveness is parameter-dependent, and a successful visualization does not establish relative or absolute survey accuracy.",
+          "evidence": [
+            "pdal-denoising-2-9-1",
+            "odm-map-accuracy-3-6"
           ]
         }
       ]

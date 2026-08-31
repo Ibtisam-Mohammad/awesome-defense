@@ -112,12 +112,14 @@ CAPABILITY_GROUPS = (
         "id": "geospatial-response",
         "title": "Geospatial And Response",
         "shortTitle": "Geospatial",
-        "description": "Mapping, imagery, infrastructure assessment, disaster operations, and search and rescue.",
+        "description": "Mapping, imagery, infrastructure assessment, hazard monitoring, field health logistics, and disaster response.",
         "tone": "magenta",
         "sections": (
             "Geospatial Intelligence, Mapping, And Imagery",
             "Critical Infrastructure Protection And Damage Assessment",
             "Emergency Response, Search And Rescue, And Disaster Mapping",
+            "CBRN, Hazard Modeling, And Environmental Monitoring",
+            "Field Medical And Health Logistics",
         ),
     },
     {
@@ -268,6 +270,32 @@ def validate_workflow_data(
             f"Evidence type {evidence_id} description",
         )
 
+    evidence_classes = document.get("evidenceClasses")
+    if not isinstance(evidence_classes, dict) or not evidence_classes:
+        raise ValueError("Workflow evidenceClasses must be a non-empty object")
+    for class_id, evidence_class in evidence_classes.items():
+        require_string(class_id, "Evidence class id")
+        if not isinstance(evidence_class, dict):
+            raise ValueError(f"Evidence class {class_id} must be an object")
+        require_string(evidence_class.get("label"), f"Evidence class {class_id} label")
+        require_string(
+            evidence_class.get("description"),
+            f"Evidence class {class_id} description",
+        )
+
+    source_types = document.get("sourceTypes")
+    if not isinstance(source_types, dict) or not source_types:
+        raise ValueError("Workflow sourceTypes must be a non-empty object")
+    for type_id, source_type in source_types.items():
+        require_string(type_id, "Source type id")
+        if not isinstance(source_type, dict):
+            raise ValueError(f"Source type {type_id} must be an object")
+        require_string(source_type.get("label"), f"Source type {type_id} label")
+        require_string(
+            source_type.get("description"),
+            f"Source type {type_id} description",
+        )
+
     sources = document.get("sources")
     if not isinstance(sources, list) or not sources:
         raise ValueError("Workflow sources must be a non-empty list")
@@ -281,10 +309,10 @@ def validate_workflow_data(
         source_ids.add(source_id)
         require_string(source.get("title"), f"Workflow source {source_id} title")
         require_string(source.get("publisher"), f"Workflow source {source_id} publisher")
-        if source.get("type") != "official-documentation":
-            raise ValueError(
-                f"Workflow source {source_id} must currently be official-documentation"
-            )
+        if source.get("type") not in source_types:
+            raise ValueError(f"Workflow source {source_id} uses an unknown source type")
+        if source.get("evidenceClass") not in evidence_classes:
+            raise ValueError(f"Workflow source {source_id} uses an unknown evidence class")
         source_url = require_string(source.get("url"), f"Workflow source {source_id} url")
         parsed_url = urllib.parse.urlsplit(source_url)
         if parsed_url.scheme != "https" or not parsed_url.netloc:
@@ -307,6 +335,7 @@ def validate_workflow_data(
 
     workflow_ids: set[str] = set()
     resolved_workflows: list[dict[str, object]] = []
+    compatibility: list[dict[str, object]] = []
     for workflow_index, raw_workflow in enumerate(workflows, start=1):
         if not isinstance(raw_workflow, dict):
             raise ValueError(f"Workflow {workflow_index} must be an object")
@@ -432,6 +461,54 @@ def validate_workflow_data(
                 f"Workflow {workflow_id} handoffs must follow the declared stage order"
             )
 
+        stage_by_id = {stage["id"]: stage for stage in stages}
+        for handoff_index, handoff in enumerate(handoffs, start=1):
+            from_stage = stage_by_id[handoff["from"]]
+            to_stage = stage_by_id[handoff["to"]]
+            handoff["fromResourceId"] = from_stage["resourceId"]
+            handoff["toResourceId"] = to_stage["resourceId"]
+            compatibility.append(
+                {
+                    "id": f"{workflow_id}-{handoff_index}",
+                    "workflowId": workflow_id,
+                    "workflowTitle": workflow["title"],
+                    "fromResourceId": handoff["fromResourceId"],
+                    "toResourceId": handoff["toResourceId"],
+                    "label": handoff["label"],
+                    "method": handoff["method"],
+                    "artifact": handoff["artifact"],
+                    "relationshipType": handoff["relationshipType"],
+                    "evidenceType": handoff["evidenceType"],
+                    "explanation": handoff["explanation"],
+                    "evidence": handoff["evidence"],
+                }
+            )
+
+        sample_data = workflow.get("sampleData", [])
+        if not isinstance(sample_data, list):
+            raise ValueError(f"Workflow {workflow_id} sampleData must be a list")
+        for sample_index, sample in enumerate(sample_data, start=1):
+            if not isinstance(sample, dict):
+                raise ValueError(
+                    f"Workflow {workflow_id} sampleData item {sample_index} must be an object"
+                )
+            for field in ("title", "format", "url", "note"):
+                require_string(
+                    sample.get(field),
+                    f"Workflow {workflow_id} sampleData item {sample_index} {field}",
+                )
+            sample_url = urllib.parse.urlsplit(sample["url"])
+            if sample_url.scheme != "https" or not sample_url.netloc:
+                raise ValueError(
+                    f"Workflow {workflow_id} sampleData item {sample_index} "
+                    "must use an absolute HTTPS URL"
+                )
+            validate_evidence_refs(
+                sample.get("evidence"),
+                source_ids,
+                f"Workflow {workflow_id} sampleData item {sample_index} evidence",
+            )
+
         for collection_name in ("validation", "limitations"):
             collection = workflow.get(collection_name)
             if not isinstance(collection, list) or not collection:
@@ -468,8 +545,11 @@ def validate_workflow_data(
 
     return {
         "evidenceTypes": evidence_types,
+        "evidenceClasses": evidence_classes,
+        "sourceTypes": source_types,
         "workflowSources": sources,
         "workflows": resolved_workflows,
+        "compatibility": compatibility,
     }
 
 
@@ -597,6 +677,18 @@ def build_catalog(
             "featuredCount": sum(bool(resource["featured"]) for resource in rendered_resources),
             "workflowCount": len(workflow_data["workflows"]),
             "workflowSourceCount": len(workflow_data["workflowSources"]),
+            "compatibilityCount": len(workflow_data["compatibility"]),
+            "directCompatibilityCount": sum(
+                edge["evidenceType"] == "direct"
+                for edge in workflow_data["compatibility"]
+            ),
+            "evidencedResourceCount": len(
+                {
+                    resource_id
+                    for workflow in workflow_data["workflows"]
+                    for resource_id in workflow["resourceIds"]
+                }
+            ),
         },
         "groups": groups,
         "sections": sections,

@@ -55,6 +55,36 @@ class WorkflowValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one handoff between each adjacent stage"):
             self.build_with(document)
 
+    def test_unknown_source_evidence_class_is_rejected(self):
+        document = copy.deepcopy(self.document)
+        document["sources"][0]["evidenceClass"] = "unreviewed"
+
+        with self.assertRaisesRegex(ValueError, "unknown evidence class"):
+            self.build_with(document)
+
+    def test_sample_data_requires_absolute_https_url(self):
+        document = copy.deepcopy(self.document)
+        document["workflows"][0]["sampleData"][0]["url"] = "./sample.zip"
+
+        with self.assertRaisesRegex(ValueError, "absolute HTTPS URL"):
+            self.build_with(document)
+
+    def test_compatibility_edges_resolve_adjacent_resources(self):
+        catalog = self.build_with(copy.deepcopy(self.document))
+
+        self.assertEqual(len(catalog["compatibility"]), 8)
+        for edge in catalog["compatibility"]:
+            workflow = next(
+                item for item in catalog["workflows"] if item["id"] == edge["workflowId"]
+            )
+            handoff = next(
+                item
+                for item in workflow["handoffs"]
+                if item["fromResourceId"] == edge["fromResourceId"]
+                and item["toResourceId"] == edge["toResourceId"]
+            )
+            self.assertEqual(handoff["artifact"], edge["artifact"])
+
 
 if __name__ == "__main__":
     unittest.main()
