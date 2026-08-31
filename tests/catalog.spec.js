@@ -78,26 +78,31 @@ test("workflow data resolves only known resources and evidence sources", async (
     danglingEvidence: [],
     danglingResources: [],
     handoffsSequential: true,
-    sourceCount: 6,
+    sourceCount: 19,
     unknownEvidenceTypes: [],
-    workflowCount: 1,
+    workflowCount: 5,
   });
 });
 
-test("workflows expose boundaries, handoffs, validation, and catalogue provenance", async ({ page }) => {
+test("workflows expose boundaries, handoffs, validation, and catalogue provenance", async ({ page }, testInfo) => {
   await page.goto("/?mode=workflows");
 
-  await expect(page.getByRole("link", { name: /Workflows 1/ })).toHaveAttribute("aria-current", "page");
+  const mobileMode = page.getByRole("combobox", { name: "View" });
+  if (testInfo.project.name.includes("mobile")) {
+    await expect(mobileMode).toHaveValue("workflows");
+  } else {
+    await expect(page.getByRole("link", { name: /Workflows 5/ })).toHaveAttribute("aria-current", "page");
+  }
   await expect(page.getByRole("heading", { name: "UAV survey to orthophoto review" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "What this recipe does not claim" })).toBeVisible();
   await expect(page.getByText(/not evidence of a native three-application integration/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tools and handoffs" })).toBeVisible();
   await expect(page.locator(".workflow-stage")).toHaveCount(3);
   await expect(page.locator(".workflow-handoff")).toHaveCount(2);
-  await expect(page.getByText("Cross-source, format-backed", { exact: true }).first()).toBeVisible();
+  await expect(page.locator('.workflow-record .evidence-badge[data-evidence-type="cross-source"]').first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Validation gates" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Evidence ledger" })).toBeVisible();
-  await expect(page.locator(".workflow-source-ledger > li")).toHaveCount(6);
+  await expect(page.locator(".workflow-source-ledger > li")).toHaveCount(7);
   await expect(page.locator(".workflow-source-ledger").getByRole("link", { name: "Survey (Plan Pattern)", exact: true })).toHaveAttribute(
     "href",
     /docs\.qgroundcontrol\.com/,
@@ -111,9 +116,65 @@ test("workflows expose boundaries, handoffs, validation, and catalogue provenanc
   await expect(dialog).toBeHidden();
   await expect(page).toHaveURL(/mode=workflows/);
 
-  await page.getByRole("link", { name: "Catalogue", exact: true }).click();
+  if (testInfo.project.name.includes("mobile")) {
+    await mobileMode.selectOption("catalogue");
+  } else {
+    await page.getByRole("link", { name: "Catalogue", exact: true }).click();
+  }
   await expect(page.getByRole("searchbox", { name: "Search the catalogue" })).toBeVisible();
   await expect(page).not.toHaveURL(/mode=workflows/);
+});
+
+test("compare mode reports documented facts without assigning scores", async ({ page }) => {
+  await page.goto("/?mode=compare");
+
+  await expect(page.getByRole("heading", { name: "Compare", exact: true })).toBeVisible();
+  await expect(page.getByText("No inferred ranking", { exact: true })).toBeVisible();
+  await expect(page.locator(".comparison-table thead th")).toHaveCount(4);
+  await expect(page.getByRole("rowheader", { name: "Verified handoffs" })).toBeVisible();
+  await expect(page.getByText(/Produces: Georeferenced LAZ point cloud/)).toBeVisible();
+  await expect(page.getByText(/No source-backed workflow coverage/)).toHaveCount(0);
+
+  const selectedBefore = await page.locator("#compare-selection > span").count();
+  await page.locator("#compare-selection button").first().click();
+  await expect(page.locator("#compare-selection > span")).toHaveCount(selectedBefore - 1);
+  await expect(page).toHaveURL(/mode=compare&compare=/);
+
+  await page.getByRole("button", { name: /Inspect/ }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("compatibility mode exposes only validated workflow handoffs", async ({ page }) => {
+  await page.goto("/?mode=compatibility");
+
+  await expect(page.getByRole("heading", { name: "Compatibility" })).toBeVisible();
+  await expect(page.locator(".compatibility-record")).toHaveCount(8);
+  await expect(page.getByText("8 of 8 verified handoffs")).toBeVisible();
+  await expect(page.locator('.compatibility-record .evidence-badge[data-evidence-type="cross-source"]').first()).toBeVisible();
+
+  await page.getByRole("searchbox", { name: "Search relationships" }).fill("COPC");
+  await expect(page.locator(".compatibility-record")).toHaveCount(1);
+  await expect(page.getByText("COPC point cloud (.copc.laz)")).toBeVisible();
+  await page.locator(".compatibility-record").getByRole("button", { name: "ODM point cloud to QGIS review" }).click();
+  await expect(page).toHaveURL(/mode=workflows.*workflow=odm-point-cloud-to-qgis/);
+  await expect(page.getByRole("heading", { name: "ODM point cloud to QGIS review" })).toBeVisible();
+});
+
+test("evidence mode separates documentation, worked examples, and usage reports", async ({ page }) => {
+  await page.goto("/?mode=evidence");
+
+  await expect(page.getByRole("heading", { name: "Evidence", exact: true })).toBeVisible();
+  await expect(page.locator("#evidence-metrics > div").first()).toContainText("19");
+  await expect(page.locator("#evidence-metrics > div").first()).toContainText("reviewed sources");
+  await expect(page.locator("#evidence-metrics > div").last()).toContainText("0");
+  await expect(page.locator("#evidence-metrics > div").last()).toContainText("named usage reports");
+  await expect(page.locator(".evidence-source-record")).toHaveCount(19);
+  await expect(page.getByRole("heading", { name: "Named public usage report" })).toBeVisible();
+
+  await page.getByRole("combobox", { name: "Evidence class" }).selectOption("worked-example");
+  await expect(page.locator(".evidence-source-record")).toHaveCount(4);
+  await expect(page).toHaveURL(/mode=evidence&class=worked-example/);
+  await expect(page.getByRole("link", { name: /ODMData Example Dataset Index/ })).toHaveAttribute("href", /OpenDroneMap\/ODMdata/);
 });
 
 test("reduced motion removes staged animations and view transitions", async ({ page }, testInfo) => {
@@ -295,6 +356,18 @@ test("mobile layout stays within the viewport", async ({ page }) => {
   }));
   expect(narrowWorkflow.body).toBeLessThanOrEqual(narrowWorkflow.viewport);
   expect(narrowWorkflow.header).toBeLessThanOrEqual(narrowWorkflow.viewport);
+
+  for (const mode of ["compare", "compatibility", "evidence"]) {
+    await page.goto(`/?mode=${mode}`);
+    await expect(page.getByRole("heading", { name: new RegExp(`^${mode}$`, "i") })).toBeVisible();
+    const narrowView = await page.evaluate(() => ({
+      body: document.body.scrollWidth,
+      header: document.querySelector(".site-header").scrollWidth,
+      viewport: document.documentElement.clientWidth,
+    }));
+    expect(narrowView.body).toBeLessThanOrEqual(narrowView.viewport);
+    expect(narrowView.header).toBeLessThanOrEqual(narrowView.viewport);
+  }
 
   await page.setViewportSize({ width: 844, height: 390 });
   await page.reload();
