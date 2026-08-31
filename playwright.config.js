@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
+  testIgnore: "**/offline/**",
   fullyParallel: true,
   workers: 1,
   reporter: "list",

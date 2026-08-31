@@ -10,6 +10,8 @@ Shortlists are stored only in the visitor's browser and can be copied or downloa
 
 Interface fonts are bundled through Fontsource and served from the same origin as the site. Motion uses progressive View Transitions for catalogue reflow and theme changes, with CSS fallbacks and a reduced-motion path for visitors who request it.
 
+The production build is installable and precaches the application shell, generated catalogue, local fonts, and visual assets. After one successful online load, catalogue search and internal deep links continue to work offline. Remote project avatars may fall back to generated initials while offline.
+
 ## Operational Views
 
 The header exposes five views. Each view keeps its active controls in the URL so a filtered result can be reviewed or shared directly.
@@ -40,9 +42,12 @@ The development command rebuilds the catalogue before starting Vite.
 npm run catalog:check
 npm run build
 npm test
+npm run test:offline
 ```
 
 `scripts/build_site_data.py` collapses repeated URLs into one website result while preserving every category in which the resource appears, then merges validated workflow data. GitHub Pages deployment runs from `.github/workflows/pages.yml` after changes reach `main`.
+
+`npm test` verifies data integrity, desktop and mobile behavior, and an offline production preview. `npm run test:offline` rebuilds the site and runs only the service-worker check.
 
 Before the first deployment, set the repository's Pages publishing source to **GitHub Actions** under **Settings > Pages**. Later pushes to `main` deploy automatically.
 

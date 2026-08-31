@@ -1,6 +1,7 @@
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/source-code-pro/wght.css";
+import { registerSW } from "virtual:pwa-register";
 import "./styles.css";
 
 const PAGE_SIZE = 48;
@@ -1854,3 +1855,13 @@ async function initialize() {
 }
 
 initialize();
+
+registerSW({
+  immediate: true,
+  onOfflineReady() {
+    showToast("Catalogue ready for offline use");
+  },
+  onRegisterError(error) {
+    console.error("Service worker registration failed", error);
+  },
+});

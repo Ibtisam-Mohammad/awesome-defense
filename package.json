@@ -6,16 +6,19 @@
   "scripts": {
     "catalog": "python scripts/build_site_data.py",
     "catalog:check": "python scripts/build_site_data.py --check",
+    "icons:pwa": "node scripts/render_pwa_icons.mjs",
     "dev": "npm run catalog && vite",
     "build": "npm run catalog && vite build",
     "preview": "vite preview",
-    "test": "npm run build && npm run test:data && playwright test",
+    "test": "npm run build && npm run test:data && playwright test && playwright test --config=playwright.offline.config.js",
     "test:data": "python -m unittest discover -s tests -p \"test_*.py\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:offline": "npm run build && playwright test --config=playwright.offline.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
-    "vite": "^8.2.2"
+    "vite": "^8.2.2",
+    "vite-plugin-pwa": "^1.3.0"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
