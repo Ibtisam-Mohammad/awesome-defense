@@ -498,13 +498,13 @@
       "id": "active",
       "name": "Active",
       "description": "Recently maintained or visibly active.",
-      "count": 70
+      "count": 69
     },
     {
       "id": "archive",
       "name": "Archive",
       "description": "Inactive, archived, or historically useful.",
-      "count": 53
+      "count": 54
     },
     {
       "id": "dual-use",
@@ -5785,8 +5785,7 @@
       "canonicalUrl": "https://github.com/zhefan-xu/cerlab-uav-autonomy",
       "description": "A versatile and modular autonomy framework for mapping, planning, and control of autonomous UAVs in dynamic environments.",
       "tags": [
-        "OSS",
-        "Active"
+        "OSS"
       ],
       "sections": [
         "Autonomy, Robotics, And Simulation"
@@ -17954,7 +17953,8 @@
       "canonicalUrl": "https://github.com/pyronear/pyro-vision",
       "description": "Computer-vision library for wildfire detection models in PyTorch, ONNX, and edge inference workflows.",
       "tags": [
-        "OSS"
+        "OSS",
+        "Archive"
       ],
       "sections": [
         "Emergency Response, Search And Rescue, And Disaster Mapping"

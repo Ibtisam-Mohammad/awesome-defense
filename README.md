@@ -255,7 +255,7 @@
 - [OpenAMASE](https://github.com/afrl-rq/OpenAMASE) - AFRL simulation environment for autonomous systems experimentation. `Source-available`
 - [OpenUxAS](https://github.com/afrl-rq/OpenUxAS) - Service-oriented autonomy framework for unmanned systems. `Source-available`
 - [Airspace Encounter Models](https://github.com/Airspace-Encounter-Models) - Repository hub for aircraft encounter simulation and safety-research models. `Index`
-- [CERLAB-UAV-Autonomy](https://github.com/Zhefan-Xu/CERLAB-UAV-Autonomy) - A versatile and modular autonomy framework for mapping, planning, and control of autonomous UAVs in dynamic environments. `OSS` `Active`
+- [CERLAB-UAV-Autonomy](https://github.com/Zhefan-Xu/CERLAB-UAV-Autonomy) - A versatile and modular autonomy framework for mapping, planning, and control of autonomous UAVs in dynamic environments. `OSS`
 - [NavRL](https://github.com/Zhefan-Xu/NavRL) - A reinforcement learning-based navigation framework for UAV flight in dynamic environments featuring a velocity obstacle safety shield. `OSS` `Paper`
 
 ## Guidance, Navigation, And Path Planning
@@ -723,7 +723,7 @@
 - [OpenAerialMap](https://github.com/hotosm/openaerialmap) - Open platform for sharing openly licensed aerial imagery useful for disaster mapping and humanitarian response. `OSS`
 - [HOT fAIr](https://github.com/hotosm/fAIr) - Humanitarian OpenStreetMap AI-assisted mapping service for detecting map features from satellite and UAV imagery. `OSS`
 - [Pyronear Pyro Engine](https://github.com/pyronear/pyro-engine) - Wildfire detection engine for edge devices and low-cost early-warning deployments. `OSS`
-- [Pyronear Pyro Vision](https://github.com/pyronear/pyro-vision) - Computer-vision library for wildfire detection models in PyTorch, ONNX, and edge inference workflows. `OSS`
+- [Pyronear Pyro Vision](https://github.com/pyronear/pyro-vision) - Computer-vision library for wildfire detection models in PyTorch, ONNX, and edge inference workflows. `OSS` `Archive`
 - [ForeFire](https://github.com/forefireAPI/forefire) - Open-source wildfire spread simulation engine for research and operational forecasting. `OSS`
 - [SimFire](https://github.com/mitrefireline/simfire) - Python wildfire simulator for reinforcement-learning and emergency-response research. `OSS`
 - [fire-rs-saop](https://github.com/laas/fire-rs-saop) - Historical situation assessment and observation-planning tools for wildfire monitoring with UAV fleets. `OSS` `Archive`
