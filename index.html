@@ -7,8 +7,8 @@
       name="description"
       content="A searchable catalogue of open-source and public resources for physical defence, unmanned systems, sensing, communications, geospatial intelligence, simulation, and emergency response."
     />
-    <meta name="theme-color" content="#f2f0e8" />
-    <title>Awesome Defence | Open systems catalogue</title>
+    <meta name="theme-color" content="#f7f5f2" />
+    <title>Awesome Defence | Open-source defence tools</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./pwa-192x192.png" />
     <script>
@@ -149,7 +149,8 @@
 
     <header class="site-header">
       <a class="brand" href="./" aria-label="Awesome Defence home">
-        <span class="brand-mark" aria-hidden="true">AD</span>
+        <img class="brand-logo brand-logo-light" src="./logo.png" width="160" height="125" alt="" />
+        <img class="brand-logo brand-logo-dark" src="./logo-dark.png" width="160" height="125" alt="" />
         <span class="brand-name">Awesome Defence</span>
       </a>
       <nav class="app-nav" aria-label="Primary">
@@ -173,6 +174,7 @@
         </select>
       </label>
       <nav class="header-actions" aria-label="Project links">
+        <button class="header-link" type="button" data-open-about>About</button>
         <a
           class="header-link"
           href="https://github.com/Ibtisam-Mohammad/awesome-defense/blob/main/CONTRIBUTING.md"
@@ -201,44 +203,26 @@
     </header>
 
     <main id="main-content">
-      <section class="masthead" aria-labelledby="page-title" data-mode-section="catalogue">
-        <img
-          class="masthead-image"
-          src="./assets/blue-marble-february.jpg"
-          width="5400"
-          height="2700"
-          alt=""
-          fetchpriority="high"
-        />
-        <div class="masthead-scrim" aria-hidden="true"></div>
-        <div class="masthead-inner">
-          <p class="eyebrow">Open systems / public knowledge / physical defence</p>
-          <h1 id="page-title">Awesome Defence</h1>
-          <p class="masthead-copy">
-            A curated field index for unmanned systems, sensing, communications, geospatial intelligence,
-            simulation, infrastructure, and emergency response.
-          </p>
-          <dl class="masthead-stats" aria-label="Catalogue summary">
-            <div>
-              <dt id="resource-total">...</dt>
-              <dd>unique resources</dd>
-            </div>
-            <div>
-              <dt id="domain-total">...</dt>
-              <dd>operational domains</dd>
-            </div>
-            <div>
-              <dt id="tag-total">...</dt>
-              <dd>evidence tags</dd>
-            </div>
-          </dl>
-        </div>
-        <a
-          class="image-credit"
-          href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/"
-          target="_blank"
-          rel="noreferrer"
-        >NASA Blue Marble</a>
+      <section class="intro" aria-labelledby="page-title" data-mode-section="catalogue">
+        <h1 id="page-title">Awesome Defence</h1>
+        <p class="intro-copy">
+          Open-source and public tools for unmanned systems, sensing, communications, geospatial intelligence,
+          simulation, infrastructure, and emergency response.
+        </p>
+        <dl class="intro-stats" aria-label="Catalogue summary">
+          <div>
+            <dt id="resource-total">...</dt>
+            <dd>resources</dd>
+          </div>
+          <div>
+            <dt id="domain-total">...</dt>
+            <dd>domains</dd>
+          </div>
+          <div>
+            <dt id="tag-total">...</dt>
+            <dd>tags</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="search-band" aria-label="Catalogue search" data-mode-section="catalogue">
@@ -251,7 +235,7 @@
               type="search"
               inputmode="search"
               autocomplete="off"
-              placeholder="Search tools, workflows, standards, datasets..."
+              placeholder="Search tools, workflows, standards, datasets"
             />
             <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
               <svg class="icon"><use href="#icon-x"></use></svg>
@@ -278,7 +262,7 @@
       <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title" data-mode-section="catalogue">
         <aside class="domain-panel" aria-label="Filter by domain">
           <div class="panel-heading">
-            <p class="panel-label">Coverage index</p>
+            <p class="panel-label">Domains</p>
             <span id="domain-count-label">00 domains</span>
           </div>
           <nav id="domain-nav" class="domain-nav" aria-label="Catalogue domains"></nav>
@@ -288,7 +272,7 @@
           <div class="results-heading">
             <div>
               <p class="section-index">Catalogue / <span id="active-domain-label">All domains</span></p>
-              <h2 id="catalogue-title" data-testid="result-count" aria-live="polite">Loading catalogue...</h2>
+              <h2 id="catalogue-title" data-testid="result-count" aria-live="polite">Loading catalogue</h2>
             </div>
             <div class="view-options">
               <label class="sort-control" for="sort-order">
@@ -299,11 +283,11 @@
                 </select>
               </label>
               <div class="segmented-control" aria-label="Result layout">
-                <button type="button" id="grid-view" aria-label="Grid view" title="Grid view" aria-pressed="true">
-                  <svg class="icon"><use href="#icon-grid"></use></svg>
-                </button>
-                <button type="button" id="list-view" aria-label="List view" title="List view" aria-pressed="false">
+                <button type="button" id="list-view" aria-label="List view" title="List view" aria-pressed="true">
                   <svg class="icon"><use href="#icon-list"></use></svg>
+                </button>
+                <button type="button" id="grid-view" aria-label="Grid view" title="Grid view" aria-pressed="false">
+                  <svg class="icon"><use href="#icon-grid"></use></svg>
                 </button>
               </div>
             </div>
@@ -331,7 +315,7 @@
           </div>
 
           <div class="resource-grid" id="resource-grid" aria-busy="true">
-            <div class="loading-state" role="status">Building the index...</div>
+            <div class="loading-state" role="status">Loading</div>
           </div>
 
           <div class="load-more-row" id="load-more-row" hidden>
@@ -342,55 +326,38 @@
       </section>
 
       <section class="workflow-library" id="workflows" aria-labelledby="workflow-library-title" data-mode-section="workflows" hidden>
-        <header class="workflow-library-heading">
-          <div>
-            <p class="eyebrow">Source-backed task recipes</p>
-            <h2 id="workflow-library-title">Workflows</h2>
-            <p>
-              Trace a task across tools, file handoffs, assumptions, and validation gates without treating proximity in the catalogue as integration evidence.
-            </p>
-          </div>
-          <div class="workflow-method-note">
-            <svg class="icon" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
-            <div>
-              <strong>Evidence rule</strong>
-              <p>Every stage, relationship, check, and factual limitation must cite a reviewed primary source.</p>
-            </div>
-          </div>
+        <header class="view-heading">
+          <h2 id="workflow-library-title">Workflows</h2>
+          <p>
+            How to get a job done with these tools, step by step. Each one shows what passes between the
+            tools, what to check along the way, and the source behind every claim.
+          </p>
         </header>
 
         <div class="workflow-workspace">
           <aside class="workflow-index-panel" aria-labelledby="workflow-index-title">
             <div class="panel-heading">
-              <p class="panel-label" id="workflow-index-title">Recipe index</p>
+              <p class="panel-label" id="workflow-index-title">Workflows</p>
               <span id="workflow-count-label">00 workflows</span>
             </div>
             <nav class="workflow-index" id="workflow-index" aria-label="Available workflows"></nav>
           </aside>
           <article class="workflow-detail" id="workflow-detail" tabindex="-1">
-            <div class="loading-state" role="status">Loading workflow evidence...</div>
+            <div class="loading-state" role="status">Loading</div>
           </article>
         </div>
       </section>
 
       <section class="operational-view compare-view" id="compare" aria-labelledby="compare-title" data-mode-section="compare" hidden>
-        <header class="operational-view-heading">
-          <div>
-            <p class="eyebrow">Factual side-by-side view</p>
-            <h2 id="compare-title">Compare</h2>
-            <p>Compare catalogue placement and documented workflow coverage. Empty cells mean the current evidence set does not document that fact.</p>
-          </div>
-          <div class="workflow-method-note">
-            <svg class="icon" aria-hidden="true"><use href="#icon-columns"></use></svg>
-            <div>
-              <strong>No inferred ranking</strong>
-              <p>This view reports curated metadata and cited workflow roles. It does not score maturity, suitability, or field performance.</p>
-            </div>
-          </div>
+        <header class="view-heading">
+          <h2 id="compare-title">Compare</h2>
+          <p>
+            Side by side catalogue placement and documented workflow roles for up to four resources.
+          </p>
         </header>
         <div class="operational-toolbar compare-toolbar">
           <label for="compare-resource-picker">
-            <span>Add resource</span>
+            <span>Add</span>
             <select id="compare-resource-picker"></select>
           </label>
           <button type="button" class="primary-action" id="compare-resource-add">
@@ -404,31 +371,24 @@
       </section>
 
       <section class="operational-view compatibility-view" id="compatibility" aria-labelledby="compatibility-title" data-mode-section="compatibility" hidden>
-        <header class="operational-view-heading">
-          <div>
-            <p class="eyebrow">Verified resource handoffs</p>
-            <h2 id="compatibility-title">Compatibility</h2>
-            <p>Inspect producer, artifact, and consumer relationships that resolve from reviewed workflow records.</p>
-          </div>
-          <div class="workflow-method-note">
-            <svg class="icon" aria-hidden="true"><use href="#icon-route"></use></svg>
-            <div>
-              <strong>Edges require evidence</strong>
-              <p>Shared categories and similar descriptions never create a compatibility relationship.</p>
-            </div>
-          </div>
+        <header class="view-heading">
+          <h2 id="compatibility-title">Compatibility</h2>
+          <p>
+            Which tool hands what to which other tool, taken from the workflows. Every handoff links the
+            source that documents it.
+          </p>
         </header>
         <div class="operational-toolbar">
           <label class="operational-search" for="compatibility-search">
-            <span>Search relationships</span>
-            <input id="compatibility-search" type="search" inputmode="search" autocomplete="off" placeholder="Artifact, tool, method, workflow..." />
+            <span>Search handoffs</span>
+            <input id="compatibility-search" type="search" inputmode="search" autocomplete="off" placeholder="File, tool, or workflow" />
           </label>
           <label for="compatibility-evidence-filter">
             <span>Evidence</span>
             <select id="compatibility-evidence-filter">
-              <option value="">All evidence types</option>
-              <option value="direct">Directly documented</option>
-              <option value="cross-source">Cross-source, format-backed</option>
+              <option value="">All evidence</option>
+              <option value="direct">Documented</option>
+              <option value="cross-source">Format match</option>
             </select>
           </label>
           <span class="toolbar-status" id="compatibility-status" aria-live="polite"></span>
@@ -437,43 +397,35 @@
       </section>
 
       <section class="operational-view evidence-view" id="evidence" aria-labelledby="evidence-title" data-mode-section="evidence" hidden>
-        <header class="operational-view-heading">
-          <div>
-            <p class="eyebrow">Provenance and claim strength</p>
-            <h2 id="evidence-title">Evidence</h2>
-            <p>Audit what each source supports, where it is used, and which stronger kinds of real-world evidence are still absent.</p>
-          </div>
-          <div class="workflow-method-note">
-            <svg class="icon" aria-hidden="true"><use href="#icon-database"></use></svg>
-            <div>
-              <strong>Documentation is not deployment</strong>
-              <p>A feature statement, sample run, and named operational-use report are recorded as different evidence classes.</p>
-            </div>
-          </div>
+        <header class="view-heading">
+          <h2 id="evidence-title">Evidence</h2>
+          <p>
+            What each source backs up and where it is used. Documentation, worked examples, and reports of
+            real-world use are kept apart, weakest first.
+          </p>
         </header>
         <div class="evidence-metrics" id="evidence-metrics"></div>
         <div class="evidence-class-index" id="evidence-class-index"></div>
         <div class="operational-toolbar evidence-toolbar">
           <label for="evidence-class-filter">
-            <span>Evidence class</span>
+            <span>Strength</span>
             <select id="evidence-class-filter">
-              <option value="">All classes</option>
+              <option value="">All</option>
             </select>
           </label>
           <span class="toolbar-status" id="evidence-status" aria-live="polite"></span>
         </div>
         <div class="evidence-source-list" id="evidence-source-list"></div>
       </section>
+    </main>
 
-      <section class="source-band" aria-labelledby="source-title">
+    <footer class="site-footer">
+      <div class="footer-inner">
         <div>
-          <p class="eyebrow">Curated in public</p>
-          <h2 id="source-title">Every entry. Every claim. Traceable.</h2>
+          <p>Awesome Defence. Public resources for physical systems and operational research. Entries come from the project README; workflows live in a separate data file.</p>
+          <p>Catalogue content released under CC0 1.0.</p>
         </div>
-        <p>
-          Catalogue records come from the project README. Workflow relationships live in a separate reviewed data file and cannot build without known resources and evidence references.
-        </p>
-        <div class="source-links">
+        <nav class="footer-links" aria-label="Project resources">
           <a href="https://github.com/Ibtisam-Mohammad/awesome-defense" target="_blank" rel="noreferrer">
             View source
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
@@ -486,13 +438,9 @@
             Review workflow data
             <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
           </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <p>Awesome Defence. Public resources for physical systems and operational research.</p>
-      <p>Catalogue content released under CC0 1.0.</p>
+          <button type="button" data-open-about>About</button>
+        </nav>
+      </div>
     </footer>
 
     <dialog class="side-dialog resource-dialog" id="resource-dialog" aria-labelledby="resource-dialog-title">
@@ -500,7 +448,7 @@
         <header class="dialog-header">
           <div>
             <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
-            <span>Resource record</span>
+            <span>Details</span>
           </div>
           <button class="icon-button" id="resource-dialog-close" type="button" aria-label="Close resource details" title="Close">
             <svg class="icon"><use href="#icon-x"></use></svg>
@@ -515,7 +463,7 @@
         <header class="dialog-header">
           <div>
             <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
-            <span>Research shortlist</span>
+            <span>Shortlist</span>
           </div>
           <button class="icon-button" id="shortlist-close" type="button" aria-label="Close shortlist" title="Close">
             <svg class="icon"><use href="#icon-x"></use></svg>
@@ -535,10 +483,49 @@
       </div>
     </dialog>
 
+    <dialog class="side-dialog about-dialog" id="about-dialog" aria-labelledby="about-title">
+      <div class="dialog-shell">
+        <header class="dialog-header">
+          <div>
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>About</span>
+          </div>
+          <button class="icon-button" id="about-close" type="button" aria-label="Close about" title="Close">
+            <svg class="icon"><use href="#icon-x"></use></svg>
+          </button>
+        </header>
+        <div class="dialog-content about-content">
+          <h2 id="about-title">About this catalogue</h2>
+          <p>
+            Awesome Defence is a hand-picked index of open-source software, source-available repositories, open
+            hardware, datasets, standards, and research for defence work: unmanned systems, sensing, field
+            communications, geospatial intelligence, simulation, command and control, and emergency response.
+          </p>
+          <p>
+            Every entry comes from the project README and links back to the line it was added on. This site adds
+            search, filters, and a handful of worked-out workflows on top of that list. If you want to add
+            something, the rules are in
+            <a href="https://github.com/Ibtisam-Mohammad/awesome-defense/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a>.
+          </p>
+
+          <h3>Where the facts come from</h3>
+          <ul>
+            <li><strong>Workflows</strong> link a source for every step, handoff, check, and limitation.</li>
+            <li><strong>Compatibility</strong> lists the handoffs those workflows document, and nothing else.</li>
+            <li><strong>Compare</strong> shows what the catalogue and the workflows already say about a tool.</li>
+            <li><strong>Evidence</strong> keeps documentation, worked examples, and reports of real use apart.</li>
+          </ul>
+
+          <h3>Licence</h3>
+          <p>Catalogue content is released under CC0 1.0. Shortlists are stored only in your browser.</p>
+        </div>
+      </div>
+    </dialog>
+
     <div class="status-toast" id="status-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <noscript>
-      <div class="noscript">JavaScript is required for catalogue search. The complete list remains available in the project README.</div>
+      <div class="noscript">Search needs JavaScript. The full list is in the project README.</div>
     </noscript>
     <script type="module" src="/src/main.js"></script>
   </body>

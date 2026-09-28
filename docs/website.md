@@ -8,7 +8,9 @@ The workflow generator resolves every stage back to a canonical README resource.
 
 Shortlists are stored only in the visitor's browser and can be copied or downloaded as Markdown. They do not change the README or send data to a service.
 
-Interface fonts are bundled through Fontsource and served from the same origin as the site. Motion uses progressive View Transitions for catalogue reflow and theme changes, with CSS fallbacks and a reduced-motion path for visitors who request it.
+The interface uses one typeface, Inter, with Source Code Pro reserved for data such as hosts, dates, and file names; both are bundled through Fontsource and served from the same origin as the site. Colour is limited to a warm off-white canvas, an ink and grey text scale, and a single ruby accent used for the active navigation item, selected filters, focus rings, sequence markers, and the one primary action in each view. Evidence classes are distinguished by weight (outline, filled grey, filled ruby) rather than by hue. Motion uses progressive View Transitions for catalogue reflow and theme changes, with CSS fallbacks and a reduced-motion path for visitors who request it.
+
+The **About** dialog, reachable from the header and footer, carries the project description, the four evidence rules, and the licence, so the individual views do not repeat them.
 
 The production build is installable and precaches the application shell, generated catalogue, local fonts, and visual assets. After one successful online load, catalogue search and internal deep links continue to work offline. Remote project avatars may fall back to generated initials while offline.
 
@@ -17,12 +19,16 @@ The production build is installable and precaches the application shell, generat
 The header exposes five views. Each view keeps its active controls in the URL so a filtered result can be reviewed or shared directly.
 
 - **Catalogue** searches and filters all curated resources. Its URL state includes search text, capability family, domain, tags, saved-only state, layout, and an optional open resource.
-- **Workflows** presents source-backed task recipes with declared inputs, outputs, operator checks, handoffs, limitations, sample data, and an evidence ledger.
-- **Compare** places up to four resources side by side using only catalogue metadata and cited workflow coverage. It deliberately does not calculate a score or infer suitability.
+- **Workflows** presents source-backed task recipes with declared inputs, outputs, operator checks, handoffs, assumptions, limitations, sample data, and an evidence ledger.
+- **Compare** places up to four resources side by side using catalogue metadata and cited workflow coverage.
 - **Compatibility** lists only producer-artifact-consumer edges derived from adjacent stages in validated workflows. Similar names, tags, or categories do not create an edge.
 - **Evidence** separates official documentation, official worked examples, and named public usage reports. A zero count is retained when the stronger evidence class has not been established.
 
 Current view parameters are `mode`, `workflow`, `compare`, `cq`, `ce`, and `class`. Resource detail links can add `resource` without discarding the current view.
+
+## Logo
+
+The source artwork lives at `design/logo-source.png` and is not deployed. `npm run logo` derives everything the site serves from it: the transparent header marks (`public/logo.png`, and `public/logo-dark.png` with the slate lifted for the dark theme), the favicon, which switches with the visitor's colour scheme, and the 192 and 512 px install icons. Edit the source, rerun the script, and commit the outputs.
 
 ## Local Development
 

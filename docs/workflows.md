@@ -7,7 +7,7 @@ The editable source is `data/workflows.json`. `scripts/build_site_data.py` valid
 ## Evidence Rules
 
 1. A tool used in a stage must already exist in `README.md`. The generator resolves the canonical project URL and fails on an unknown resource.
-2. Every stage, handoff, operator check, validation gate, and factual limitation must reference at least one known source.
+2. Every stage, handoff, operator check, validation gate, limitation, and alternative route must reference at least one known source.
 3. Sources are classified separately from relationship evidence. Maintainer documentation supports documented capabilities; maintainer worked examples add concrete inputs or commands; named public usage reports require an identifiable user and context.
 4. A source record states the narrow claims it supports. Reviewers should confirm those claims against the linked page; the build validates references and structure, not the truth of prose.
 5. Assumptions are displayed as assumptions. They must not be presented as verified compatibility or deployment evidence.
@@ -40,10 +40,11 @@ Examples:
 1. Define the task and its bounded outcome. Avoid broad outcomes such as "mission ready" or "operational system."
 2. Add official sources and write only the claims each source directly supports.
 3. Add stages using canonical project URLs from `README.md`.
-4. Add one handoff for every adjacent stage. Name the artifact, transfer method, relationship type, evidence type, and non-claim where relevant.
-5. Add operator checks, validation gates, assumptions, and sourced limitations.
+4. Add one handoff for every adjacent stage. Name the artifact, transfer method, relationship type, and evidence type.
+5. Add operator checks, validation gates, assumptions, and sourced limitations. If a source documents another way to reach the same result (a different tool, a built-in option, a manual fallback), add it under `alternatives`; it appears on the page as "Other ways to do it".
 6. Set the review date, run `npm run catalog`, and inspect the generated workflow in the website.
 7. Add public sample data only when a primary source publishes or indexes it, and state the limits of the sample.
-8. Run `npm test` before review.
+8. Write for someone doing the task. Short sentences, second person where it reads naturally, exact values (paths, ports, defaults) instead of general advice.
+9. Run `npm test` before review.
 
 Each recipe intentionally stops at a bounded, observable result such as a file loaded for review or a message accepted by a server. None of the current recipes claims that its complete chain has been field deployed as one system.

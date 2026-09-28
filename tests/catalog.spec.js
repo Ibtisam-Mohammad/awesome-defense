@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const W1_SOURCES = 10;
+
 test("loads the catalogue and exposes the curated source", async ({ page }) => {
   await page.goto("/");
 
@@ -13,10 +15,10 @@ test("loads the catalogue and exposes the curated source", async ({ page }) => {
   const fontFamilies = await page.evaluate(() => ({
     body: getComputedStyle(document.body).fontFamily,
     display: getComputedStyle(document.querySelector("#page-title")).fontFamily,
-    mono: getComputedStyle(document.querySelector(".eyebrow")).fontFamily,
+    mono: getComputedStyle(document.querySelector(".host-label")).fontFamily,
   }));
   expect(fontFamilies.body).toContain("Inter Variable");
-  expect(fontFamilies.display).toContain("Archivo Variable");
+  expect(fontFamilies.display).toContain("Inter Variable");
   expect(fontFamilies.mono).toContain("Source Code Pro Variable");
   const taxonomy = await page.evaluate(async () => {
     const catalogue = await fetch("./catalog.json").then((response) => response.json());
@@ -78,7 +80,7 @@ test("workflow data resolves only known resources and evidence sources", async (
     danglingEvidence: [],
     danglingResources: [],
     handoffsSequential: true,
-    sourceCount: 19,
+    sourceCount: 30,
     unknownEvidenceTypes: [],
     workflowCount: 5,
   });
@@ -93,22 +95,23 @@ test("workflows expose boundaries, handoffs, validation, and catalogue provenanc
   } else {
     await expect(page.getByRole("link", { name: /Workflows 5/ })).toHaveAttribute("aria-current", "page");
   }
-  await expect(page.getByRole("heading", { name: "UAV survey to orthophoto review" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "What this recipe does not claim" })).toBeVisible();
-  await expect(page.getByText(/not evidence of a native three-application integration/)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Tools and handoffs" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Drone survey to orthophoto" })).toBeVisible();
+  await expect(page.getByText(/An orthophoto open in QGIS in the right place/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Before you start" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Keep in mind" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Steps and handoffs" })).toBeVisible();
   await expect(page.locator(".workflow-stage")).toHaveCount(3);
   await expect(page.locator(".workflow-handoff")).toHaveCount(2);
   await expect(page.locator('.workflow-record .evidence-badge[data-evidence-type="cross-source"]').first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Validation gates" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Evidence ledger" })).toBeVisible();
-  await expect(page.locator(".workflow-source-ledger > li")).toHaveCount(7);
-  await expect(page.locator(".workflow-source-ledger").getByRole("link", { name: "Survey (Plan Pattern)", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("heading", { name: "What to check" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
+  await expect(page.locator(".workflow-source-ledger > li")).toHaveCount(W1_SOURCES);
+  await expect(page.locator(".workflow-source-ledger").getByRole("link", { name: "Survey pattern", exact: true })).toHaveAttribute(
     "href",
     /docs\.qgroundcontrol\.com/,
   );
 
-  await page.getByRole("button", { name: /Inspect catalogue record/ }).first().click();
+  await page.getByRole("button", { name: /View in catalogue/ }).first().click();
   const dialog = page.getByRole("dialog", { name: "QGroundControl" });
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(/mode=workflows.*resource=qgroundcontrol-/);
@@ -129,11 +132,11 @@ test("compare mode reports documented facts without assigning scores", async ({ 
   await page.goto("/?mode=compare");
 
   await expect(page.getByRole("heading", { name: "Compare", exact: true })).toBeVisible();
-  await expect(page.getByText("No inferred ranking", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Side by side catalogue placement/)).toBeVisible();
   await expect(page.locator(".comparison-table thead th")).toHaveCount(4);
-  await expect(page.getByRole("rowheader", { name: "Verified handoffs" })).toBeVisible();
-  await expect(page.getByText(/Produces: Georeferenced LAZ point cloud/)).toBeVisible();
-  await expect(page.getByText(/No source-backed workflow coverage/)).toHaveCount(0);
+  await expect(page.getByRole("rowheader", { name: "Works with" })).toBeVisible();
+  await expect(page.getByText(/Produces: Georeferenced point cloud \(LAZ\)/)).toBeVisible();
+  await expect(page.getByText("Not documented", { exact: true })).toHaveCount(0);
 
   const selectedBefore = await page.locator("#compare-selection > span").count();
   await page.locator("#compare-selection button").first().click();
@@ -149,32 +152,32 @@ test("compatibility mode exposes only validated workflow handoffs", async ({ pag
 
   await expect(page.getByRole("heading", { name: "Compatibility" })).toBeVisible();
   await expect(page.locator(".compatibility-record")).toHaveCount(8);
-  await expect(page.getByText("8 of 8 verified handoffs")).toBeVisible();
+  await expect(page.getByText("8 of 8 handoffs")).toBeVisible();
   await expect(page.locator('.compatibility-record .evidence-badge[data-evidence-type="cross-source"]').first()).toBeVisible();
 
-  await page.getByRole("searchbox", { name: "Search relationships" }).fill("COPC");
+  await page.getByRole("searchbox", { name: "Search handoffs" }).fill("COPC");
   await expect(page.locator(".compatibility-record")).toHaveCount(1);
   await expect(page.getByText("COPC point cloud (.copc.laz)")).toBeVisible();
-  await page.locator(".compatibility-record").getByRole("button", { name: "ODM point cloud to QGIS review" }).click();
+  await page.locator(".compatibility-record").getByRole("button", { name: "Drone point cloud into QGIS" }).click();
   await expect(page).toHaveURL(/mode=workflows.*workflow=odm-point-cloud-to-qgis/);
-  await expect(page.getByRole("heading", { name: "ODM point cloud to QGIS review" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Drone point cloud into QGIS" })).toBeVisible();
 });
 
 test("evidence mode separates documentation, worked examples, and usage reports", async ({ page }) => {
   await page.goto("/?mode=evidence");
 
   await expect(page.getByRole("heading", { name: "Evidence", exact: true })).toBeVisible();
-  await expect(page.locator("#evidence-metrics > div").first()).toContainText("19");
-  await expect(page.locator("#evidence-metrics > div").first()).toContainText("reviewed sources");
+  await expect(page.locator("#evidence-metrics > div").first()).toContainText("30");
+  await expect(page.locator("#evidence-metrics > div").first()).toContainText("sources checked");
   await expect(page.locator("#evidence-metrics > div").last()).toContainText("0");
-  await expect(page.locator("#evidence-metrics > div").last()).toContainText("named usage reports");
-  await expect(page.locator(".evidence-source-record")).toHaveCount(19);
-  await expect(page.getByRole("heading", { name: "Named public usage report" })).toBeVisible();
+  await expect(page.locator("#evidence-metrics > div").last()).toContainText("real-world use reports");
+  await expect(page.locator(".evidence-source-record")).toHaveCount(30);
+  await expect(page.getByRole("heading", { name: "Reported in use" })).toBeVisible();
 
-  await page.getByRole("combobox", { name: "Evidence class" }).selectOption("worked-example");
+  await page.getByRole("combobox", { name: "Strength" }).selectOption("worked-example");
   await expect(page.locator(".evidence-source-record")).toHaveCount(4);
   await expect(page).toHaveURL(/mode=evidence&class=worked-example/);
-  await expect(page.getByRole("link", { name: /ODMData Example Dataset Index/ })).toHaveAttribute("href", /OpenDroneMap\/ODMdata/);
+  await expect(page.getByRole("link", { name: "ODMdata example datasets" })).toHaveAttribute("href", /OpenDroneMap\/ODMdata/);
 });
 
 test("reduced motion removes staged animations and view transitions", async ({ page }, testInfo) => {
@@ -248,9 +251,9 @@ test("domain, layout, theme, and pagination controls preserve state", async ({ p
   await expect(page.getByTestId("result-count")).toHaveText("9 resources");
   await expect(page).toHaveURL(/section=Radar/);
 
-  await page.getByRole("button", { name: "List view" }).click();
-  await expect(page.getByRole("button", { name: "List view" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page).toHaveURL(/view=list/);
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await expect(page.getByRole("button", { name: "Grid view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/view=grid/);
 
   await page.getByRole("button", { name: "Use dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -271,10 +274,10 @@ test("resource records expose provenance, related entries, and stable deep links
   await page.getByRole("button", { name: "Inspect OpenDroneMap" }).click();
   const dialog = page.getByRole("dialog", { name: "OpenDroneMap" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("heading", { name: "Curation trail" })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "In the README" })).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "Used in workflows" })).toBeVisible();
-  await expect(dialog.getByRole("button", { name: /UAV survey to orthophoto review/ })).toBeVisible();
-  await expect(dialog.getByRole("heading", { name: "Related in the catalogue" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /Drone survey to orthophoto/ })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Related" })).toBeVisible();
   await expect(dialog.getByRole("link", { name: /Open project/ })).toHaveAttribute("href", /github\.com\/OpenDroneMap\/ODM/);
   await expect(page).toHaveURL(/resource=opendronemap-/);
 
@@ -290,8 +293,8 @@ test("resource records expose provenance, related entries, and stable deep links
   await expect(page).not.toHaveURL(/resource=/);
 
   await page.getByRole("button", { name: "Inspect OpenDroneMap" }).click();
-  await dialog.getByRole("button", { name: /UAV survey to orthophoto review/ }).click();
-  await expect(page.getByRole("heading", { name: "UAV survey to orthophoto review" })).toBeVisible();
+  await dialog.getByRole("button", { name: /Drone survey to orthophoto/ }).click();
+  await expect(page.getByRole("heading", { name: "Drone survey to orthophoto" })).toBeVisible();
   await expect(page).toHaveURL(/mode=workflows/);
 });
 
@@ -348,7 +351,7 @@ test("mobile layout stays within the viewport", async ({ page }) => {
 
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/?mode=workflows");
-  await expect(page.getByRole("heading", { name: "UAV survey to orthophoto review" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Drone survey to orthophoto" })).toBeVisible();
   const narrowWorkflow = await page.evaluate(() => ({
     body: document.body.scrollWidth,
     header: document.querySelector(".site-header").scrollWidth,

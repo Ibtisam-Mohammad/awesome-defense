@@ -347,7 +347,7 @@ def validate_workflow_data(
             raise ValueError(f"Duplicate workflow id: {workflow_id}")
         workflow_ids.add(workflow_id)
 
-        for field in ("title", "category", "summary", "outcome", "claimBoundary"):
+        for field in ("title", "category", "summary", "outcome"):
             require_string(workflow.get(field), f"Workflow {workflow_id} {field}")
         if workflow.get("evidenceType") not in evidence_types:
             raise ValueError(f"Workflow {workflow_id} uses an unknown evidence type")
@@ -538,6 +538,24 @@ def validate_workflow_data(
                     source_ids,
                     f"Workflow {workflow_id} {collection_name} item {item_index} evidence",
                 )
+
+        alternatives = workflow.get("alternatives", [])
+        if not isinstance(alternatives, list):
+            raise ValueError(f"Workflow {workflow_id} alternatives must be a list")
+        for item_index, item in enumerate(alternatives, start=1):
+            if not isinstance(item, dict):
+                raise ValueError(
+                    f"Workflow {workflow_id} alternatives item {item_index} must be an object"
+                )
+            require_string(
+                item.get("text"),
+                f"Workflow {workflow_id} alternatives item {item_index} text",
+            )
+            validate_evidence_refs(
+                item.get("evidence"),
+                source_ids,
+                f"Workflow {workflow_id} alternatives item {item_index} evidence",
+            )
 
         workflow["resourceIds"] = list(dict.fromkeys(resource_ids))
         workflow["sourceIds"] = list(dict.fromkeys(collect_evidence_refs(workflow)))

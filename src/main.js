@@ -1,5 +1,4 @@
 import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/source-code-pro/wght.css";
 import { registerSW } from "virtual:pwa-register";
 import "./styles.css";
@@ -11,6 +10,9 @@ const SHORTLIST_KEY = "awesome-defence-shortlist";
 const APP_MODES = new Set(["catalogue", "workflows", "compare", "compatibility", "evidence"]);
 
 const elements = {
+  aboutClose: document.querySelector("#about-close"),
+  aboutDialog: document.querySelector("#about-dialog"),
+  aboutOpeners: document.querySelectorAll("[data-open-about]"),
   activeDomainLabel: document.querySelector("#active-domain-label"),
   activeFilterRow: document.querySelector("#active-filter-row"),
   activeFilters: document.querySelector("#active-filters"),
@@ -87,7 +89,7 @@ const state = {
   section: "",
   sort: "curated",
   tags: new Set(),
-  view: localStorage.getItem("awesome-defence-view") === "list" ? "list" : "grid",
+  view: localStorage.getItem("awesome-defence-view") === "grid" ? "grid" : "list",
   visible: PAGE_SIZE,
   workflowId: "",
 };
@@ -136,6 +138,14 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+const SMALL_WORDS = new Set(["and", "or", "of", "the", "for", "with", "in", "to", "on", "a", "an", "by", "at"]);
+
+function displayTitle(title) {
+  return String(title).split(" ").map((word, index) => (
+    index > 0 && SMALL_WORDS.has(word.toLowerCase()) ? word.toLowerCase() : word
+  )).join(" ");
 }
 
 function initials(name) {
@@ -274,7 +284,7 @@ function writeUrlState(mode = "replace") {
     if (state.featured) params.set("featured", "1");
     if (state.savedOnly) params.set("saved", "1");
     if (state.sort !== "curated") params.set("sort", state.sort);
-    if (state.view !== "grid") params.set("view", state.view);
+    if (state.view !== "list") params.set("view", state.view);
   }
   if (state.resourceId) params.set("resource", state.resourceId);
   const query = params.toString();
@@ -341,15 +351,12 @@ function filteredResources() {
 
 function renderDomainNavigation() {
   const allCount = state.catalogue.meta.resourceCount;
-  const sectionNumber = new Map(
-    state.catalogue.sections.map((section, index) => [section.title, String(index + 1).padStart(2, "0")]),
-  );
 
   const groups = state.catalogue.groups.map((group) => {
     const sectionLinks = group.sections.map((title) => {
       const section = indexes.sections.get(title);
       return `<button type="button" data-section="${escapeHtml(title)}" aria-pressed="false">
-        <span><i>${sectionNumber.get(title)}</i>${escapeHtml(title)}</span>
+        <span>${escapeHtml(displayTitle(title))}</span>
         <span>${section.count.toLocaleString()}</span>
       </button>`;
     }).join("");
@@ -362,7 +369,7 @@ function renderDomainNavigation() {
         aria-pressed="false"
         title="${escapeHtml(group.description)}"
       >
-        <span>${icon("layers")}<b>${escapeHtml(group.shortTitle)}</b></span>
+        <span><b>${escapeHtml(displayTitle(group.shortTitle))}</b></span>
         <span>${group.count.toLocaleString()}</span>
       </button>
       <div class="domain-group-sections">${sectionLinks}</div>
@@ -376,16 +383,16 @@ function renderDomainNavigation() {
   elements.mobileGroup.innerHTML = [
     `<option value="">All capabilities (${allCount.toLocaleString()})</option>`,
     ...state.catalogue.groups.map(
-      (group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(group.shortTitle)} (${group.count})</option>`,
+      (group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(displayTitle(group.shortTitle))} (${group.count})</option>`,
     ),
   ].join("");
 
   elements.mobileDomain.innerHTML = [
     `<option value="">All domains (${allCount.toLocaleString()})</option>`,
-    ...state.catalogue.groups.map((group) => `<optgroup label="${escapeHtml(group.shortTitle)}">
+    ...state.catalogue.groups.map((group) => `<optgroup label="${escapeHtml(displayTitle(group.shortTitle))}">
       ${group.sections.map((title) => {
         const section = indexes.sections.get(title);
-        return `<option value="${escapeHtml(title)}">${escapeHtml(title)} (${section.count})</option>`;
+        return `<option value="${escapeHtml(title)}">${escapeHtml(displayTitle(title))} (${section.count})</option>`;
       }).join("")}
     </optgroup>`),
   ].join("");
@@ -408,7 +415,7 @@ function renderTagFilters() {
 }
 
 function formatReviewDate(value) {
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
     timeZone: "UTC",
@@ -419,11 +426,7 @@ function formatReviewDate(value) {
 function evidenceBadge(type) {
   const definition = state.catalogue.evidenceTypes[type];
   if (!definition) return "";
-  const badgeIcon = type === "direct" ? "shield-check" : "workflow";
-  return `<span class="evidence-badge" data-evidence-type="${escapeHtml(type)}" title="${escapeHtml(definition.description)}">
-    ${icon(badgeIcon)}
-    ${escapeHtml(definition.label)}
-  </span>`;
+  return `<span class="evidence-badge" data-evidence-type="${escapeHtml(type)}" title="${escapeHtml(definition.description)}">${escapeHtml(definition.label)}</span>`;
 }
 
 function evidenceClassBadge(classId) {
@@ -438,18 +441,23 @@ function sourceTypeLabel(typeId) {
   return state.catalogue.sourceTypes[typeId]?.label || typeId.replaceAll("-", " ");
 }
 
-function evidenceLinks(sourceIds, label = "Evidence") {
+function evidenceLinks(sourceIds, label) {
   const sources = sourceIds.map((id) => indexes.workflowSources.get(id)).filter(Boolean);
-  return `<div class="evidence-links">
-    <span>${escapeHtml(label)}</span>
-    <ul>
-      ${sources.map((source) => `<li>
-        <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">
-          ${escapeHtml(source.publisher)}: ${escapeHtml(source.title)} ${icon("external")}
-        </a>
-      </li>`).join("")}
-    </ul>
-  </div>`;
+  if (!sources.length) return "";
+  const groups = [];
+  for (const source of sources) {
+    const last = groups[groups.length - 1];
+    if (last && last.publisher === source.publisher) last.sources.push(source);
+    else groups.push({ publisher: source.publisher, sources: [source] });
+  }
+  const heading = label || (sources.length === 1 ? "Source" : "Sources");
+  const links = groups.map((group) => {
+    const titles = group.sources
+      .map((source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)}</a>`)
+      .join(", ");
+    return `${escapeHtml(group.publisher)}, ${titles}`;
+  }).join("; ");
+  return `<p class="evidence-links"><span>${escapeHtml(heading)}:</span> ${links}</p>`;
 }
 
 function workflowDataList(title, items) {
@@ -461,14 +469,14 @@ function workflowDataList(title, items) {
 
 function renderWorkflowIndex() {
   const workflowCount = state.catalogue.workflows.length;
-  elements.workflowCountLabel.textContent = `${String(workflowCount).padStart(2, "0")} ${workflowCount === 1 ? "workflow" : "workflows"}`;
+  elements.workflowCountLabel.textContent = `${workflowCount} ${workflowCount === 1 ? "workflow" : "workflows"}`;
   elements.workflowIndex.innerHTML = state.catalogue.workflows.map((workflow, index) => `
     <button
       type="button"
       data-workflow="${escapeHtml(workflow.id)}"
       aria-pressed="${workflow.id === state.workflowId}"
     >
-      <span class="workflow-index-number">${String(index + 1).padStart(2, "0")}</span>
+      <span class="workflow-index-number">${index + 1}</span>
       <span>
         <strong>${escapeHtml(workflow.title)}</strong>
         <small>${escapeHtml(workflow.category)}</small>
@@ -481,11 +489,14 @@ function renderWorkflowIndex() {
 function renderWorkflowStage(stage, handoff, stageIndex) {
   const resource = indexes.resources.get(stage.resourceId);
   if (!resource) return "";
+  const shownInChecks = new Set(stage.operatorChecks.flatMap((check) => check.evidence));
+  const otherSources = stage.evidence.filter((id) => !shownInChecks.has(id));
+  const stageBadge = stage.evidenceType === "direct" ? "" : evidenceBadge(stage.evidenceType);
   const checks = stage.operatorChecks.map((check) => `<li>
     ${icon("circle-check")}
     <div>
       <p>${escapeHtml(check.text)}</p>
-      ${evidenceLinks(check.evidence, "Check source")}
+      ${evidenceLinks(check.evidence)}
     </div>
   </li>`).join("");
 
@@ -503,10 +514,7 @@ function renderWorkflowStage(stage, handoff, stageIndex) {
         </div>
         ${evidenceBadge(handoff.evidenceType)}
       </div>
-      <dl>
-        <div><dt>Artifact</dt><dd>${escapeHtml(handoff.artifact)}</dd></div>
-        <div><dt>Relationship</dt><dd>${escapeHtml(handoff.relationshipType.replaceAll("-", " "))}</dd></div>
-      </dl>
+      <p class="handoff-artifact"><span>What passes:</span> ${escapeHtml(handoff.artifact)}</p>
       <p class="handoff-explanation">${escapeHtml(handoff.explanation)}</p>
       ${evidenceLinks(handoff.evidence)}
     </div>
@@ -515,19 +523,19 @@ function renderWorkflowStage(stage, handoff, stageIndex) {
   return `<li class="workflow-stage-item">
     <section class="workflow-stage" aria-labelledby="workflow-stage-${escapeHtml(stage.id)}">
       <div class="workflow-stage-rail" aria-hidden="true">
-        <span>${String(stageIndex + 1).padStart(2, "0")}</span>
+        <span>${stageIndex + 1}</span>
       </div>
       <div class="workflow-stage-body">
         <header class="workflow-stage-heading">
           <div class="workflow-resource-identity">
             ${resourceMark(resource, "workflow-resource-mark")}
             <div>
-              <p>${escapeHtml(resource.host)} / ${escapeHtml(resource.primarySection)}</p>
+              <p>${escapeHtml(displayTitle(resource.primarySection))}</p>
               <h5 id="workflow-stage-${escapeHtml(stage.id)}">${escapeHtml(stage.title)}</h5>
               <strong>${escapeHtml(resource.name)}</strong>
             </div>
           </div>
-          ${evidenceBadge(stage.evidenceType)}
+          ${stageBadge}
         </header>
         <p class="workflow-stage-purpose">${escapeHtml(stage.purpose)}</p>
         <div class="workflow-data-grid">
@@ -539,14 +547,14 @@ function renderWorkflowStage(stage, handoff, stageIndex) {
             Open project ${icon("external")}
           </a>
           <button type="button" data-open-resource="${escapeHtml(resource.id)}">
-            Inspect catalogue record ${icon("arrow-right")}
+            View in catalogue ${icon("arrow-right")}
           </button>
         </div>
         <div class="operator-checks">
-          <strong>Operator check</strong>
+          <strong>Before you move on</strong>
           <ul>${checks}</ul>
         </div>
-        ${evidenceLinks(stage.evidence)}
+        ${evidenceLinks(otherSources, "Also see")}
       </div>
     </section>
     ${handoffMarkup}
@@ -558,8 +566,8 @@ function renderWorkflow() {
   if (!workflow) {
     elements.workflowDetail.innerHTML = `<div class="empty-state error-state" role="alert">
       <span class="empty-index">ERR</span>
-      <h3>Workflow unavailable</h3>
-      <p>The selected recipe is not present in the generated data.</p>
+      <h3>Workflow not found</h3>
+      <p>That workflow is not in the current data.</p>
     </div>`;
     return;
   }
@@ -568,17 +576,19 @@ function renderWorkflow() {
     renderWorkflowStage(stage, workflow.handoffs[index], index)
   )).join("");
   const validation = workflow.validation.map((gate, index) => `<li>
-    <span class="validation-number">${String(index + 1).padStart(2, "0")}</span>
+    <span class="validation-number">${index + 1}</span>
     <div>
       <h5>${escapeHtml(gate.label)}</h5>
       <p>${escapeHtml(gate.detail)}</p>
-      ${evidenceLinks(gate.evidence, "Basis")}
+      ${evidenceLinks(gate.evidence)}
     </div>
   </li>`).join("");
-  const limitations = workflow.limitations.map((limitation) => `<li>
-    <p>${escapeHtml(limitation.text)}</p>
-    ${evidenceLinks(limitation.evidence, "Basis")}
+  const noteList = (items) => items.map((item) => `<li>
+    <p>${escapeHtml(item.text)}</p>
+    ${evidenceLinks(item.evidence)}
   </li>`).join("");
+  const limitations = noteList(workflow.limitations);
+  const alternatives = noteList(workflow.alternatives || []);
   const sampleData = (workflow.sampleData || []).map((sample) => `<li>
     <div>
       <span>${escapeHtml(sample.format)}</span>
@@ -588,14 +598,14 @@ function renderWorkflow() {
         </a>
       </h5>
       <p>${escapeHtml(sample.note)}</p>
-      ${evidenceLinks(sample.evidence, "Published by")}
+      ${evidenceLinks(sample.evidence, "Listed in")}
     </div>
   </li>`).join("");
   const sources = workflow.sourceIds.map((id, index) => {
     const source = indexes.workflowSources.get(id);
     if (!source) return "";
     return `<li id="workflow-source-${escapeHtml(source.id)}">
-      <span class="source-number">${String(index + 1).padStart(2, "0")}</span>
+      <span class="source-number">${index + 1}</span>
       <div>
         <h5>
           <a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">
@@ -603,7 +613,7 @@ function renderWorkflow() {
           </a>
         </h5>
         <div class="source-ledger-meta">
-          <p>${escapeHtml(source.publisher)} / ${escapeHtml(sourceTypeLabel(source.type))} / accessed ${escapeHtml(source.accessed)}</p>
+          <p>${escapeHtml(source.publisher)} · checked ${escapeHtml(formatReviewDate(source.accessed))}</p>
           ${evidenceClassBadge(source.evidenceClass)}
         </div>
         <ul>${source.supports.map((claim) => `<li>${escapeHtml(claim)}</li>`).join("")}</ul>
@@ -615,37 +625,37 @@ function renderWorkflow() {
     <header class="workflow-record-header">
       <div class="workflow-record-meta">
         <span>${escapeHtml(workflow.category)}</span>
-        ${evidenceBadge(workflow.evidenceType)}
       </div>
       <h3 id="workflow-detail-title">${escapeHtml(workflow.title)}</h3>
       <p class="workflow-summary">${escapeHtml(workflow.summary)}</p>
       <dl class="workflow-facts">
-        <div><dt>Stages</dt><dd>${workflow.stages.length}</dd></div>
+        <div><dt>Steps</dt><dd>${workflow.stages.length}</dd></div>
         <div><dt>Tools</dt><dd>${workflow.resourceIds.length}</dd></div>
         <div><dt>Sources</dt><dd>${workflow.sourceIds.length}</dd></div>
-        <div><dt>Reviewed</dt><dd>${escapeHtml(formatReviewDate(workflow.reviewed))}</dd></div>
+        <div><dt>Last checked</dt><dd>${escapeHtml(formatReviewDate(workflow.reviewed))}</dd></div>
       </dl>
       <div class="workflow-outcome">
-        <span>Verified outcome boundary</span>
+        <span>You end up with</span>
         <p>${escapeHtml(workflow.outcome)}</p>
       </div>
     </header>
 
-    <section class="claim-boundary" aria-labelledby="claim-boundary-title">
-      ${icon("shield-check")}
-      <div>
-        <h4 id="claim-boundary-title">What this recipe does not claim</h4>
-        <p>${escapeHtml(workflow.claimBoundary)}</p>
+    <section class="workflow-record-section" aria-labelledby="workflow-assumptions-title">
+      <div class="workflow-section-heading">
+        <div>
+          <h4 id="workflow-assumptions-title">Before you start</h4>
+        </div>
       </div>
+      <ul class="workflow-assumptions">
+        ${workflow.assumptions.map((assumption) => `<li>${escapeHtml(assumption)}</li>`).join("")}
+      </ul>
     </section>
 
     <section class="workflow-record-section" aria-labelledby="workflow-sequence-title">
       <div class="workflow-section-heading">
         <div>
-          <p>Documented sequence</p>
-          <h4 id="workflow-sequence-title">Tools and handoffs</h4>
+          <h4 id="workflow-sequence-title">Steps and handoffs</h4>
         </div>
-        <span>${workflow.handoffs.length} ${workflow.handoffs.length === 1 ? "relationship" : "relationships"}</span>
       </div>
       <ol class="workflow-sequence">${stages}</ol>
     </section>
@@ -653,55 +663,46 @@ function renderWorkflow() {
     <section class="workflow-record-section" aria-labelledby="workflow-validation-title">
       <div class="workflow-section-heading">
         <div>
-          <p>Acceptance criteria</p>
-          <h4 id="workflow-validation-title">Validation gates</h4>
+          <h4 id="workflow-validation-title">What to check</h4>
         </div>
-        <span>${workflow.validation.length} checks</span>
       </div>
       <ol class="workflow-validation">${validation}</ol>
     </section>
 
+
+
+    <section class="workflow-record-section" aria-labelledby="workflow-limitations-title">
+      <div class="workflow-section-heading">
+        <div>
+          <h4 id="workflow-limitations-title">Keep in mind</h4>
+        </div>
+      </div>
+      <ul class="workflow-limitations">${limitations}</ul>
+    </section>
+
+    ${alternatives ? `<section class="workflow-record-section" aria-labelledby="workflow-alternatives-title">
+      <div class="workflow-section-heading">
+        <div>
+          <h4 id="workflow-alternatives-title">Other ways to do it</h4>
+        </div>
+      </div>
+      <ul class="workflow-limitations workflow-alternatives">${alternatives}</ul>
+    </section>` : ""}
+
     ${sampleData ? `<section class="workflow-record-section workflow-sample-section" aria-labelledby="workflow-sample-title">
       <div class="workflow-section-heading">
         <div>
-          <p>Maintainer-published inputs</p>
-          <h4 id="workflow-sample-title">Public sample data</h4>
+          <h4 id="workflow-sample-title">Sample data</h4>
         </div>
-        <span>${workflow.sampleData.length} ${workflow.sampleData.length === 1 ? "sample" : "samples"}</span>
       </div>
       <ul class="workflow-sample-list">${sampleData}</ul>
     </section>` : ""}
 
-    <div class="workflow-notes-grid">
-      <section class="workflow-record-section" aria-labelledby="workflow-assumptions-title">
-        <div class="workflow-section-heading">
-          <div>
-            <p>Declared, not inferred</p>
-            <h4 id="workflow-assumptions-title">Assumptions</h4>
-          </div>
-        </div>
-        <ul class="workflow-assumptions">
-          ${workflow.assumptions.map((assumption) => `<li>${escapeHtml(assumption)}</li>`).join("")}
-        </ul>
-      </section>
-      <section class="workflow-record-section" aria-labelledby="workflow-limitations-title">
-        <div class="workflow-section-heading">
-          <div>
-            <p>Known boundaries</p>
-            <h4 id="workflow-limitations-title">Limitations</h4>
-          </div>
-        </div>
-        <ul class="workflow-limitations">${limitations}</ul>
-      </section>
-    </div>
-
     <section class="workflow-record-section source-ledger-section" aria-labelledby="workflow-sources-title">
       <div class="workflow-section-heading">
         <div>
-          <p>Primary references</p>
-          <h4 id="workflow-sources-title">Evidence ledger</h4>
+          <h4 id="workflow-sources-title">Sources</h4>
         </div>
-        <span>${workflow.sourceIds.length} sources</span>
       </div>
       <ol class="workflow-source-ledger">${sources}</ol>
     </section>
@@ -741,7 +742,7 @@ function evidenceForResource(resourceId) {
   return sourceIds.map((id) => indexes.workflowSources.get(id)).filter(Boolean);
 }
 
-function compareList(items, emptyText = "Not documented in current workflows") {
+function compareList(items, emptyText = "Not documented") {
   if (!items.length) return `<span class="undocumented-value">${escapeHtml(emptyText)}</span>`;
   return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
@@ -755,7 +756,7 @@ function renderCompare() {
   const atLimit = resources.length >= MAX_COMPARE_RESOURCES;
 
   elements.comparePicker.innerHTML = available.length
-    ? available.map((resource) => `<option value="${escapeHtml(resource.id)}">${escapeHtml(resource.name)} / ${escapeHtml(resource.primarySection)}</option>`).join("")
+    ? available.map((resource) => `<option value="${escapeHtml(resource.id)}">${escapeHtml(resource.name)}, ${escapeHtml(displayTitle(resource.primarySection))}</option>`).join("")
     : '<option value="">No more resources available</option>';
   elements.comparePicker.disabled = atLimit || !available.length;
   elements.compareAdd.disabled = atLimit || !available.length;
@@ -771,8 +772,8 @@ function renderCompare() {
   if (!resources.length) {
     elements.compareOutput.innerHTML = `<div class="empty-state">
       <span class="empty-index">00</span>
-      <h3>No resources selected</h3>
-      <p>Add up to ${MAX_COMPARE_RESOURCES} catalogue resources to compare documented facts.</p>
+      <h3>Nothing selected</h3>
+      <p>Add up to ${MAX_COMPARE_RESOURCES} entries to compare them.</p>
     </div>`;
     return;
   }
@@ -803,7 +804,7 @@ function renderCompare() {
     <table class="comparison-table">
       <thead>
         <tr>
-          <th scope="col">Criterion</th>
+          <th scope="col"><span class="sr-only">Field</span></th>
           ${facts.map(({ resource }) => `<th scope="col">
             <div class="comparison-resource-heading">
               ${resourceMark(resource, "comparison-resource-mark")}
@@ -820,27 +821,27 @@ function renderCompare() {
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Catalogue record</th>
-          ${cells(({ resource }) => `<p>${escapeHtml(resource.description)}</p><small>${escapeHtml(resource.primarySection)}</small>`)}
+          <th scope="row">Description</th>
+          ${cells(({ resource }) => `<p>${escapeHtml(resource.description)}</p><small>${escapeHtml(displayTitle(resource.primarySection))}</small>`)}
         </tr>
         <tr>
-          <th scope="row">Curation tags</th>
+          <th scope="row">Tags</th>
           ${cells(({ resource }) => compareList(resource.tags, "No tags"))}
         </tr>
         <tr>
-          <th scope="row">Documented workflow roles</th>
+          <th scope="row">Used in workflows</th>
           ${cells(({ occurrences }) => compareList(occurrences.map(({ workflow, stage }) => `${stage.title} / ${workflow.title}`)))}
         </tr>
         <tr>
-          <th scope="row">Declared inputs</th>
+          <th scope="row">Takes</th>
           ${cells(({ inputs }) => compareList(inputs))}
         </tr>
         <tr>
-          <th scope="row">Declared outputs</th>
+          <th scope="row">Produces</th>
           ${cells(({ outputs }) => compareList(outputs))}
         </tr>
         <tr>
-          <th scope="row">Verified handoffs</th>
+          <th scope="row">Works with</th>
           ${cells(({ resource, edges }) => compareList(edges.map((edge) => {
             const outgoing = edge.fromResourceId === resource.id;
             const peer = indexes.resources.get(outgoing ? edge.toResourceId : edge.fromResourceId);
@@ -848,10 +849,10 @@ function renderCompare() {
           })))}
         </tr>
         <tr>
-          <th scope="row">Evidence coverage</th>
+          <th scope="row">Sources</th>
           ${cells(({ sources, evidenceClasses }) => sources.length
-            ? `<ul>${evidenceClasses.map(({ classId, count }) => `<li>${escapeHtml(state.catalogue.evidenceClasses[classId].label)}: ${count}</li>`).join("")}</ul><small>${sources.length} unique ${sources.length === 1 ? "source" : "sources"}</small>`
-            : '<span class="undocumented-value">No source-backed workflow coverage</span>')}
+            ? `<ul>${evidenceClasses.map(({ classId, count }) => `<li>${escapeHtml(state.catalogue.evidenceClasses[classId].label)}: ${count}</li>`).join("")}</ul><small>${sources.length} ${sources.length === 1 ? "source" : "sources"}</small>`
+            : '<span class="undocumented-value">Not documented</span>')}
         </tr>
       </tbody>
     </table>
@@ -882,12 +883,12 @@ function renderCompatibility() {
   const edges = filteredCompatibility();
   elements.compatibilitySearch.value = state.compatibilityQuery;
   elements.compatibilityEvidenceFilter.value = state.compatibilityEvidence;
-  elements.compatibilityStatus.textContent = `${edges.length} of ${state.catalogue.compatibility.length} verified ${edges.length === 1 ? "handoff" : "handoffs"}`;
+  elements.compatibilityStatus.textContent = `${edges.length} of ${state.catalogue.compatibility.length} ${edges.length === 1 ? "handoff" : "handoffs"}`;
   if (!edges.length) {
     elements.compatibilityList.innerHTML = `<div class="empty-state">
       <span class="empty-index">00</span>
-      <h3>No verified handoffs match</h3>
-      <p>Change the relationship search or evidence filter.</p>
+      <h3>Nothing matches</h3>
+      <p>Change the search or the evidence filter.</p>
     </div>`;
     return;
   }
@@ -897,11 +898,11 @@ function renderCompatibility() {
     const consumer = indexes.resources.get(edge.toResourceId);
     if (!producer || !consumer) return "";
     return `<article class="compatibility-record">
-      <div class="compatibility-record-index">${String(index + 1).padStart(2, "0")}</div>
+      <div class="compatibility-record-index">${index + 1}</div>
       <div class="compatibility-endpoint">
-        <span>Producer</span>
+        <span>From</span>
         <button type="button" data-open-resource="${escapeHtml(producer.id)}">${escapeHtml(producer.name)} ${icon("arrow-right")}</button>
-        <small>${escapeHtml(producer.primarySection)}</small>
+        <small>${escapeHtml(displayTitle(producer.primarySection))}</small>
       </div>
       <div class="compatibility-artifact">
         ${evidenceBadge(edge.evidenceType)}
@@ -909,15 +910,14 @@ function renderCompatibility() {
         <h3>${escapeHtml(edge.artifact)}</h3>
         <p>${escapeHtml(edge.explanation)}</p>
         <dl>
-          <div><dt>Relationship</dt><dd>${escapeHtml(edge.relationshipType.replaceAll("-", " "))}</dd></div>
-          <div><dt>Recipe</dt><dd><button type="button" data-open-workflow="${escapeHtml(edge.workflowId)}">${escapeHtml(edge.workflowTitle)}</button></dd></div>
+          <div><dt>Workflow</dt><dd><button type="button" data-open-workflow="${escapeHtml(edge.workflowId)}">${escapeHtml(edge.workflowTitle)}</button></dd></div>
         </dl>
         ${evidenceLinks(edge.evidence)}
       </div>
       <div class="compatibility-endpoint compatibility-consumer">
-        <span>Consumer</span>
+        <span>To</span>
         <button type="button" data-open-resource="${escapeHtml(consumer.id)}">${escapeHtml(consumer.name)} ${icon("arrow-right")}</button>
-        <small>${escapeHtml(consumer.primarySection)}</small>
+        <small>${escapeHtml(displayTitle(consumer.primarySection))}</small>
       </div>
     </article>`;
   }).join("");
@@ -934,15 +934,15 @@ function renderEvidence() {
   const claimCount = sources.reduce((count, source) => count + source.supports.length, 0);
 
   elements.evidenceMetrics.innerHTML = `
-    <div><strong>${sources.length}</strong><span>reviewed sources</span></div>
-    <div><strong>${claimCount}</strong><span>bounded source claims</span></div>
-    <div><strong>${state.catalogue.meta.evidencedResourceCount}</strong><span>resources in workflows</span></div>
-    <div data-metric-state="${usageCount ? "present" : "absent"}"><strong>${usageCount}</strong><span>named usage reports</span></div>`;
+    <div><strong>${sources.length}</strong><span>sources checked</span></div>
+    <div><strong>${claimCount}</strong><span>claims they back</span></div>
+    <div><strong>${state.catalogue.meta.evidencedResourceCount}</strong><span>tools covered</span></div>
+    <div data-metric-state="${usageCount ? "present" : "absent"}"><strong>${usageCount}</strong><span>real-world use reports</span></div>`;
 
   elements.evidenceClassIndex.innerHTML = classes.map(([classId, definition], index) => {
     const classSources = sources.filter((source) => source.evidenceClass === classId);
     return `<section data-evidence-class="${escapeHtml(classId)}">
-      <span>${String(index + 1).padStart(2, "0")}</span>
+      <span>${index + 1}</span>
       <div>
         <h3>${escapeHtml(definition.label)}</h3>
         <p>${escapeHtml(definition.description)}</p>
@@ -952,7 +952,7 @@ function renderEvidence() {
   }).join("");
 
   elements.evidenceClassFilter.innerHTML = [
-    '<option value="">All classes</option>',
+    '<option value="">All</option>',
     ...classes.map(([classId, definition]) => `<option value="${escapeHtml(classId)}">${escapeHtml(definition.label)}</option>`),
   ].join("");
   elements.evidenceClassFilter.value = state.evidenceClass;
@@ -962,25 +962,24 @@ function renderEvidence() {
   elements.evidenceSourceList.innerHTML = filtered.map((source, index) => {
     const workflows = workflowsForSource(source.id);
     return `<article class="evidence-source-record">
-      <div class="evidence-source-number">${String(index + 1).padStart(2, "0")}</div>
+      <div class="evidence-source-number">${index + 1}</div>
       <header>
         <div>
-          <span>${escapeHtml(source.publisher)} / accessed ${escapeHtml(source.accessed)}</span>
+          <span>${escapeHtml(source.publisher)} · checked ${escapeHtml(formatReviewDate(source.accessed))}</span>
           <h3><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)} ${icon("external")}</a></h3>
         </div>
         <div class="evidence-source-badges">
           ${evidenceClassBadge(source.evidenceClass)}
-          <span>${escapeHtml(sourceTypeLabel(source.type))}</span>
         </div>
       </header>
       <div class="evidence-source-body">
         <div>
-          <strong>Claims this source supports</strong>
+          <strong>What it supports</strong>
           <ul>${source.supports.map((claim) => `<li>${escapeHtml(claim)}</li>`).join("")}</ul>
         </div>
         <div>
-          <strong>Used by</strong>
-          ${workflows.length ? `<div class="evidence-workflow-links">${workflows.map((workflow) => `<button type="button" data-open-workflow="${escapeHtml(workflow.id)}">${escapeHtml(workflow.title)} ${icon("arrow-right")}</button>`).join("")}</div>` : '<span class="undocumented-value">No current workflow</span>'}
+          <strong>Used in</strong>
+          ${workflows.length ? `<div class="evidence-workflow-links">${workflows.map((workflow) => `<button type="button" data-open-workflow="${escapeHtml(workflow.id)}">${escapeHtml(workflow.title)} ${icon("arrow-right")}</button>`).join("")}</div>` : '<span class="undocumented-value">Not yet used</span>'}
         </div>
       </div>
     </article>`;
@@ -997,7 +996,7 @@ function renderMode() {
   });
   elements.mobileMode.value = state.mode;
   const titles = {
-    catalogue: "Awesome Defence | Open systems catalogue",
+    catalogue: "Awesome Defence | Open-source defence tools",
     workflows: "Workflows | Awesome Defence",
     compare: "Compare | Awesome Defence",
     compatibility: "Compatibility | Awesome Defence",
@@ -1022,14 +1021,14 @@ function resourceCard(resource, index = 0, animate = true) {
     ? `<span class="field-pick">${icon("star")} Start here</span>`
     : "";
   const primarySection = indexes.sections.has(resource.primarySection)
-    ? `<button type="button" data-filter-section="${escapeHtml(resource.primarySection)}">${escapeHtml(resource.primarySection)}</button>`
-    : `<span class="start-here-context">${escapeHtml(resource.primarySection)}</span>`;
+    ? `<button type="button" data-filter-section="${escapeHtml(resource.primarySection)}">${escapeHtml(displayTitle(resource.primarySection))}</button>`
+    : `<span class="start-here-context">${escapeHtml(displayTitle(resource.primarySection))}</span>`;
   const saved = state.saved.has(resource.id);
   const transitionCard = index < 9;
 
   return `<article class="resource-card${animate ? " resource-card-enter" : ""}" data-resource-id="${escapeHtml(resource.id)}" data-tone="${toneFor(resource)}" data-transition-card="${transitionCard}" style="--card-index: ${Math.min(index, 10)}; --card-transition-name: resource-${escapeHtml(resource.id)}">
-    <div class="resource-card-head">
-      ${resourceMark(resource)}
+    ${resourceMark(resource)}
+    <div class="resource-body">
       <div class="resource-heading">
         <div class="resource-context">
           ${primarySection}
@@ -1043,9 +1042,7 @@ function resourceCard(resource, index = 0, animate = true) {
           </a>
         </h3>
       </div>
-    </div>
-    <p class="resource-description">${escapeHtml(resource.description)}</p>
-    <footer class="resource-footer">
+      <p class="resource-description">${escapeHtml(resource.description)}</p>
       <div class="resource-meta">
         <div class="resource-tags">
           ${resource.tags.map(
@@ -1054,27 +1051,27 @@ function resourceCard(resource, index = 0, animate = true) {
         </div>
         ${featured}
       </div>
-      <div class="resource-card-actions">
-        <button
-          class="card-icon-button save-resource-button"
-          type="button"
-          data-save-resource="${escapeHtml(resource.id)}"
-          aria-label="${saved ? "Remove" : "Save"} ${escapeHtml(resource.name)} ${saved ? "from" : "to"} shortlist"
-          aria-pressed="${saved}"
-          title="${saved ? "Remove from shortlist" : "Save to shortlist"}"
-        >${icon("bookmark")}</button>
-        <button class="details-button" type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}">
-          Details ${icon("arrow-right")}
-        </button>
-      </div>
-    </footer>
+    </div>
+    <div class="resource-card-actions">
+      <button
+        class="card-icon-button save-resource-button"
+        type="button"
+        data-save-resource="${escapeHtml(resource.id)}"
+        aria-label="${saved ? "Remove" : "Save"} ${escapeHtml(resource.name)} ${saved ? "from" : "to"} shortlist"
+        aria-pressed="${saved}"
+        title="${saved ? "Remove from shortlist" : "Save to shortlist"}"
+      >${icon("bookmark")}</button>
+      <button class="details-button" type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}">
+        Details ${icon("arrow-right")}
+      </button>
+    </div>
   </article>`;
 }
 
 function activeContextLabel() {
   if (state.section) {
     const group = indexes.groups.get(indexes.sections.get(state.section).groupId);
-    return `${group.shortTitle} / ${state.section}`;
+    return `${displayTitle(group.shortTitle)} / ${displayTitle(state.section)}`;
   }
   if (state.group) return indexes.groups.get(state.group).title;
   return "All domains";
@@ -1083,8 +1080,8 @@ function activeContextLabel() {
 function renderActiveFilters() {
   const filters = [];
   if (state.query) filters.push({ type: "query", label: `Search: ${state.query}` });
-  if (state.group) filters.push({ type: "group", label: indexes.groups.get(state.group).shortTitle });
-  if (state.section) filters.push({ type: "section", label: state.section });
+  if (state.group) filters.push({ type: "group", label: displayTitle(indexes.groups.get(state.group).shortTitle) });
+  if (state.section) filters.push({ type: "section", label: displayTitle(state.section) });
   for (const tag of state.tags) filters.push({ type: "tag", value: tag, label: tag });
   if (state.featured) filters.push({ type: "featured", label: "Start here" });
   if (state.savedOnly) filters.push({ type: "saved", label: "Saved" });
@@ -1158,10 +1155,10 @@ function renderResults({ animateCards = true } = {}) {
   } else {
     const emptyTitle = state.savedOnly && state.saved.size === 0
       ? "Your shortlist is empty."
-      : "No resources match this set.";
+      : "Nothing matches.";
     const emptyCopy = state.savedOnly && state.saved.size === 0
-      ? "Save resources from the catalogue to build a working set."
-      : "Change the search terms or remove a filter.";
+      ? "Save entries from the catalogue to build a list."
+      : "Change the search or remove a filter.";
     elements.grid.innerHTML = `<div class="empty-state">
       <span class="empty-index">00</span>
       <h3>${emptyTitle}</h3>
@@ -1323,14 +1320,14 @@ function renderResourceDialog(resource) {
   const workflowItems = workflowsForResource(resource.id);
   const appearances = resource.appearances.map((appearance) => `<li>
     <a href="${REPOSITORY_URL}/blob/main/README.md#L${appearance.sourceLine}" target="_blank" rel="noreferrer">
-      <span>${escapeHtml(appearance.section)}</span>
+      <span>${escapeHtml(displayTitle(appearance.section))}</span>
       <small>README L${appearance.sourceLine} ${icon("external")}</small>
     </a>
   </li>`).join("");
   const related = relatedItems.map(({ candidate, reason }) => `<button type="button" class="related-resource" data-open-resource="${escapeHtml(candidate.id)}">
     <span>
       <strong>${escapeHtml(candidate.name)}</strong>
-      <small>${escapeHtml(reason)}</small>
+      <small>${escapeHtml(displayTitle(reason))}</small>
     </span>
     ${icon("arrow-right")}
   </button>`).join("");
@@ -1347,7 +1344,7 @@ function renderResourceDialog(resource) {
       <div class="record-identity">
         ${resourceMark(resource, "record-mark")}
         <div>
-          <p>${escapeHtml(resource.host)} / ${String(resource.order + 1).padStart(3, "0")}</p>
+          <p>${escapeHtml(resource.host)}</p>
           <h2 id="resource-dialog-title">${escapeHtml(resource.name)}</h2>
         </div>
       </div>
@@ -1369,21 +1366,21 @@ function renderResourceDialog(resource) {
     </section>
 
     <dl class="record-facts">
-      <div><dt>Capability</dt><dd>${groups.map((group) => escapeHtml(group.shortTitle)).join(", ") || "Cross-domain"}</dd></div>
+      <div><dt>Capability</dt><dd>${groups.map((group) => escapeHtml(displayTitle(group.shortTitle))).join(", ") || "Cross-domain"}</dd></div>
       <div><dt>Domains</dt><dd>${resource.sections.length.toLocaleString()}</dd></div>
-      <div><dt>Catalogue entries</dt><dd>${resource.duplicateCount.toLocaleString()}</dd></div>
+      <div><dt>Listings</dt><dd>${resource.duplicateCount.toLocaleString()}</dd></div>
       <div><dt>Host</dt><dd>${escapeHtml(resource.host)}</dd></div>
     </dl>
 
     <section class="record-section" aria-labelledby="record-domains-title">
       <div class="record-section-heading">
-        <h3 id="record-domains-title">Catalogue placement</h3>
+        <h3 id="record-domains-title">Listed under</h3>
         <span>${resource.sections.length.toLocaleString()}</span>
       </div>
       <div class="record-chips">
         ${resource.sections.map((section) => indexes.sections.has(section)
-          ? `<button type="button" data-detail-section="${escapeHtml(section)}">${escapeHtml(section)}</button>`
-          : `<span>${escapeHtml(section)}</span>`).join("")}
+          ? `<button type="button" data-detail-section="${escapeHtml(section)}">${escapeHtml(displayTitle(section))}</button>`
+          : `<span>${escapeHtml(displayTitle(section))}</span>`).join("")}
       </div>
       <div class="record-tags">
         ${resource.tags.map((tag) => `<button type="button" data-detail-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join("")}
@@ -1392,7 +1389,7 @@ function renderResourceDialog(resource) {
 
     <section class="record-section" aria-labelledby="record-trail-title">
       <div class="record-section-heading">
-        <h3 id="record-trail-title">Curation trail</h3>
+        <h3 id="record-trail-title">In the README</h3>
         <span>${resource.appearances.length.toLocaleString()}</span>
       </div>
       <ul class="appearance-list">${appearances}</ul>
@@ -1408,7 +1405,7 @@ function renderResourceDialog(resource) {
 
     <section class="record-section" aria-labelledby="related-title">
       <div class="record-section-heading">
-        <h3 id="related-title">Related in the catalogue</h3>
+        <h3 id="related-title">Related</h3>
         <span>${relatedItems.length.toLocaleString()}</span>
       </div>
       <div class="related-list">${related}</div>
@@ -1423,6 +1420,7 @@ function openResource(resourceId) {
   if (!resource) return;
   const replacing = Boolean(state.resourceId);
   if (elements.shortlistDialog.open) elements.shortlistDialog.close();
+  if (elements.aboutDialog.open) elements.aboutDialog.close();
   state.resourceId = resourceId;
   renderResourceDialog(resource);
   if (!elements.resourceDialog.open) elements.resourceDialog.showModal();
@@ -1578,7 +1576,7 @@ function renderShortlist() {
   const list = resources.map((resource) => `<li class="shortlist-item">
     <button class="shortlist-item-main" type="button" data-open-resource="${escapeHtml(resource.id)}">
       <span>${escapeHtml(resource.name)}</span>
-      <small>${escapeHtml(resource.primarySection)}</small>
+      <small>${escapeHtml(displayTitle(resource.primarySection))}</small>
     </button>
     <div class="shortlist-item-actions">
       <a href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer" aria-label="Open ${escapeHtml(resource.name)} project" title="Open project">
@@ -1591,7 +1589,7 @@ function renderShortlist() {
   </li>`).join("");
 
   elements.shortlistContent.innerHTML = `<div class="shortlist-intro">
-    <p>Working set / local to this browser</p>
+    <p>Saved in this browser</p>
     <h2 id="shortlist-title">${resultLabel(resources.length)} saved</h2>
   </div>
   ${resources.length
@@ -1599,7 +1597,7 @@ function renderShortlist() {
     : `<div class="shortlist-empty">
         ${icon("bookmark")}
         <h3>No saved resources</h3>
-        <p>Use the bookmark control on any catalogue record.</p>
+        <p>Use the bookmark button on any entry.</p>
       </div>`}`;
   elements.shortlistCopy.disabled = resources.length === 0;
   elements.shortlistDownload.disabled = resources.length === 0;
@@ -1753,6 +1751,20 @@ function bindDialogEvents() {
   });
   elements.shortlistDownload.addEventListener("click", downloadShortlist);
 
+  elements.aboutOpeners.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!elements.aboutDialog.open) elements.aboutDialog.showModal();
+    });
+  });
+  elements.aboutClose.addEventListener("click", () => elements.aboutDialog.close());
+  elements.aboutDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    elements.aboutDialog.close();
+  });
+  elements.aboutDialog.addEventListener("click", (event) => {
+    if (event.target === elements.aboutDialog) elements.aboutDialog.close();
+  });
+
   elements.resourceDialogClose.addEventListener("click", () => closeResource());
   elements.resourceDialog.addEventListener("cancel", (event) => {
     event.preventDefault();
@@ -1803,7 +1815,7 @@ function setTheme(theme, persist = true) {
   elements.themeToggle.innerHTML = icon(dark ? "sun" : "moon");
   elements.themeToggle.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
   elements.themeToggle.title = dark ? "Use light theme" : "Use dark theme";
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#11130f" : "#f2f0e8";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#161513" : "#f7f5f2";
 }
 
 function bindTheme() {
@@ -1831,7 +1843,7 @@ async function initialize() {
       "aria-label",
       `${state.catalogue.meta.workflowCount} ${state.catalogue.meta.workflowCount === 1 ? "workflow" : "workflows"}`,
     );
-    elements.domainCountLabel.textContent = `${String(state.catalogue.meta.sectionCount).padStart(2, "0")} domains / ${state.catalogue.meta.groupCount} capabilities`;
+    elements.domainCountLabel.textContent = `${state.catalogue.meta.sectionCount} domains in ${state.catalogue.meta.groupCount} groups`;
 
     renderDomainNavigation();
     renderTagFilters();
@@ -1843,12 +1855,12 @@ async function initialize() {
     syncResourceDialog();
   } catch (error) {
     console.error(error);
-    elements.resultCount.textContent = "Catalogue unavailable";
+    elements.resultCount.textContent = "Could not load the catalogue";
     elements.grid.setAttribute("aria-busy", "false");
     elements.grid.innerHTML = `<div class="empty-state error-state" role="alert">
       <span class="empty-index">ERR</span>
-      <h3>The generated index could not be loaded.</h3>
-      <p>The complete catalogue remains available in the repository.</p>
+      <h3>Could not load the catalogue</h3>
+      <p>The full list is still in the repository.</p>
       <a href="${REPOSITORY_URL}" target="_blank" rel="noreferrer">Open the README ${icon("external")}</a>
     </div>`;
   }
