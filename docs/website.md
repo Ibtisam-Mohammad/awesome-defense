@@ -26,6 +26,12 @@ The header exposes five views. Each view keeps its active controls in the URL so
 
 Current view parameters are `mode`, `workflow`, `compare`, `cq`, `ce`, and `class`. Resource detail links can add `resource` without discarding the current view.
 
+## GitHub Facts
+
+`data/github.json` holds licence, main language, last push, latest release, stars, and archive and fork status for every GitHub-hosted entry, with the date it was fetched. Compare shows these for any tool, so tools outside the workflows still have something to compare. The build merges the file without network access; refresh it with `npm run github`, which needs `GITHUB_TOKEN`, `GH_TOKEN`, or a logged-in GitHub CLI and takes about ten requests. Commit the refreshed file with the regenerated catalogue.
+
+These are GitHub's own facts. "None detected" for a licence means GitHub's licence detection found nothing, not that the project has no licence.
+
 ## Logo
 
 The source artwork lives at `design/logo-source.png` and is not deployed. `npm run logo` derives everything the site serves from it: the transparent header marks (`public/logo.png`, and `public/logo-dark.png` with the slate lifted for the dark theme), the favicon, which switches with the visitor's colour scheme, and the 192 and 512 px install icons. Edit the source, rerun the script, and commit the outputs.

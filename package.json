@@ -6,6 +6,7 @@
   "scripts": {
     "catalog": "python scripts/build_site_data.py",
     "catalog:check": "python scripts/build_site_data.py --check",
+    "github": "python scripts/fetch_github_facts.py",
     "logo": "python scripts/build_logo_assets.py",
     "dev": "npm run catalog && vite",
     "build": "npm run catalog && vite build",

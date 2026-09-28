@@ -196,6 +196,30 @@ def clean_description(description: str) -> str:
     return re.sub(r"\s+", " ", description)
 
 
+GITHUB_NON_REPOS = {"orgs", "topics", "collections", "search", "sponsors", "marketplace", "features"}
+
+
+def github_repo_key(url: str) -> str | None:
+    """Return "owner/repo" in lower case for a GitHub repository URL."""
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.netloc.casefold().removeprefix("www.") != "github.com":
+        return None
+    parts = [part for part in parsed.path.split("/") if part]
+    if len(parts) < 2 or parts[0].casefold() in GITHUB_NON_REPOS:
+        return None
+    return f"{parts[0]}/{parts[1].removesuffix('.git')}".casefold()
+
+
+def load_github_facts(github_path: Path | None) -> dict[str, object]:
+    if github_path is None or not github_path.exists():
+        return {"fetched": None, "repos": {}}
+    document = json.loads(github_path.read_text(encoding="utf-8"))
+    repos = document.get("repos")
+    if not isinstance(repos, dict):
+        raise ValueError(f"{github_path} must contain a repos object")
+    return {"fetched": document.get("fetched"), "repos": repos}
+
+
 def host_metadata(url: str) -> tuple[str, str | None]:
     parsed = urllib.parse.urlsplit(url)
     host = parsed.netloc.casefold().removeprefix("www.")
@@ -575,6 +599,7 @@ def build_catalog(
     readme_path: Path,
     tags_path: Path,
     workflows_path: Path,
+    github_path: Path | None = None,
 ) -> dict[str, object]:
     markdown = readme_path.read_text(encoding="utf-8")
     entries, errors = collect_entries(markdown)
@@ -642,7 +667,15 @@ def build_catalog(
 
     rendered_resources: list[dict[str, object]] = []
     section_to_group, groups = capability_lookup(section_order)
+    github = load_github_facts(github_path)
     for resource in resources.values():
+        key = github_repo_key(str(resource["url"]))
+        facts = github["repos"].get(key) if key else None
+        if facts:
+            resource["github"] = {
+                field: facts.get(field)
+                for field in ("stars", "pushed", "archived", "fork", "license", "language", "release")
+            }
         if not resource["sections"]:
             resource["sections"] = ["Start Here"]
         resource["primarySection"] = resource["sections"][0]
@@ -700,6 +733,8 @@ def build_catalog(
                 edge["evidenceType"] == "direct"
                 for edge in workflow_data["compatibility"]
             ),
+            "githubFetched": github["fetched"],
+            "githubResourceCount": sum("github" in resource for resource in rendered_resources),
             "evidencedResourceCount": len(
                 {
                     resource_id
@@ -725,11 +760,12 @@ def main() -> int:
     parser.add_argument("--readme", type=Path, default=Path("README.md"))
     parser.add_argument("--tags", type=Path, default=Path("data/tags.json"))
     parser.add_argument("--workflows", type=Path, default=Path("data/workflows.json"))
+    parser.add_argument("--github", type=Path, default=Path("data/github.json"))
     parser.add_argument("--output", type=Path, default=Path("public/catalog.json"))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    expected = render_catalog(build_catalog(args.readme, args.tags, args.workflows))
+    expected = render_catalog(build_catalog(args.readme, args.tags, args.workflows, args.github))
     if args.check:
         if not args.output.exists() or args.output.read_text(encoding="utf-8") != expected:
             print(f"Generated catalogue is out of date: {args.output}")

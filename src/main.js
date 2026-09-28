@@ -76,6 +76,7 @@ const elements = {
 const state = {
   catalogue: null,
   compareIds: [],
+  compareTouched: false,
   compatibilityEvidence: "",
   compatibilityQuery: "",
   evidenceClass: "",
@@ -233,7 +234,10 @@ function readUrlState() {
     .map((id) => id.trim())
     .filter((id, index, values) => indexes.resources.has(id) && values.indexOf(id) === index)
     .slice(0, MAX_COMPARE_RESOURCES);
-  state.compareIds = compareIds.length ? compareIds : defaultCompareIds();
+  // Only catalogue URLs without a compare list reach this branch on back/forward;
+  // they must not wipe a selection made in this session.
+  if (compareIds.length) state.compareIds = compareIds;
+  else if (!state.compareIds.length && !state.compareTouched) state.compareIds = defaultCompareIds();
   state.compatibilityQuery = params.get("cq") || "";
   state.compatibilityEvidence = state.catalogue.evidenceTypes[params.get("ce")]
     ? params.get("ce")
@@ -416,7 +420,7 @@ function renderTagFilters() {
 
 function formatReviewDate(value) {
   return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
+    day: "numeric",
     month: "short",
     timeZone: "UTC",
     year: "numeric",
@@ -799,7 +803,121 @@ function renderCompare() {
     };
   });
 
-  const cells = (renderer) => facts.map((fact) => `<td>${renderer(fact)}</td>`).join("");
+  const none = (text = "Not documented") => `<span class="undocumented-value">${escapeHtml(text)}</span>`;
+  const onGithub = (fn) => ({ resource }) => (resource.github ? fn(resource.github) : none("Not on GitHub"));
+  const date = (value) => (value ? escapeHtml(formatReviewDate(value)) : none("None"));
+  const rows = [
+    {
+      label: "Description",
+      always: true,
+      render: ({ resource }) => `<p>${escapeHtml(resource.description)}</p>`,
+    },
+    {
+      label: "Listed under",
+      always: true,
+      render: ({ resource }) => compareList(resource.sections.map(displayTitle)),
+    },
+    {
+      label: "Tags",
+      always: true,
+      render: ({ resource }) => compareList(resource.tags, "No tags"),
+    },
+    {
+      label: "Licence",
+      has: ({ resource }) => resource.github,
+      render: onGithub((github) => (github.license && github.license !== "NOASSERTION"
+        ? escapeHtml(github.license)
+        : none(github.license ? "Custom, see repository" : "None detected"))),
+    },
+    {
+      label: "Language",
+      has: ({ resource }) => resource.github?.language,
+      render: onGithub((github) => (github.language ? escapeHtml(github.language) : none("None detected"))),
+    },
+    {
+      label: "Last push",
+      has: ({ resource }) => resource.github?.pushed,
+      render: onGithub((github) => date(github.pushed)),
+    },
+    {
+      label: "Latest release",
+      has: ({ resource }) => resource.github,
+      render: onGithub((github) => (github.release
+        ? `${escapeHtml(github.release.tag)}<small>${escapeHtml(formatReviewDate(github.release.date))}</small>`
+        : none("No releases"))),
+    },
+    {
+      label: "Stars",
+      has: ({ resource }) => resource.github,
+      render: onGithub((github) => escapeHtml(github.stars.toLocaleString("en-GB"))),
+    },
+    {
+      label: "Archived",
+      has: ({ resource }) => resource.github,
+      render: onGithub((github) => (github.archived ? "Yes" : "No")),
+    },
+    {
+      label: "Fork",
+      has: ({ resource }) => resource.github?.fork,
+      render: onGithub((github) => (github.fork ? "Yes" : "No")),
+    },
+    {
+      label: "Used in workflows",
+      workflow: true,
+      has: ({ occurrences }) => occurrences.length,
+      render: ({ occurrences }) => compareList(occurrences.map(({ workflow, stage }) => `${stage.title} (${workflow.title})`)),
+    },
+    {
+      label: "Takes",
+      workflow: true,
+      has: ({ inputs }) => inputs.length,
+      render: ({ inputs }) => compareList(inputs),
+    },
+    {
+      label: "Produces",
+      workflow: true,
+      has: ({ outputs }) => outputs.length,
+      render: ({ outputs }) => compareList(outputs),
+    },
+    {
+      label: "Works with",
+      workflow: true,
+      has: ({ edges }) => edges.length,
+      render: ({ resource, edges }) => compareList(edges.map((edge) => {
+        const outgoing = edge.fromResourceId === resource.id;
+        const peer = indexes.resources.get(outgoing ? edge.toResourceId : edge.fromResourceId);
+        return outgoing
+          ? `Sends to ${peer?.name || "an unknown tool"}: ${edge.artifact}`
+          : `Gets from ${peer?.name || "an unknown tool"}: ${edge.artifact}`;
+      })),
+    },
+    {
+      label: "Workflow sources",
+      workflow: true,
+      has: ({ sources }) => sources.length,
+      render: ({ sources, evidenceClasses }) => (sources.length
+        ? `<ul>${evidenceClasses.map(({ classId, count }) => `<li>${escapeHtml(state.catalogue.evidenceClasses[classId].label)}: ${count}</li>`).join("")}</ul>`
+        : none()),
+    },
+  ];
+  const shown = rows.filter((row) => row.always || facts.some((fact) => row.has(fact)));
+  const anyWorkflow = shown.some((row) => row.workflow);
+  const githubFetched = state.catalogue.meta.githubFetched;
+  const notes = [
+    githubFetched && shown.some((row) => row.label === "Licence")
+      ? `Licence, language, pushes, releases, stars, and archive status come from GitHub, fetched ${escapeHtml(formatReviewDate(githubFetched))}.`
+      : "",
+    anyWorkflow
+      ? ""
+      : `None of these tools is in a workflow yet, so there are no documented inputs, outputs, or handoffs to compare. Tools that are: ${
+        [...new Set(state.catalogue.workflows.flatMap((workflow) => workflow.resourceIds))]
+          .map((id) => indexes.resources.get(id)?.name)
+          .filter(Boolean)
+          .sort((left, right) => left.localeCompare(right))
+          .map(escapeHtml)
+          .join(", ")}.`,
+  ].filter(Boolean);
+
   elements.compareOutput.innerHTML = `<div class="comparison-scroll" tabindex="0" aria-label="Resource comparison table">
     <table class="comparison-table">
       <thead>
@@ -812,7 +930,7 @@ function renderCompare() {
                 <strong>${escapeHtml(resource.name)}</strong>
                 <span>${escapeHtml(resource.host)}</span>
               </div>
-              <button type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}" title="Inspect catalogue record">
+              <button type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}" title="Open the catalogue record">
                 ${icon("info")}
               </button>
             </div>
@@ -820,43 +938,14 @@ function renderCompare() {
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <th scope="row">Description</th>
-          ${cells(({ resource }) => `<p>${escapeHtml(resource.description)}</p><small>${escapeHtml(displayTitle(resource.primarySection))}</small>`)}
-        </tr>
-        <tr>
-          <th scope="row">Tags</th>
-          ${cells(({ resource }) => compareList(resource.tags, "No tags"))}
-        </tr>
-        <tr>
-          <th scope="row">Used in workflows</th>
-          ${cells(({ occurrences }) => compareList(occurrences.map(({ workflow, stage }) => `${stage.title} / ${workflow.title}`)))}
-        </tr>
-        <tr>
-          <th scope="row">Takes</th>
-          ${cells(({ inputs }) => compareList(inputs))}
-        </tr>
-        <tr>
-          <th scope="row">Produces</th>
-          ${cells(({ outputs }) => compareList(outputs))}
-        </tr>
-        <tr>
-          <th scope="row">Works with</th>
-          ${cells(({ resource, edges }) => compareList(edges.map((edge) => {
-            const outgoing = edge.fromResourceId === resource.id;
-            const peer = indexes.resources.get(outgoing ? edge.toResourceId : edge.fromResourceId);
-            return `${outgoing ? "Produces" : "Consumes"}: ${edge.artifact} ${outgoing ? "to" : "from"} ${peer?.name || "unknown resource"}`;
-          })))}
-        </tr>
-        <tr>
-          <th scope="row">Sources</th>
-          ${cells(({ sources, evidenceClasses }) => sources.length
-            ? `<ul>${evidenceClasses.map(({ classId, count }) => `<li>${escapeHtml(state.catalogue.evidenceClasses[classId].label)}: ${count}</li>`).join("")}</ul><small>${sources.length} ${sources.length === 1 ? "source" : "sources"}</small>`
-            : '<span class="undocumented-value">Not documented</span>')}
-        </tr>
+        ${shown.map((row) => `<tr${row.workflow ? ' class="comparison-workflow-row"' : ""}>
+          <th scope="row">${escapeHtml(row.label)}</th>
+          ${facts.map((fact) => `<td>${row.render(fact)}</td>`).join("")}
+        </tr>`).join("")}
       </tbody>
     </table>
-  </div>`;
+  </div>
+  ${notes.map((note) => `<p class="comparison-note">${note}</p>`).join("")}`;
   attachAvatarFallbacks(elements.compareOutput);
 }
 
@@ -1267,6 +1356,7 @@ function toggleSaved(resourceId) {
 function toggleCompared(resourceId) {
   const resource = indexes.resources.get(resourceId);
   if (!resource) return;
+  state.compareTouched = true;
   const existingIndex = state.compareIds.indexOf(resourceId);
   if (existingIndex >= 0) {
     state.compareIds.splice(existingIndex, 1);

@@ -135,7 +135,7 @@ test("compare mode reports documented facts without assigning scores", async ({ 
   await expect(page.getByText(/Side by side catalogue placement/)).toBeVisible();
   await expect(page.locator(".comparison-table thead th")).toHaveCount(4);
   await expect(page.getByRole("rowheader", { name: "Works with" })).toBeVisible();
-  await expect(page.getByText(/Produces: Georeferenced point cloud \(LAZ\)/)).toBeVisible();
+  await expect(page.getByText("Sends to PDAL: Georeferenced point cloud (LAZ)")).toBeVisible();
   await expect(page.getByText("Not documented", { exact: true })).toHaveCount(0);
 
   const selectedBefore = await page.locator("#compare-selection > span").count();
@@ -145,6 +145,41 @@ test("compare mode reports documented facts without assigning scores", async ({ 
 
   await page.getByRole("button", { name: /Inspect/ }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("compare shows GitHub facts for tools outside the workflows", async ({ page }) => {
+  await page.goto("/");
+  const ids = await page.evaluate(async () => {
+    const catalogue = await fetch("./catalog.json").then((response) => response.json());
+    const inWorkflow = new Set(catalogue.workflows.flatMap((workflow) => workflow.resourceIds));
+    return catalogue.resources
+      .filter((resource) => resource.github && !inWorkflow.has(resource.id))
+      .slice(0, 3)
+      .map((resource) => resource.id);
+  });
+  await page.goto(`/?mode=compare&compare=${ids.join(",")}`);
+
+  const rowHeaders = page.locator(".comparison-table tbody th");
+  await expect(rowHeaders.filter({ hasText: "Licence" })).toHaveCount(1);
+  await expect(rowHeaders.filter({ hasText: "Last push" })).toHaveCount(1);
+  await expect(rowHeaders.filter({ hasText: "Stars" })).toHaveCount(1);
+  await expect(rowHeaders.filter({ hasText: "Takes" })).toHaveCount(0);
+  await expect(page.locator(".comparison-note").filter({ hasText: "None of these tools is in a workflow yet" })).toBeVisible();
+  await expect(page.locator(".comparison-note").filter({ hasText: "fetched" })).toBeVisible();
+});
+
+test("a tool added to Compare from its record stays after the record closes", async ({ page }, testInfo) => {
+  await page.goto("/");
+  await page.getByRole("searchbox", { name: "Search the catalogue" }).fill("PX4 Autopilot");
+  await page.getByRole("button", { name: /Inspect PX4 Autopilot/ }).first().click();
+  await page.locator("#resource-dialog .compare-resource-button").click();
+  await page.getByRole("button", { name: "Close resource details" }).click();
+  if (testInfo.project.name.includes("mobile")) {
+    await page.getByRole("combobox", { name: "View" }).selectOption("compare");
+  } else {
+    await page.getByRole("link", { name: "Compare", exact: true }).click();
+  }
+  await expect(page.locator("#compare-selection")).toContainText("PX4 Autopilot");
 });
 
 test("compatibility mode exposes only validated workflow handoffs", async ({ page }) => {
