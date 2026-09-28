@@ -1,5 +1,5 @@
 name: Maintenance review
-description: Report a broken link, moved project, duplicate, spam takeover, or scope/provenance concern.
+description: Report a broken link, moved project, duplicate, spam takeover, or scope concern.
 title: "Review: "
 labels:
   - maintenance
@@ -20,7 +20,7 @@ body:
         - label: Project moved
         - label: Duplicate URL
         - label: Out of scope
-        - label: Scope or provenance concern
+        - label: Scope concern
         - label: Spam or suspicious takeover
         - label: Other
   - type: textarea

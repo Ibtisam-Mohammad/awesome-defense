@@ -57,11 +57,9 @@ body:
   - type: checkboxes
     id: checks
     attributes:
-      label: Public availability and quality checks
+      label: Checks
       options:
-        - label: The resource is public and legally accessible.
-          required: true
-        - label: The source and provenance are clear enough for a curated list.
+        - label: The resource is public and lawful to share.
           required: true
         - label: I checked whether this URL already appears in the README.
           required: true

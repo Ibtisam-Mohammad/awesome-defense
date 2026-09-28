@@ -878,7 +878,7 @@
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
-Every entry should be useful, public, clearly described, and relevant to the repository scope.
+Every entry should be useful, public, clearly described, and relevant to the repository scope. The only hard rule is that it must be lawful to share.
 
 Maintenance checks and duplicate-review workflow are documented in [docs/maintenance.md](docs/maintenance.md). Allowed metadata tags are defined in [data/tags.json](data/tags.json).
 
