@@ -789,6 +789,7 @@
 - [NASA Open Source Rover](https://github.com/nasa-jpl/open-source-rover) - Build-it-yourself six-wheel rover inspired by Mars rovers. `OSS` `HW`
 - [ArduPilot Rover And Sub](https://github.com/ArduPilot/ardupilot) - ArduPilot vehicle code for ground rovers, boats, ROVs, and submarines. `OSS` `Active`
 - [m2020-urdf-models](https://github.com/nasa-jpl/m2020-urdf-models) - Perseverance and Ingenuity URDF models for visualization. `Source-available`
+- [unitree-quadruped-inspection-mission](https://github.com/guma-robots/unitree-quadruped-inspection-mission) - Zero-dependency Python mission planner, 2D/3D hazardous-zone geofence guard, thermal/gauge/gas schema validator, and fail-closed replay CLI for industrial quadruped UGVs (Unitree B2/B2-Ex/As2-W/Go2-W). `OSS`
 
 ## UGV Logistics, CASEVAC, And Ground Robotics
 
