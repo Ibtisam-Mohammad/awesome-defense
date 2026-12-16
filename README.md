@@ -595,6 +595,7 @@
 - [OpenIPC wfb-ng-openwrt](https://github.com/OpenIPC/wfb-ng-openwrt) - WFB-NG packaging for OpenWrt-based FPV and ground-station workflows. `OSS`
 - [RubyFPV](https://github.com/RubyFPV/RubyFPV) - Open digital FPV radio system for video, telemetry, control, auxiliary, and custom data channels. `Source-available`
 - [ExpressLRS](https://github.com/ExpressLRS/ExpressLRS) - Open-source RC link with telemetry, MAVLink, PWM, SBUS, and CRSF support. `OSS` `Active`
+- [MurmurLRS](https://github.com/PotatoSpudowski/MurmurLRS) - Encrypted ExpressLRS fork with Ascon-128 packet encryption, authenticated sessions, and keyed frequency hopping for RC and FPV links. `OSS` `Active` `Fork`
 - [MAVLink](https://github.com/mavlink/mavlink) - Lightweight drone communication protocol and message-definition repository. `Source-available` `Standard`
 - [MAVLink Router](https://github.com/mavlink-router/mavlink-router) - MAVLink router for serial, TCP, UDP, logging, and multi-endpoint telemetry distribution. `OSS`
 - [MAVProxy](https://github.com/ArduPilot/MAVProxy) - Command-line MAVLink ground station, telemetry proxy, and routing tool. `OSS`
