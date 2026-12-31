@@ -286,8 +286,9 @@ test("reduced motion removes staged animations and view transitions", async ({ p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const motion = await page.evaluate(() => {
-    const card = getComputedStyle(document.querySelector(".resource-card"));
+  // The catalogue is fetched after the initial document can finish loading.
+  const motion = await page.locator(".resource-card").first().evaluate((element) => {
+    const card = getComputedStyle(element);
     const dialog = getComputedStyle(document.querySelector("#resource-dialog"));
     return {
       cardDelay: card.animationDelay,
@@ -479,6 +480,7 @@ test("mobile layout stays within the viewport", async ({ page }) => {
 
   await page.setViewportSize({ width: 844, height: 390 });
   await page.reload();
+  await expect(page.locator(".evidence-source-record").first()).toBeVisible();
   const landscape = await page.evaluate(() => ({
     body: document.body.scrollWidth,
     viewport: document.documentElement.clientWidth,
