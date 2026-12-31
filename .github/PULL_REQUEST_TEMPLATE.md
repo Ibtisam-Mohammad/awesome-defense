@@ -17,3 +17,4 @@ Briefly describe the resource or change.
 - [ ] Metadata tags use `data/tags.json`.
 - [ ] Duplicate URLs are intentional and reflected in `docs/duplicate-urls.md`.
 - [ ] `python3 scripts/validate_readme.py --check-duplicate-report docs/duplicate-urls.md` passes.
+- [ ] When catalogue inputs change, run `npm run catalog` and include `public/catalog.json`. See [the website guide](../docs/website.md) for repository moves, workflow evidence and tests.

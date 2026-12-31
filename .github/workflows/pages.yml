@@ -4,33 +4,25 @@ on:
   push:
     branches:
       - main
-    paths:
-      - ".github/workflows/pages.yml"
-      - "README.md"
-      - "data/github.json"
-      - "data/tags.json"
-      - "data/workflows.json"
-      - "index.html"
-      - "package-lock.json"
-      - "package.json"
-      - "public/**"
-      - "scripts/build_site_data.py"
-      - "scripts/validate_readme.py"
-      - "src/**"
-      - "vite.config.js"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/validate.yml
+
   build:
+    needs: validate
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -62,6 +54,9 @@ jobs:
           path: dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

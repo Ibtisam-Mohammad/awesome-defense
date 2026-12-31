@@ -1,0 +1,20 @@
+{
+  "https://github.com/af-grill/grillsimbridge": "displuginforunreal-07ccd7a",
+  "https://github.com/altnautica/adosmissioncontrolgcs": "ados-mission-control-b2b0a9e",
+  "https://github.com/awesome-cod/awesome-camouflage": "awesome-cod-1976197",
+  "https://github.com/capstone-insper/drone-swarm-search": "drone-swarm-search-environment-63a0cb5",
+  "https://github.com/ctu-mrs/mrs_uav_gazebo_simulator": "mrs-uav-gazebo-simulation-ad02cdf",
+  "https://github.com/foundationvision/bytetrack": "bytetrack-a038590",
+  "https://github.com/learnsyslab/gym-pybullet-drones": "gym-pybullet-drones-1fe960c",
+  "https://github.com/nku-hlt/unichange": "unichange-e0b5730",
+  "https://github.com/opengeoone/qgis_drone_flight_planner": "geoflight-planner-49b7d1b",
+  "https://github.com/openipc/waybeam": "openipc-waybeam-venc-946d06d",
+  "https://github.com/rak-r/openpodcar2": "openpodcar-v2-50d24f2",
+  "https://github.com/robotics-star-lab/racer": "racer-3050603",
+  "https://github.com/sanpen/veragrid": "gridcal-e36ae7f",
+  "https://github.com/stratux/stratux": "stratux-1f6f4fd",
+  "https://github.com/team-odsi/prithvi-eo-2.0": "prithvi-eo-20-d77d08c",
+  "https://github.com/torchgeo/terratorch": "terratorch-ee8c721",
+  "https://github.com/torchgeo/torchgeo": "torchgeo-ca9af49",
+  "https://github.com/webodm/webodm": "webodm-c398545"
+}

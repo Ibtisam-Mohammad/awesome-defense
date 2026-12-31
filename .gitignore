@@ -11,3 +11,5 @@ test-results/
 .tmp/
 data/audit/*.json
 docs/resource-audit.md
+.env
+.env.local

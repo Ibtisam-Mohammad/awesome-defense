@@ -96,6 +96,7 @@ python3 scripts/validate_readme.py --write-duplicate-report docs/duplicate-urls.
 - [ ] Metadata tags use the vocabulary in `data/tags.json`.
 - [ ] Any duplicate URL is intentional and reflected in `docs/duplicate-urls.md`.
 - [ ] `python3 scripts/validate_readme.py --check-duplicate-report docs/duplicate-urls.md` passes.
+- [ ] When catalogue inputs change, run `npm run catalog` and include `public/catalog.json`. See [the website guide](docs/website.md) for repository moves, workflow evidence and tests.
 
 ## Maintenance Notes
 

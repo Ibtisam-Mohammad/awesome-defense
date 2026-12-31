@@ -103,6 +103,8 @@ def main() -> int:
     except urllib.error.HTTPError as error:
         raise SystemExit(f"GitHub API error {error.code}: {error.read().decode('utf-8', 'replace')[:300]}")
 
+    if missing:
+        raise SystemExit("Missing GitHub repositories, kept the existing snapshot: " + ", ".join(missing))
     document = {
         "fetched": datetime.date.today().isoformat(),
         "source": "GitHub GraphQL API",

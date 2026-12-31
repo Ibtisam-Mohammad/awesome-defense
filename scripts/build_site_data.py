@@ -615,6 +615,9 @@ def build_catalog(
 
     tag_definitions = json.loads(tags_path.read_text(encoding="utf-8"))
     allowed_tags = load_tags(tags_path)
+    # Names and canonical URLs can change without invalidating existing shortlists.
+    stable_path = tags_path.with_name("resource-ids.json")
+    stable_ids = json.loads(stable_path.read_text(encoding="utf-8")) if stable_path.exists() else {}
     resources: OrderedDict[str, dict[str, object]] = OrderedDict()
     section_order: list[str] = []
 
@@ -641,7 +644,7 @@ def build_catalog(
             host, github_owner = host_metadata(entry.url)
             digest = hashlib.sha1(canonical_url.encode("utf-8")).hexdigest()[:7]
             resources[canonical_url] = {
-                "id": f"{slugify(entry.name)}-{digest}",
+                "id": stable_ids.get(canonical_url, f"{slugify(entry.name)}-{digest}"),
                 "name": entry.name,
                 "url": entry.url,
                 "canonicalUrl": canonical_url,
@@ -672,6 +675,9 @@ def build_catalog(
         ):
             resource["description"] = description
 
+    ids = [resource["id"] for resource in resources.values()]
+    if len(set(ids)) != len(ids) or any(not re.fullmatch(r"[a-z0-9-]+", rid) for rid in ids):
+        raise ValueError("Resource IDs must be unique URL-safe slugs")
     rendered_resources: list[dict[str, object]] = []
     section_to_group, groups = capability_lookup(section_order)
     github = load_github_facts(github_path)

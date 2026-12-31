@@ -65,7 +65,7 @@ npm run test:offline
 
 `npm test` verifies data integrity, desktop and mobile behavior, and an offline production preview. `npm run test:offline` rebuilds the site and runs only the service-worker check.
 
-Before the first deployment, set the repository's Pages publishing source to **GitHub Actions** under **Settings > Pages**. Later pushes to `main` deploy automatically.
+Before the first deployment, set the repository's Pages publishing source to **GitHub Actions** under **Settings > Pages**. Pushes to `main` run the reusable validation workflow before building and deploying. The manual deployment also requires `main`. Use the separate Validate workflow to check external URLs and repository availability.
 
 The site works from the project address (`https://<owner>.github.io/awesome-defense/`) because every asset, data file, and in-page link is relative and all view state lives in the query string, so Pages needs no 404 fallback. The offline test serves the production build from `/awesome-defense/` to keep it that way.
 
@@ -76,4 +76,4 @@ The site works from the project address (`https://<owner>.github.io/awesome-defe
 3. Run `npm run catalog` to refresh `public/catalog.json`.
 4. Run the README validator and website tests before opening a pull request.
 
-Do not edit `public/catalog.json` by hand.
+For repository moves, use the [ID preservation and snapshot instructions](maintenance.md#catalogue-releases). Do not edit `public/catalog.json` by hand.
