@@ -4,6 +4,21 @@ This repository is maintained as a curated index. The README is still the human-
 
 ## Validation
 
+### Weekly review
+
+[Catalogue maintenance](https://github.com/Ibtisam-Mohammad/awesome-defense/actions/workflows/maintenance.yml) runs on Tuesdays at 07:37 UTC and can also be started manually. It is separate from Monday's external link and Git remote checks. It has read-only repository access. Each run records the base commit and keeps a review artifact for 30 days.
+
+- Review the Actions summary each week. The evidence check requests each distinct URL, verifies both published input digests and checks the JPEG signature of one file per photo set. A network failure is a prompt to investigate. Retry transient failures before removing a source.
+- Recheck each recipe and each source at least every 180 days. Future dates and overdue reviews fail the check. Read the claims against the original, check versions, platform assumptions and sample access, and revisit practitioner feedback. Advance `accessed` or `reviewed` only for items actually rechecked. Retain the original sample run date until a new run succeeds.
+- Repository lookups run even when a source check fails. An unavailable repository, move, new archive or licence change stops the candidate refresh. Inspect the upstream history and licence, reconcile tags and preserve IDs for genuine moves. A GitHub API failure does not establish that a project disappeared.
+- Otherwise the job refreshes the GitHub snapshot and regenerates the catalogue in the runner. Download the artifact from the trusted main-branch run, inspect `refresh.patch` and check that its base matches the current commit. An empty patch means nothing changed. For a non-empty patch use `git apply --check refresh.patch` then `git apply refresh.patch` on a review branch. If the base changed, rerun maintenance. Run the normal validation and tests before merging. The job never publishes unreviewed changes.
+
+To run locally, use `python scripts/check_evidence.py` and `python scripts/fetch_github_facts.py --report metadata.md --output candidate.json` with a GitHub token for the second command. Keep the report and candidate outside the commit. [Repeat the sample checks](reproduction.md) when the input, software version or expected result changes.
+
+### Editorial review
+
+Compare each proposed addition with its upstream and closest earlier alternatives. Check the actual implementation, distribution terms, reusable work and examples. State a specific user benefit, its evidence and any untested claim. Hold a submission if a small change has no demonstrated benefit or if provenance remains unresolved. Development speed and AI assistance carry no negative weight. See the [contribution criteria](../CONTRIBUTING.md).
+
 Run the local validator before opening or merging a pull request:
 
 ```sh

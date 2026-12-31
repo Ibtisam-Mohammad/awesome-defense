@@ -2140,6 +2140,31 @@ select {
   font-size: 13.5px;
 }
 
+.workflow-report,
+.workflow-feedback {
+  max-width: 820px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--ruby);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.workflow-report h6,
+.workflow-report h5 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.workflow-report p { margin: 6px 0; }
+.workflow-report a,
+.workflow-feedback a { text-decoration: underline; }
+.workflow-report .icon,
+.workflow-feedback .icon { width: 14px; height: 14px; }
+.workflow-stage-purpose { overflow-wrap: anywhere; }
+
 /* Operational views */
 
 .operational-view {

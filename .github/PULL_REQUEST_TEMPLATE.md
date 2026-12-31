@@ -9,6 +9,15 @@ Briefly describe the resource or change.
 - Public source:
 - Duplicate URL? yes / no
 
+## For New Resources
+
+- Closest earlier tools, including upstream and related projects
+- Original contribution or substantial practical benefit
+- Public evidence and steps to verify the difference
+- Reused work, attribution and licence
+
+For a workflow change, give sources for the requirements, handoff and limitations. Identify the steps you actually ran and the ones you reviewed from documentation.
+
 ## Checklist
 
 - [ ] The link is public, working, and lawful to share.

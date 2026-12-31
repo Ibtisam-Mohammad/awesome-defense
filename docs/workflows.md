@@ -15,6 +15,18 @@ The editable source is `data/workflows.json`. `scripts/build_site_data.py` valid
 
 The generated catalogue also derives a compatibility index from adjacent workflow handoffs. An edge cannot be authored independently: its producer, consumer, artifact, relationship type, and evidence references come from a validated workflow. Category proximity never creates an edge.
 
+## Requirements and sample runs
+
+Every recipe has a non-empty `requirements` list of sourced notes. Distinguish a recommended machine from a minimum and from a single tested environment. Use `usageReports` on the specific stage whose tool is discussed. An interview published by a third party qualifies only when an identified practitioner speaks directly about the named organisation's use. Distinguish a training exercise from an incident response. A report must never supply a technical edge or imply that another tool in the chain was used.
+
+The optional `reproduction` record requires one sample with a matching `sha256`, a run date, environment, observed result and scope. The same sample URL must have the same digest everywhere. Use `imageProbe` for a representative raw JPEG in a GitHub photo repository. See [repeatable checks and results](reproduction.md).
+
+### Practitioner feedback
+
+In the [original UAV mapping discussion](https://www.reddit.com/r/UAVmapping/comments/1v91okp/which_opensource_tools_actually_belong_in_a/), contributors asked for actual tasks and identified PDAL conversion to COPC for QGIS as useful. Keep the file and its validation visible in that recipe. These comments guide topic selection. They do not establish a deployment. The Nepal training account and Almaty incident interview are evidence of particular activities, not evaluations of this site.
+
+Each recipe links to a public result form. During weekly triage, identify the stage, version, input and observed result. Try to reproduce reported failures using public material. Record unresolved disagreements and request primary evidence before changing a claim. Do not promote anonymous submissions or inferred handoffs to verified usage.
+
 ## Evidence Classes
 
 `documentation` records what a maintainer says the software accepts, produces, or supports. It does not prove that a deployment succeeded.

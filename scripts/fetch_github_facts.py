@@ -68,6 +68,9 @@ def fetch(keys: list[str], auth: str) -> tuple[dict[str, dict], list[str]]:
             owner, name = key.split("/", 1)
             parts.append(f"r{index}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{{FIELDS}}}")
         payload = graphql("query {\n" + "\n".join(parts) + "\n}", auth)
+        for error in payload.get("errors", []):
+            if error.get("type") != "NOT_FOUND":
+                raise SystemExit(f"GitHub query failed: {error.get('type', 'unknown error')}")
         data = payload.get("data") or {}
         for index, key in enumerate(batch):
             repo = data.get(f"r{index}")
@@ -91,9 +94,24 @@ def fetch(keys: list[str], auth: str) -> tuple[dict[str, dict], list[str]]:
     return repos, missing
 
 
+def changes(previous, repos, missing):
+    """Separate decisions requiring review from routine snapshot changes."""
+    alerts = [f"Unavailable: {key}" for key in missing]
+    for key, repo in repos.items():
+        before = previous.get(key, {})
+        if key.lower() != repo["name"].lower():
+            alerts.append(f"Moved: {key} to {repo['name']}")
+        if repo["archived"] and not before.get("archived"):
+            alerts.append(f"Newly archived: {key}")
+        if before and before.get("license") != repo["license"]:
+            alerts.append(f"Licence change: {key} ({before.get('license')} to {repo['license']})")
+    return alerts
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "data" / "github.json")
+    parser.add_argument("--report", type=Path, help="Compare against the committed snapshot and flag changes")
     args = parser.parse_args()
 
     catalog = build_catalog(ROOT / "README.md", ROOT / "data" / "tags.json", ROOT / "data" / "workflows.json")
@@ -103,6 +121,17 @@ def main() -> int:
     except urllib.error.HTTPError as error:
         raise SystemExit(f"GitHub API error {error.code}: {error.read().decode('utf-8', 'replace')[:300]}")
 
+    if args.report:
+        previous = json.loads((ROOT / "data/github.json").read_text(encoding="utf-8"))["repos"]
+        alerts = changes(previous, repos, missing)
+        changed = sum(previous.get(key) != value for key, value in repos.items())
+        lines = ["## GitHub metadata", "",
+                 f"{len(repos)}/{len(keys)} available, {changed} changed records, {len(alerts)} alerts.", ""]
+        lines.extend(f"- {alert}" for alert in alerts)
+        args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print("\n".join(lines))
+        if alerts:
+            raise SystemExit("Review flagged changes before refreshing the snapshot.")
     if missing:
         raise SystemExit("Missing GitHub repositories, kept the existing snapshot: " + ", ".join(missing))
     document = {

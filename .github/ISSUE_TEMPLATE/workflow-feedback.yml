@@ -1,0 +1,36 @@
+name: Workflow result or correction
+description: Tell us what worked, where you stopped or what needs correcting.
+title: "Workflow feedback – "
+body:
+  - type: markdown
+    attributes:
+      value: This form is public. Omit private logs, coordinates, personal data, credentials and sensitive operational details. A failed attempt is useful too.
+  - type: input
+    id: workflow
+    attributes:
+      label: Workflow name or ID
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did you try?
+      options:
+        - Completed the recipe
+        - Completed part of the recipe
+        - Stopped at a failure
+        - Reviewed the instructions only
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Platform, tool versions and sample
+      description: Identify public inputs by name or link. Include only relevant, non-sensitive hardware details.
+  - type: textarea
+    id: observation
+    attributes:
+      label: Which step, expected result and actual result?
+      description: What would make the instructions more useful? Include a public reference or repeatable check where possible.
+    validations:
+      required: true

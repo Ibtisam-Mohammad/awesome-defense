@@ -4,7 +4,7 @@
   "repos": {
     "0xaf/openwebrxplus": {
       "name": "0xAF/openwebrxplus",
-      "stars": 104,
+      "stars": 105,
       "pushed": "2026-12-26",
       "created": "2023-09-30",
       "archived": false,
@@ -471,7 +471,7 @@
     },
     "atsushisakai/pythonrobotics": {
       "name": "AtsushiSakai/PythonRobotics",
-      "stars": 31283,
+      "stars": 31284,
       "pushed": "2026-12-28",
       "created": "2016-03-21",
       "archived": false,
@@ -571,7 +571,7 @@
     },
     "betaflight/betaflight": {
       "name": "betaflight/betaflight",
-      "stars": 12002,
+      "stars": 12004,
       "pushed": "2026-12-31",
       "created": "2015-06-08",
       "archived": false,
@@ -813,7 +813,7 @@
     },
     "cesiumgs/cesium": {
       "name": "CesiumGS/cesium",
-      "stars": 16167,
+      "stars": 16168,
       "pushed": "2026-12-30",
       "created": "2012-03-02",
       "archived": false,
@@ -1148,8 +1148,8 @@
       "license": "AGPL-3.0",
       "language": "TypeScript",
       "release": {
-        "tag": "v14.23.1",
-        "date": "2026-12-30"
+        "tag": "v14.24.0",
+        "date": "2026-12-31"
       }
     },
     "dfpc-coe/node-cot": {
@@ -1386,7 +1386,7 @@
     },
     "e2niee/pandapower": {
       "name": "e2nIEE/pandapower",
-      "stars": 1366,
+      "stars": 1367,
       "pushed": "2026-12-18",
       "created": "2017-01-12",
       "archived": false,
@@ -1456,7 +1456,7 @@
     },
     "espressif/esp-drone": {
       "name": "espressif/esp-drone",
-      "stars": 2754,
+      "stars": 2755,
       "pushed": "2026-10-26",
       "created": "2020-06-22",
       "archived": false,
@@ -1467,8 +1467,8 @@
     },
     "espressif/esp-idf": {
       "name": "espressif/esp-idf",
-      "stars": 19898,
-      "pushed": "2026-12-30",
+      "stars": 19900,
+      "pushed": "2026-12-31",
       "created": "2016-08-17",
       "archived": false,
       "fork": false,
@@ -1645,7 +1645,7 @@
     },
     "foundationvision/bytetrack": {
       "name": "FoundationVision/ByteTrack",
-      "stars": 6888,
+      "stars": 6889,
       "pushed": "2024-06-19",
       "created": "2021-08-27",
       "archived": false,
@@ -1656,7 +1656,7 @@
     },
     "freecad/freecad": {
       "name": "FreeCAD/FreeCAD",
-      "stars": 37208,
+      "stars": 37211,
       "pushed": "2026-12-31",
       "created": "2012-09-09",
       "archived": false,
@@ -1723,7 +1723,7 @@
     },
     "gazebosim/gz-sim": {
       "name": "gazebosim/gz-sim",
-      "stars": 1655,
+      "stars": 1656,
       "pushed": "2026-12-31",
       "created": "2020-04-15",
       "archived": false,
@@ -1762,7 +1762,7 @@
     },
     "gist-ailab/drone-colosseum": {
       "name": "gist-ailab/drone-colosseum",
-      "stars": 4,
+      "stars": 5,
       "pushed": "2025-08-25",
       "created": "2025-08-24",
       "archived": false,
@@ -1798,7 +1798,7 @@
     },
     "gnuradio/gnuradio": {
       "name": "gnuradio/gnuradio",
-      "stars": 6443,
+      "stars": 6444,
       "pushed": "2026-12-31",
       "created": "2011-12-21",
       "archived": false,
@@ -1826,7 +1826,7 @@
     },
     "gprmax/gprmax": {
       "name": "gprMax/gprMax",
-      "stars": 927,
+      "stars": 926,
       "pushed": "2026-12-31",
       "created": "2015-09-30",
       "archived": false,
@@ -1929,7 +1929,7 @@
     },
     "hku-mars/fast-livo2": {
       "name": "hku-mars/FAST-LIVO2",
-      "stars": 5018,
+      "stars": 5019,
       "pushed": "2026-03-08",
       "created": "2024-04-22",
       "archived": false,
@@ -1973,7 +1973,7 @@
     },
     "hku-mars/voxel-slam": {
       "name": "hku-mars/Voxel-SLAM",
-      "stars": 719,
+      "stars": 717,
       "pushed": "2025-04-07",
       "created": "2024-06-03",
       "archived": false,
@@ -1995,7 +1995,7 @@
     },
     "hkust-aerial-robotics/vins-fusion": {
       "name": "HKUST-Aerial-Robotics/VINS-Fusion",
-      "stars": 4822,
+      "stars": 4823,
       "pushed": "2024-05-23",
       "created": "2019-01-10",
       "archived": false,
@@ -2317,7 +2317,7 @@
     },
     "koide3/glim": {
       "name": "koide3/glim",
-      "stars": 2006,
+      "stars": 2008,
       "pushed": "2026-10-08",
       "created": "2021-11-19",
       "archived": false,
@@ -2458,7 +2458,7 @@
     },
     "librepcb/librepcb": {
       "name": "LibrePCB/LibrePCB",
-      "stars": 3123,
+      "stars": 3124,
       "pushed": "2026-12-31",
       "created": "2015-06-19",
       "archived": false,
@@ -2644,7 +2644,7 @@
     },
     "markqvist/reticulum": {
       "name": "markqvist/Reticulum",
-      "stars": 7986,
+      "stars": 7988,
       "pushed": "2026-12-02",
       "created": "2018-04-04",
       "archived": false,
@@ -2734,7 +2734,7 @@
     "mavlink/mavsdk": {
       "name": "mavlink/MAVSDK",
       "stars": 1006,
-      "pushed": "2026-12-30",
+      "pushed": "2026-12-31",
       "created": "2017-06-19",
       "archived": false,
       "fork": false,
@@ -2772,7 +2772,7 @@
     },
     "merbanan/rtl_433": {
       "name": "merbanan/rtl_433",
-      "stars": 8064,
+      "stars": 8065,
       "pushed": "2026-12-31",
       "created": "2013-01-19",
       "archived": false,
@@ -2786,7 +2786,7 @@
     },
     "meshcore-dev/meshcore": {
       "name": "meshcore-dev/MeshCore",
-      "stars": 4383,
+      "stars": 4384,
       "pushed": "2026-12-30",
       "created": "2025-01-19",
       "archived": false,
@@ -2814,7 +2814,7 @@
     },
     "meshtastic/firmware": {
       "name": "meshtastic/firmware",
-      "stars": 8809,
+      "stars": 8811,
       "pushed": "2026-12-31",
       "created": "2020-02-01",
       "archived": false,
@@ -2878,7 +2878,7 @@
     },
     "microsoft/airsim": {
       "name": "microsoft/AirSim",
-      "stars": 18728,
+      "stars": 18727,
       "pushed": "2026-09-15",
       "created": "2017-02-14",
       "archived": false,
@@ -3263,7 +3263,7 @@
     "nickkarpowicz/lightwaveexplorer": {
       "name": "NickKarpowicz/LightwaveExplorer",
       "stars": 115,
-      "pushed": "2026-12-30",
+      "pushed": "2026-12-31",
       "created": "2022-03-07",
       "archived": false,
       "fork": false,
@@ -3470,7 +3470,7 @@
     },
     "open-sdr/openwifi": {
       "name": "open-sdr/openwifi",
-      "stars": 4964,
+      "stars": 4965,
       "pushed": "2026-11-16",
       "created": "2019-11-08",
       "archived": false,
@@ -3484,7 +3484,7 @@
     },
     "open5gs/open5gs": {
       "name": "open5gs/open5gs",
-      "stars": 2864,
+      "stars": 2865,
       "pushed": "2026-12-31",
       "created": "2017-02-01",
       "archived": false,
@@ -3498,7 +3498,7 @@
     },
     "openairinterface/openairinterface5g": {
       "name": "openairinterface/openairinterface5g",
-      "stars": 243,
+      "stars": 244,
       "pushed": "2026-12-25",
       "created": "2023-09-28",
       "archived": false,
@@ -3806,7 +3806,7 @@
     "openmdao/openmdao": {
       "name": "OpenMDAO/OpenMDAO",
       "stars": 847,
-      "pushed": "2026-12-16",
+      "pushed": "2026-12-31",
       "created": "2016-08-25",
       "archived": false,
       "fork": false,
@@ -3872,7 +3872,7 @@
     },
     "openscad/openscad": {
       "name": "openscad/openscad",
-      "stars": 11089,
+      "stars": 11088,
       "pushed": "2026-12-31",
       "created": "2010-11-03",
       "archived": false,
@@ -3911,7 +3911,7 @@
     },
     "openvsp/openvsp": {
       "name": "OpenVSP/OpenVSP",
-      "stars": 926,
+      "stars": 927,
       "pushed": "2026-12-31",
       "created": "2012-01-14",
       "archived": false,
@@ -4159,7 +4159,7 @@
     },
     "platformio/platformio-core": {
       "name": "platformio/platformio-core",
-      "stars": 9753,
+      "stars": 9752,
       "pushed": "2026-12-29",
       "created": "2014-05-09",
       "archived": false,
@@ -4237,7 +4237,7 @@
     },
     "prusa3d/prusaslicer": {
       "name": "prusa3d/PrusaSlicer",
-      "stars": 9621,
+      "stars": 9622,
       "pushed": "2026-12-16",
       "created": "2016-03-01",
       "archived": false,
@@ -4276,7 +4276,7 @@
     },
     "px4/px4-autopilot": {
       "name": "PX4/PX4-Autopilot",
-      "stars": 13377,
+      "stars": 13378,
       "pushed": "2026-12-31",
       "created": "2012-08-04",
       "archived": false,
@@ -4329,7 +4329,7 @@
     },
     "pypsa/pypsa": {
       "name": "PyPSA/PyPSA",
-      "stars": 2308,
+      "stars": 2309,
       "pushed": "2026-12-26",
       "created": "2016-01-11",
       "archived": false,
@@ -4774,7 +4774,7 @@
     },
     "satdump/satdump": {
       "name": "SatDump/SatDump",
-      "stars": 2672,
+      "stars": 2673,
       "pushed": "2026-11-03",
       "created": "2021-02-14",
       "archived": false,
@@ -4902,7 +4902,7 @@
     },
     "smittix/intercept": {
       "name": "smittix/intercept",
-      "stars": 2535,
+      "stars": 2536,
       "pushed": "2026-12-29",
       "created": "2025-12-19",
       "archived": false,
@@ -5181,7 +5181,7 @@
     },
     "szpajder/dumpvdl2": {
       "name": "szpajder/dumpvdl2",
-      "stars": 268,
+      "stars": 269,
       "pushed": "2026-10-20",
       "created": "2017-02-26",
       "archived": false,
@@ -5287,7 +5287,7 @@
     },
     "tixiaoshan/lio-sam": {
       "name": "TixiaoShan/LIO-SAM",
-      "stars": 5009,
+      "stars": 5010,
       "pushed": "2026-11-27",
       "created": "2020-07-01",
       "archived": false,
@@ -5395,7 +5395,7 @@
     },
     "ultimaker/cura": {
       "name": "Ultimaker/Cura",
-      "stars": 7120,
+      "stars": 7119,
       "pushed": "2026-12-27",
       "created": "2014-06-16",
       "archived": false,
@@ -5423,7 +5423,7 @@
     },
     "ultralytics/ultralytics": {
       "name": "ultralytics/ultralytics",
-      "stars": 64662,
+      "stars": 64665,
       "pushed": "2026-12-31",
       "created": "2022-09-11",
       "archived": false,
@@ -5667,8 +5667,8 @@
     },
     "wiedehopf/readsb": {
       "name": "wiedehopf/readsb",
-      "stars": 732,
-      "pushed": "2026-12-28",
+      "stars": 733,
+      "pushed": "2026-12-31",
       "created": "2021-01-02",
       "archived": false,
       "fork": false,
@@ -5742,7 +5742,7 @@
     },
     "zephyrproject-rtos/zephyr": {
       "name": "zephyrproject-rtos/zephyr",
-      "stars": 17464,
+      "stars": 17463,
       "pushed": "2026-12-31",
       "created": "2016-05-26",
       "archived": false,

@@ -263,7 +263,7 @@ def collect_evidence_refs(value: object) -> list[str]:
     refs: list[str] = []
     if isinstance(value, dict):
         for key, child in value.items():
-            if key == "evidence" and isinstance(child, list):
+            if key in ("evidence", "usageReports") and isinstance(child, list):
                 refs.extend(child)
             else:
                 refs.extend(collect_evidence_refs(child))
@@ -358,8 +358,15 @@ def validate_workflow_data(
             raise ValueError(
                 f"Workflow source {source_id} accessed date must use YYYY-MM-DD"
             ) from error
+        if source["type"] == "public-usage-report":
+            if source["evidenceClass"] != "usage-report" or source["published"] > accessed:
+                raise ValueError(f"Workflow source {source_id} has inconsistent usage report metadata")
         require_string_list(source.get("supports"), f"Workflow source {source_id} supports")
 
+    report_ids = {s["id"] for s in sources if s["evidenceClass"] == "usage-report"}
+    # Only a stage may cite a usage report. It cannot establish compatibility.
+    technical_ids = source_ids - report_ids
+    sample_hashes = {}
     source_urls = {item["id"]: item["url"].split("#", 1)[0].rstrip("/") for item in sources}
     workflows = document.get("workflows")
     if not isinstance(workflows, list) or not workflows:
@@ -415,9 +422,11 @@ def validate_workflow_data(
                 raise ValueError(
                     f"Workflow {workflow_id} stage {stage_id} uses an unknown evidence type"
                 )
+            if "usageReports" in stage:
+                validate_evidence_refs(stage["usageReports"], report_ids, f"Stage {stage_id} usageReports")
             validate_evidence_refs(
                 stage.get("evidence"),
-                source_ids,
+                technical_ids,
                 f"Workflow {workflow_id} stage {stage_id} evidence",
             )
 
@@ -451,7 +460,7 @@ def validate_workflow_data(
                 )
                 validate_evidence_refs(
                     check.get("evidence"),
-                    source_ids,
+                    technical_ids,
                     f"Workflow {workflow_id} stage {stage_id} check {check_index} evidence",
                 )
 
@@ -490,7 +499,7 @@ def validate_workflow_data(
                 )
             validate_evidence_refs(
                 handoff.get("evidence"),
-                source_ids,
+                technical_ids,
                 f"Workflow {workflow_id} handoff {edge[0]} to {edge[1]} evidence",
             )
             if handoff["evidenceType"] == "cross-source":
@@ -545,13 +554,31 @@ def validate_workflow_data(
                     f"Workflow {workflow_id} sampleData item {sample_index} "
                     "must use an absolute HTTPS URL"
                 )
+            if "imageProbe" in sample:
+                image = urllib.parse.urlsplit(require_string(sample["imageProbe"], "imageProbe"))
+                if image.scheme != "https" or image.hostname != "raw.githubusercontent.com":
+                    raise ValueError(f"Workflow {workflow_id} invalid sample imageProbe")
+            digest = sample.get("sha256")
+            if "sha256" in sample and not re.fullmatch(r"[0-9a-f]{64}", require_string(digest, "sha256")):
+                raise ValueError(f"Workflow {workflow_id} invalid sample sha256")
+            if sample_hashes.setdefault(sample["url"], digest) != digest:
+                raise ValueError(f"Inconsistent sample sha256 for {sample['url']}")
             validate_evidence_refs(
                 sample.get("evidence"),
-                source_ids,
+                technical_ids,
                 f"Workflow {workflow_id} sampleData item {sample_index} evidence",
             )
 
-        for collection_name in ("validation", "limitations"):
+        if "reproduction" in workflow:
+            run = workflow["reproduction"]
+            if not isinstance(run, dict) or len(sample_data) != 1 or not sample_data[0].get("sha256"):
+                raise ValueError(f"Workflow {workflow_id} reproduction needs one pinned sample")
+            for field in ("date", "environment", "result", "scope"):
+                require_string(run.get(field), f"Workflow {workflow_id} reproduction {field}")
+            if datetime.date.fromisoformat(run["date"]) > datetime.date.fromisoformat(reviewed):
+                raise ValueError(f"Workflow {workflow_id} reproduction postdates its review")
+
+        for collection_name in ("validation", "limitations", "requirements"):
             collection = workflow.get(collection_name)
             if not isinstance(collection, list) or not collection:
                 raise ValueError(f"Workflow {workflow_id} {collection_name} must be non-empty")
@@ -577,7 +604,7 @@ def validate_workflow_data(
                     )
                 validate_evidence_refs(
                     item.get("evidence"),
-                    source_ids,
+                    technical_ids,
                     f"Workflow {workflow_id} {collection_name} item {item_index} evidence",
                 )
 
@@ -595,7 +622,7 @@ def validate_workflow_data(
             )
             validate_evidence_refs(
                 item.get("evidence"),
-                source_ids,
+                technical_ids,
                 f"Workflow {workflow_id} alternatives item {item_index} evidence",
             )
 

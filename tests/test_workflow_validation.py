@@ -93,10 +93,35 @@ class WorkflowValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fits on a diagram arrow"):
             self.build_with(document)
 
+    def test_usage_does_not_establish_compatibility(self):
+        document = copy.deepcopy(self.document)
+        document["workflows"][0]["handoffs"][0]["evidence"] = ["hot-cligeos"]
+        with self.assertRaisesRegex(ValueError, "unknown sources"):
+            self.build_with(document)
+
+    def test_documentation_cannot_be_used_as_a_report(self):
+        document = copy.deepcopy(self.document)
+        document["workflows"][0]["stages"][0]["usageReports"] = ["qgc-survey"]
+        with self.assertRaisesRegex(ValueError, "usageReports"):
+            self.build_with(document)
+
+    def test_reproduction_requires_an_identifiable_sample(self):
+        document = copy.deepcopy(self.document)
+        workflow = next(w for w in document["workflows"] if w["id"] == "wntr-net1-pressure")
+        del workflow["sampleData"][0]["sha256"]
+        with self.assertRaisesRegex(ValueError, "one pinned sample"):
+            self.build_with(document)
+
+    def test_requirements_must_be_sourced(self):
+        document = copy.deepcopy(self.document)
+        document["workflows"][0]["requirements"][0]["evidence"] = []
+        with self.assertRaisesRegex(ValueError, "requirements"):
+            self.build_with(document)
+
     def test_compatibility_edges_resolve_adjacent_resources(self):
         catalog = self.build_with(copy.deepcopy(self.document))
 
-        self.assertEqual(len(catalog["compatibility"]), 8)
+        self.assertEqual(len(catalog["compatibility"]), sum(len(w["stages"]) - 1 for w in catalog["workflows"]))
         for edge in catalog["compatibility"]:
             workflow = next(
                 item for item in catalog["workflows"] if item["id"] == edge["workflowId"]

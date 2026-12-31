@@ -208,11 +208,12 @@
       "type": "official-documentation",
       "evidenceClass": "documentation",
       "url": "https://github.com/PX4/flight_review",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-31",
       "supports": [
         "Flight Review reads ULog files and shows them in a browser.",
         "It can open a file on your own machine with ./serve.py -f <file.ulg>.",
-        "PX4-Autopilot includes Tools/upload_log.py for uploading logs to a Flight Review server."
+        "PX4-Autopilot includes Tools/upload_log.py for uploading logs to a Flight Review server.",
+        "The local server requires Python 3, SQLite and FFTW. The README includes Ubuntu and macOS instructions."
       ]
     },
     {
@@ -307,7 +308,7 @@
       "url": "https://github.com/meshtastic/firmware/releases",
       "accessed": "2026-09-28",
       "supports": [
-        "The newest stable firmware is 2.7.26. Firmware 2.8.0 is published as a pre-release."
+        "The release history distinguishes stable and pre-release builds. Check the status of the specific version installed."
       ]
     },
     {
@@ -317,11 +318,12 @@
       "type": "official-documentation",
       "evidenceClass": "documentation",
       "url": "https://github.com/wiedehopf/readsb",
-      "accessed": "2026-09-28",
+      "accessed": "2026-12-31",
       "supports": [
         "readsb decodes ADS-B and writes aircraft.json to the folder given by --write-json.",
         "It rewrites the file every second by default (--write-json-every).",
-        "The author says it is always in development and to expect bugs."
+        "The author says it is always in development and to expect bugs.",
+        "The project describes Debian packaging and macOS builds."
       ]
     },
     {
@@ -444,6 +446,135 @@
         "It opens clean.copc.laz in QGIS.",
         "filters.outlier needs the whole point cloud in memory, and mean_k controls how aggressive it is."
       ]
+    },
+    {
+      "id": "odm-system",
+      "title": "OpenDroneMap hardware recommendations",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.opendronemap.org/installation/",
+      "accessed": "2026-12-31",
+      "supports": [
+        "The minimum is a 64-bit CPU from 2010 or later, 4 GB RAM and 20 GB disk. For a few hundred photos the guide recommends a recent CPU, 16 GB RAM and 100 GB disk."
+      ]
+    },
+    {
+      "id": "hot-cligeos",
+      "title": "A mapping exercise at CliGeos Summer School",
+      "publisher": "Humanitarian OpenStreetMap Team",
+      "type": "public-usage-report",
+      "evidenceClass": "usage-report",
+      "url": "https://www.hotosm.org/en/news/our-end-to-end-mapping-solution-mapping-exercise-at-cligeos-summer-school/",
+      "accessed": "2026-12-31",
+      "organisation": "Humanitarian OpenStreetMap Team",
+      "published": "2024-05-06",
+      "context": "Training exercise in Lumle, Nepal, April 2024. The group surveyed an agricultural research site with a Phantom 4 RTK Multispectral. This account gives no independent accuracy assessment.",
+      "supports": [
+        "The team processed multispectral drone photos with OpenDroneMap and uploaded the orthophoto to OpenAerialMap.",
+        "Participants brought aerial and field data into QGIS. The account does not establish which QGIS connection they used."
+      ]
+    },
+    {
+      "id": "mapaction-almaty",
+      "title": "Emergency mapping in Central Asia",
+      "publisher": "MapAction",
+      "type": "public-usage-report",
+      "evidenceClass": "usage-report",
+      "url": "https://mapaction.org/we-see-real-outcomes-mapaction-impact-in-central-asia-in-partnership-with-cesdrr/",
+      "accessed": "2026-12-31",
+      "organisation": "Almaty Department of Emergency Situations",
+      "published": "2024-02-29",
+      "context": "Incident response in Kazakhstan. MapAction interviewed the officer who made the map. His account covers QGIS only. It identifies neither the imagery provider nor a measured change in response time.",
+      "supports": [
+        "Duty officer Dusyembaev Bagdat describes using QGIS to show a warehouse fire and its distance from the nearest fire station."
+      ]
+    },
+    {
+      "id": "oam-imagery",
+      "title": "Using OpenAerialMap imagery in QGIS",
+      "publisher": "Humanitarian OpenStreetMap Team",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://docs.imagery.hotosm.org/usage/using-imagery/",
+      "accessed": "2026-12-31",
+      "supports": [
+        "The global XYZ service shows an image count grid up to zoom 13 and imagery from zoom 14 wherever coverage exists.",
+        "QGIS can use the changing mosaic through XYZ Tiles. Download one item as GeoTIFF for its pixels or MBTiles for offline display."
+      ]
+    },
+    {
+      "id": "pyulog-cli",
+      "title": "Inspect and convert a ULog",
+      "publisher": "PX4",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/PX4/pyulog",
+      "accessed": "2026-12-31",
+      "supports": [
+        "ulog_info lists the messages and sample counts in a log.",
+        "ulog2csv can select messages by name and write CSV files to a specified directory."
+      ]
+    },
+    {
+      "id": "pyulog-export",
+      "title": "CSV export implementation",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/PX4/pyulog/blob/main/pyulog/ulog2csv.py",
+      "accessed": "2026-12-31",
+      "supports": [
+        "The converter writes separate files by topic and instance and puts timestamp first."
+      ]
+    },
+    {
+      "id": "wntr-net1",
+      "title": "EPANET example network 1",
+      "publisher": "US EPA",
+      "type": "official-sample-data",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/USEPA/WNTR/blob/1.5.0/examples/networks/Net1.inp",
+      "accessed": "2026-12-31",
+      "supports": [
+        "Net1 defines a 24-hour example with hourly reports and a junction named 11."
+      ]
+    },
+    {
+      "id": "wntr-engine",
+      "title": "Running an EPANET hydraulic simulation",
+      "publisher": "US EPA",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/USEPA/WNTR/blob/1.5.0/documentation/hydraulics.rst",
+      "accessed": "2026-12-31",
+      "supports": [
+        "WNTR loads a network model and uses EpanetSimulator to run the EPANET 2.2 toolkit by default. Demand-driven and pressure-dependent simulations have different assumptions."
+      ]
+    },
+    {
+      "id": "wntr-output",
+      "title": "Reading simulation results",
+      "publisher": "US EPA",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/USEPA/WNTR/blob/1.5.0/documentation/resultsobject.rst",
+      "accessed": "2026-12-31",
+      "supports": [
+        "The pressure table uses node names as columns and time in seconds since the start as its index."
+      ]
+    },
+    {
+      "id": "wntr-install",
+      "title": "WNTR installation and binary packages",
+      "publisher": "US EPA",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/USEPA/WNTR/blob/1.5.0/documentation/installation.rst",
+      "accessed": "2026-12-31",
+      "supports": [
+        "The package includes compiled components. A wheel must match the operating system and Python version."
+      ]
     }
   ],
   "workflows": [
@@ -523,6 +654,9 @@
                 "odm-gcp"
               ]
             }
+          ],
+          "usageReports": [
+            "hot-cligeos"
           ]
         },
         {
@@ -656,7 +790,8 @@
           "note": "Marked as known to process in the ODMdata index. GPS positions are stored in the photos.",
           "evidence": [
             "odmdata"
-          ]
+          ],
+          "imageProbe": "https://raw.githubusercontent.com/OpenDroneMap/odm_data_aukerman/master/images/DSC00229.JPG"
         },
         {
           "title": "helenenschacht",
@@ -665,6 +800,15 @@
           "note": "The only dataset marked as known to process that has both ground control points and RTK positions. Use it to practise accuracy checks.",
           "evidence": [
             "odmdata"
+          ],
+          "imageProbe": "https://raw.githubusercontent.com/OpenDroneMap/odm_data_helenenschacht/main/images/MAX_0002.JPG"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "To process a few hundred photos, OpenDroneMap recommends a recent CPU, 16 GB RAM and 100 GB disk. Its minimum of 4 GB RAM and 20 GB disk is for small sets. These figures cover processing only.",
+          "evidence": [
+            "odm-system"
           ]
         }
       ]
@@ -808,6 +952,15 @@
           "note": "Published by PX4 for practising log analysis. It comes from a boat test.",
           "evidence": [
             "px4-sample-log"
+          ],
+          "sha256": "304d21d591f3bf78c002eede98ae307a4674bbad76493b68ebc0639375bc9749"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The hosted viewer runs in a browser. For a local server, the project lists Python 3, SQLite and FFTW and provides Ubuntu and macOS setup instructions.",
+          "evidence": [
+            "flight-review-readme"
           ]
         }
       ]
@@ -938,7 +1091,7 @@
       ],
       "limitations": [
         {
-          "text": "On stable firmware (2.7.x) only positions and GeoChat get through. Shapes, markers, and routes need firmware 2.8.0, which is still a pre-release as of 28 September 2026.",
+          "text": "Firmware 2.7.x limits this exchange to positions and GeoChat. Check release status and device support before assuming newer message types will work.",
           "evidence": [
             "meshtastic-tak",
             "meshtastic-firmware-releases"
@@ -962,6 +1115,16 @@
           "text": "Without the plugin: the Meshtastic Android app can run a TAK server on the phone itself (127.0.0.1:8089, mutual TLS) and export a data package for ATAK to import. Only apps on the same phone can reach it. The app's guide now calls the plugin the legacy plugin.",
           "evidence": [
             "meshtastic-tak"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "For a two-way test, use two compatible Android devices, each connected to a radio. Match the plugin to the ATAK version. A tracker-only node cannot exchange chat.",
+          "evidence": [
+            "meshtastic-atak-guide",
+            "meshtastic-tak",
+            "meshtastic-atak-plugin"
           ]
         }
       ]
@@ -1145,6 +1308,17 @@
         {
           "text": "The stcp input is unencrypted and meant for testing. Use tls.",
           "evidence": [
+            "takserver-guide"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "The decoder project documents Debian and macOS builds. Check the feed and server separately. A decoder installation alone does not include a TAK Server or its client credentials.",
+          "evidence": [
+            "readsb",
+            "adsbcot-config",
+            "pytak-config",
             "takserver-guide"
           ]
         }
@@ -1342,6 +1516,423 @@
           "evidence": [
             "odmdata",
             "odm-readme"
+          ],
+          "imageProbe": "https://raw.githubusercontent.com/OpenDroneMap/odm_data_aukerman/master/images/DSC00229.JPG"
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Use a PDAL build with LAS/LAZ support and a QGIS build that can open COPC. If starting with a finished cloud, skip photo processing.",
+          "evidence": [
+            "pdal-las-reader",
+            "qgis-point-clouds"
+          ]
+        },
+        {
+          "text": "To process a few hundred photos, OpenDroneMap recommends a recent CPU, 16 GB RAM and 100 GB disk. Its minimum of 4 GB RAM and 20 GB disk is for small sets. These figures cover processing only.",
+          "evidence": [
+            "odm-system"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "px4-battery-csv",
+      "title": "PX4 battery log to CSV",
+      "category": "Flight logs",
+      "summary": "Export one battery_status stream locally with pyulog and check the CSV against the original PX4 log.",
+      "outcome": "One timestamped table per battery instance, with the original ULog kept for comparison.",
+      "evidenceType": "direct",
+      "reviewed": "2026-12-31",
+      "assumptions": [
+        "Save the public boat sample as boat.ulg. Use a fresh output directory so an earlier export cannot mask a missing topic."
+      ],
+      "requirements": [
+        {
+          "text": "Install pyulog in a Python environment. The supplied recording replaces the vehicle and logger for this exercise.",
+          "evidence": [
+            "pyulog-cli",
+            "px4-sample-log"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "choose-log",
+          "title": "Choose a full recording",
+          "resourceUrl": "https://github.com/PX4/PX4-Autopilot",
+          "purpose": "Keep the complete log or use the PX4 boat sample. Work on a local copy.",
+          "inputs": [
+            "Recorded run"
+          ],
+          "outputs": [
+            "PX4 ULog (.ulg)"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "px4-logging",
+            "px4-sample-log"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Confirm the file is the full log. Logging profiles determine which messages are present.",
+              "evidence": [
+                "px4-logging",
+                "px4-sample-log"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "export-battery",
+          "title": "Select the battery topic",
+          "resourceUrl": "https://github.com/PX4/pyulog",
+          "purpose": "Run ulog_info boat.ulg and note the battery_status instance and count. Run ulog2csv -m battery_status -o csv boat.ulg.",
+          "inputs": [
+            "PX4 ULog (.ulg)"
+          ],
+          "outputs": [
+            "Battery status CSV per instance"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "pyulog-cli",
+            "pyulog-export"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Read the instance suffix in each filename before comparing row counts.",
+              "evidence": [
+                "pyulog-cli",
+                "pyulog-export"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "choose-log",
+          "to": "export-battery",
+          "label": "Recorded messages",
+          "method": "Read a local file",
+          "artifact": "PX4 ULog (.ulg)",
+          "mapLabel": "ULog (.ulg)",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "pyulog reads the ULog written by PX4. Selecting a topic leaves the original file intact.",
+          "evidence": [
+            "px4-logging",
+            "pyulog-cli"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "px4-battery-csv-check-1",
+          "label": "Topic present",
+          "detail": "Check that ulog_info lists battery_status. Stop if it is missing.",
+          "evidence": [
+            "pyulog-cli"
+          ]
+        },
+        {
+          "id": "px4-battery-csv-check-2",
+          "label": "Complete export",
+          "detail": "For each instance, exclude the header and compare the row count with the log inventory. Check that timestamp is the first column.",
+          "evidence": [
+            "pyulog-cli",
+            "pyulog-export"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A topic export omits the other streams. A matching row count alone says nothing about battery health or sensor accuracy.",
+          "evidence": [
+            "pyulog-cli"
+          ]
+        }
+      ],
+      "sampleData": [
+        {
+          "title": "PX4 boat test log",
+          "format": "ULog, 27 MB",
+          "url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/main/docs/assets/flight_log_analysis/plot_juggler/sample_log_boat_testing_2022-7-28-13-31-16.ulg",
+          "note": "Published by PX4 for practising log analysis. It comes from a boat test.",
+          "evidence": [
+            "px4-sample-log"
+          ],
+          "sha256": "304d21d591f3bf78c002eede98ae307a4674bbad76493b68ebc0639375bc9749"
+        }
+      ],
+      "reproduction": {
+        "date": "2026-12-31",
+        "environment": "Windows x64, Python 3.13.1, pyulog 1.4.0",
+        "result": "Instance 0 had 2,480 rows. The first and last timestamps were 982197 and 496592186.",
+        "scope": "Local conversion of the published boat log only. No flight or hosted upload."
+      }
+    },
+    {
+      "id": "wntr-net1-pressure",
+      "title": "Check an EPANET example with WNTR",
+      "category": "Infrastructure modelling",
+      "summary": "Load Net1 in Python and run the bundled EPANET 2.2 engine. Check the pressure series against the model’s reporting interval.",
+      "outcome": "A table of simulated node pressures over one day.",
+      "evidenceType": "direct",
+      "reviewed": "2026-12-31",
+      "assumptions": [
+        "Use the unchanged Net1.inp file in a writable working directory. The example represents a model, not a surveyed water system."
+      ],
+      "requirements": [
+        {
+          "text": "Install a WNTR wheel for your OS and Python version. Use the included toolkit. The sample run below lists the tested environment.",
+          "evidence": [
+            "wntr-install",
+            "wntr-engine"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "read-model",
+          "title": "Read the network",
+          "resourceUrl": "https://github.com/USEPA/WNTR",
+          "purpose": "Run import wntr, then model = wntr.network.WaterNetworkModel('Net1.inp').",
+          "inputs": [
+            "Net1.inp"
+          ],
+          "outputs": [
+            "EPANET input model"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "wntr-net1",
+            "wntr-engine"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Check the duration and report interval in the INP file before interpreting the time axis.",
+              "evidence": [
+                "wntr-net1",
+                "wntr-engine"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "run-engine",
+          "title": "Run the hydraulic model",
+          "resourceUrl": "https://github.com/OpenWaterAnalytics/EPANET",
+          "purpose": "Run sim = wntr.sim.EpanetSimulator(model), then results = sim.run_sim(version=2.2, convergence_error=True). Read results.node['pressure'].",
+          "inputs": [
+            "EPANET input model"
+          ],
+          "outputs": [
+            "Pressure by time and node"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "wntr-engine",
+            "wntr-output"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Stop on a convergence error. Select node names as strings and read the time index in seconds.",
+              "evidence": [
+                "wntr-engine",
+                "wntr-output"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "read-model",
+          "to": "run-engine",
+          "label": "Network model",
+          "method": "Invoke the bundled toolkit",
+          "artifact": "EPANET input model",
+          "mapLabel": "EPANET model",
+          "relationshipType": "documented-api",
+          "evidenceType": "direct",
+          "explanation": "WNTR prepares the model and invokes EPANET through EpanetSimulator. The run uses the library shipped with WNTR, without a separate desktop application.",
+          "evidence": [
+            "wntr-engine"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "wntr-net1-pressure-check-1",
+          "label": "Time axis",
+          "detail": "Check for hourly rows from 0 through 86400 seconds, including both endpoints.",
+          "evidence": [
+            "wntr-net1",
+            "wntr-output"
+          ]
+        },
+        {
+          "id": "wntr-net1-pressure-check-2",
+          "label": "Named junction",
+          "detail": "Read results.node['pressure']['11'] and confirm all reporting steps have finite values.",
+          "evidence": [
+            "wntr-net1",
+            "wntr-output"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Changing demand assumptions changes the calculation. The example cannot establish real service levels.",
+          "evidence": [
+            "wntr-engine",
+            "wntr-net1"
+          ]
+        }
+      ],
+      "sampleData": [
+        {
+          "title": "EPANET Net1",
+          "format": "INP text file",
+          "url": "https://raw.githubusercontent.com/USEPA/WNTR/1.5.0/examples/networks/Net1.inp",
+          "note": "Unmodified example from the WNTR 1.5.0 release.",
+          "evidence": [
+            "wntr-net1"
+          ],
+          "sha256": "607510a01287d60d27b280a39df31a001363175a438a5de1b39e749cec6ddbc8"
+        }
+      ],
+      "reproduction": {
+        "date": "2026-12-31",
+        "environment": "Windows x64, Python 3.13.1, WNTR 1.5.0, six 1.17.0, EPANET 2.2",
+        "result": "25 hourly rows across 11 nodes. Junction 11 started at 83.8902 and ended at 82.6326 in the WNTR pressure table.",
+        "scope": "Example model only. The additional six package was needed for WNTR to import in this environment."
+      }
+    },
+    {
+      "id": "oam-qgis-basemap",
+      "title": "OpenAerialMap basemap in QGIS",
+      "category": "Mapping and imagery",
+      "summary": "Find aerial imagery coverage and open the live mosaic in QGIS. Decide when to keep a fixed local image instead.",
+      "outcome": "A QGIS project with a live imagery layer over an area with coverage.",
+      "evidenceType": "direct",
+      "reviewed": "2026-12-31",
+      "assumptions": [
+        "Choose an area where OpenAerialMap has imagery. Record the location and review date separately."
+      ],
+      "requirements": [
+        {
+          "text": "Use QGIS Desktop with the XYZ Tiles browser and internet access. For disconnected work download a specific item first.",
+          "evidence": [
+            "oam-imagery"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "choose-mosaic",
+          "title": "Select the global mosaic",
+          "resourceUrl": "https://github.com/hotosm/openaerialmap",
+          "purpose": "Copy the XYZ template https://global.imagery.hotosm.org/{z}/{x}/{y}.png with its braces intact.",
+          "inputs": [
+            "Area of interest"
+          ],
+          "outputs": [
+            "Global mosaic XYZ URL"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "oam-imagery"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Use the global service for browsing. Select a dated item if you need a fixed acquisition.",
+              "evidence": [
+                "oam-imagery"
+              ]
+            }
+          ],
+          "usageReports": [
+            "hot-cligeos"
+          ]
+        },
+        {
+          "id": "open-tiles",
+          "title": "Connect QGIS",
+          "resourceUrl": "https://github.com/qgis/QGIS",
+          "purpose": "In the Browser panel, right-click XYZ Tiles and choose New Connection. Name it OpenAerialMap, paste the URL and add the layer to the map.",
+          "inputs": [
+            "Global mosaic XYZ URL"
+          ],
+          "outputs": [
+            "Live raster basemap"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "oam-imagery"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Zoom into a populated grid cell until imagery replaces the coverage count.",
+              "evidence": [
+                "oam-imagery"
+              ]
+            }
+          ],
+          "usageReports": [
+            "mapaction-almaty"
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "choose-mosaic",
+          "to": "open-tiles",
+          "label": "Raster tiles",
+          "method": "Connect to the XYZ service",
+          "artifact": "Global mosaic XYZ URL",
+          "mapLabel": "XYZ tiles",
+          "relationshipType": "documented-service",
+          "evidenceType": "direct",
+          "explanation": "The imagery guide gives the XYZ connection for QGIS. The map requests tiles as the view changes.",
+          "evidence": [
+            "oam-imagery"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "oam-qgis-basemap-check-1",
+          "label": "Coverage grid",
+          "detail": "At zoom levels 0 to 13 look for cells with image counts. These squares show availability.",
+          "evidence": [
+            "oam-imagery"
+          ]
+        },
+        {
+          "id": "oam-qgis-basemap-check-2",
+          "label": "Image visible",
+          "detail": "At zoom 14 or higher check for real imagery inside a covered cell. Confirm both the extent and the data source.",
+          "evidence": [
+            "oam-imagery"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "The mosaic changes as contributors publish imagery. Saving the QGIS project alone does not freeze its content or cache an offline copy.",
+          "evidence": [
+            "oam-imagery"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "text": "Download one item as GeoTIFF for pixel analysis or MBTiles for offline display.",
+          "evidence": [
+            "oam-imagery"
           ]
         }
       ]
