@@ -45,3 +45,22 @@ python3 scripts/validate_readme.py --write-duplicate-report docs/duplicate-urls.
 ## Metadata
 
 Allowed tags are defined in `data/tags.json`. Keep README legend text, `CONTRIBUTING.md`, and `data/tags.json` aligned when changing the tag vocabulary.
+
+## Catalogue releases
+
+When an upstream repository moves, confirm the new owner and record its existing catalogue ID under the new canonical URL in `data/resource-ids.json` before replacing the link. This preserves resource links, comparison URLs and shortlists. Give unrelated replacements their own IDs.
+
+Run `npm run github` after changing repository URLs. A failed lookup leaves the previous snapshot intact. Resolve missing repositories before retrying. Run `npm run catalog` and commit the reviewed snapshot and catalogue together. See [the website guide](website.md) for release checks.
+
+### Licence checks on 31 December 2026
+
+A missing GitHub identifier can mean a project uses a nonstandard file layout or documents licences for individual components. The following upstream sources support retaining the existing OSS tags. Check component-specific terms before reuse.
+
+- [RTKLIB](https://github.com/tomojitakasu/RTKLIB/blob/master/readme.txt) documents BSD terms with additional clauses.
+- [AREDN](https://github.com/aredn/aredn) includes GPL v3 in its LICENSE file.
+- [srsRAN Project](https://github.com/srsran/srsRAN_Project/blob/release_25_10/LICENSE) retains its AGPL v3 licence on the historical release. The default branch contains a transition notice.
+- [NanoSat MO Framework](https://github.com/esa/nanosat-mo-framework) uses ESA Public License Weak Copyleft v2.4 in LICENCE.md.
+- [Open MCT](https://github.com/nasa/openmct) identifies Apache 2.0 and supplies LICENSE.md and notices.
+- [CloudCompare](https://github.com/CloudCompare/CloudCompare) describes GPL licensing and exceptions in its README.
+- [PDAL](https://github.com/PDAL/PDAL) and [Potree](https://github.com/potree/potree) provide BSD-style licence files with component notices.
+- [Safecast bGeigieZen](https://github.com/Safecast/bGeigieZen) identifies MIT in its README.

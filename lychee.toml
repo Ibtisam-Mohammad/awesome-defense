@@ -12,3 +12,7 @@ include_fragments = "full"
 
 host_concurrency = 2
 host_request_interval = "250ms"
+
+# These two web pages challenge automated HTTP clients. The scheduled and
+# manual source audit still requires both Git repositories to return HEAD.
+exclude = ['^https://gitlab\.kitware\.com/adapt/(adapt|adapt_ros_ws)/?$']
