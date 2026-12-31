@@ -579,3 +579,20 @@ test("empty evidence results explain the category and provide a reset", async ({
   await page.getByRole("button", { name: "Show all sources" }).click();
   await expect(page.locator(".evidence-source-record").first()).toBeVisible();
 });
+
+test("a saved record offers the same visible and accessible action in the saved filter", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Save ArduPilot to shortlist", exact: true }).click();
+  await page.goto("/?saved=1");
+  await page.locator(".details-button").first().click();
+  const action = page.locator("#resource-dialog [data-save-resource]");
+  await expect(action).toHaveText("Remove");
+  await expect(action).toHaveAccessibleName("Remove ArduPilot from shortlist");
+  await action.click();
+  await expect(action).toHaveText("Save");
+  await expect(action).toHaveAccessibleName("Save ArduPilot to shortlist");
+  await expect(action).toHaveAttribute("aria-pressed", "false");
+  await action.click();
+  await expect(action).toHaveText("Remove");
+  await expect(action).toHaveAttribute("aria-pressed", "true");
+});
