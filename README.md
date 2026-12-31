@@ -257,6 +257,7 @@
 - [Airspace Encounter Models](https://github.com/Airspace-Encounter-Models) - Repository hub for aircraft encounter simulation and safety-research models. `Index`
 - [CERLAB-UAV-Autonomy](https://github.com/Zhefan-Xu/CERLAB-UAV-Autonomy) - A versatile and modular autonomy framework for mapping, planning, and control of autonomous UAVs in dynamic environments. `OSS`
 - [NavRL](https://github.com/Zhefan-Xu/NavRL) - A reinforcement learning-based navigation framework for UAV flight in dynamic environments featuring a velocity obstacle safety shield. `OSS` `Paper`
+- [Kestrel Autonomy](https://github.com/Darthh/kestrel-autonomy) - UAV navigation simulator with repeatable sensor-fault scenarios, automated integrity checks and recorded-flight comparisons. `OSS` `Active`
 
 ## Guidance, Navigation, And Path Planning
 

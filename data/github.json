@@ -1091,6 +1091,20 @@
         "date": "2026-04-21"
       }
     },
+    "darthh/kestrel-autonomy": {
+      "name": "Darthh/kestrel-autonomy",
+      "stars": 13,
+      "pushed": "2026-12-31",
+      "created": "2026-12-10",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2026-12-28"
+      }
+    },
     "demantz/rfanalyzer": {
       "name": "demantz/RFAnalyzer",
       "stars": 1132,
