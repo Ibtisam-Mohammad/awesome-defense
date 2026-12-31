@@ -2,10 +2,10 @@
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
 [![Validation Status](https://github.com/Ibtisam-Mohammad/awesome-defense/actions/workflows/validate.yml/badge.svg)](https://github.com/Ibtisam-Mohammad/awesome-defense/actions)
-[![GitHub stars](https://img.shields.io/github/stars/Ibtisam-Mohammad/awesome-defense.svg?style=social&label=Star)](https://github.com/Ibtisam-Mohammad/awesome-defense/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/Ibtisam-Mohammad/awesome-defense.svg?style=social&label=Star)](https://github.com/Ibtisam-Mohammad/awesome-defense)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-> A curated list of open-source and public resources for physical defence, defence equipment, emergency-response, unmanned systems, sensing, field communications, geospatial intelligence, simulation, and command-and-control.
+> A curated list of open-source and public resources for physical defence, defence equipment, emergency-response, unmanned systems, sensing, field communications, geospatial intelligence, simulation, and command-and-control. **[Browse the searchable catalogue and source-backed workflows](https://ibtisam-mohammad.github.io/awesome-defense/).**
 
 ## Contents
 
@@ -118,7 +118,7 @@
 - [UltiMaker Cura](https://github.com/Ultimaker/Cura) - Open-source 3D printing preparation software. `OSS`
 - [CuraEngine](https://github.com/Ultimaker/CuraEngine) - C++ slicing engine used by Cura for generating additive manufacturing toolpaths. `OSS`
 - [Slic3r](https://github.com/slic3r/Slic3r) - Open-source slicer for 3D printing workflows and toolpath generation. `OSS`
-- [OpenRadioss](https://github.com/OpenRadioss/OpenRadioss) - Open-source finite-element solver for dynamic event, impact, and structural simulation. `OSS`
+- [OpenCourant](https://github.com/OpenCourant/OpenCourant) - Independent community continuation of OpenRadioss for finite-element analysis of structural dynamics and impact. `OSS`
 - [CalculiX](https://github.com/Dhondtguido/CalculiX) - Open-source finite-element analysis suite for structural, thermal, and mechanical problems. `OSS`
 - [OpenModelica](https://github.com/OpenModelica/OpenModelica) - Open-source Modelica-based modeling and simulation environment for multi-domain engineering systems. `Source-available`
 - [OpenMDAO](https://github.com/OpenMDAO/OpenMDAO) - NASA-origin multidisciplinary design, analysis, and optimization framework. `Source-available`
@@ -231,15 +231,15 @@
 - [QGroundControl](https://github.com/mavlink/qgroundcontrol) - Cross-platform MAVLink ground control station with mission planning and vehicle configuration. `OSS` `Active`
 - [Mission Planner](https://github.com/ArduPilot/MissionPlanner) - ArduPilot ground control station with mission planning, log review, configuration, and simulation support. `OSS` `Active`
 - [DroneRoute](https://github.com/fcsonline/droneroute) - Open-source DJI mission planner with 3D map planning, obstacle-zone modeling, templates, sharing, and KMZ export. `OSS`
-- [GeoFlight Planner](https://github.com/OpenGeoOne/qgis-drone-flight-planner) - QGIS plugin for terrain-following photogrammetry, vertical inspections, circular paths, and Litchi-compatible outputs. `OSS`
+- [GeoFlight Planner](https://github.com/OpenGeoOne/qgis_drone_flight_planner) - QGIS plugin for terrain-following photogrammetry, vertical inspections, circular paths, and Litchi-compatible outputs. `OSS`
 - [uavRmp](https://github.com/gisma/uavRmp) - R-based UAV mission-planning package for surveys, battery-aware chunking, and Pixhawk/Litchi workflows. `OSS`
 - [RTKLIB](https://github.com/tomojitakasu/RTKLIB) - Open-source GNSS positioning suite for RINEX conversion and real-time or post-processed RTK/PPK survey workflows. `OSS`
 - [tmplanner](https://github.com/ethz-asl/tmplanner) - Real-time informative motion-planning framework for UAV-based terrain monitoring. `Source-available` `Archive`
 - [Fields2Cover](https://github.com/Fields2Cover/Fields2Cover) - Coverage path-planning library for robotic survey, agriculture, and area-coverage missions. `OSS`
 - [OpenDroneMap](https://github.com/OpenDroneMap/ODM) - Command-line toolkit for turning aerial images into maps, point clouds, 3D models, and DEMs. `OSS`
-- [WebODM](https://github.com/OpenDroneMap/WebODM) - Web interface for commercial-grade drone image processing and photogrammetry workflows. `OSS` `Active`
+- [WebODM](https://github.com/WebODM/WebODM) - Web interface for commercial-grade drone image processing and photogrammetry workflows. `OSS` `Active`
 - [NodeODM](https://github.com/OpenDroneMap/NodeODM) - Lightweight REST API for aerial image processing engines such as ODM and MicMac. `OSS`
-- [OpenSfM](https://github.com/mapillary/OpenSfM) - Structure-from-motion pipeline for camera-pose recovery and 3D reconstruction from image sets. `OSS`
+- [OpenSfM](https://github.com/mapillary/OpenSfM) - Structure-from-motion pipeline for camera-pose recovery and 3D reconstruction from image sets. `OSS` `Archive`
 - [openMVG](https://github.com/openMVG/openMVG) - Multiple-view geometry and structure-from-motion library for reproducible photogrammetry pipelines. `OSS`
 - [COLMAP](https://github.com/colmap/colmap) - General-purpose structure-from-motion and multi-view stereo photogrammetry system. `Source-available`
 - [Meshroom](https://github.com/alicevision/Meshroom) - Node-based photogrammetry application built on AliceVision. `Source-available`
@@ -249,13 +249,13 @@
 
 - [MRS UAV System](https://github.com/ctu-mrs/mrs_uav_system) - Field-tested multi-UAV flight stack for control, estimation, mapping, planning, and decentralized operations, deployed in the DARPA Subterranean Challenge. `OSS` `Active`
 - [aerial-autonomy-stack](https://github.com/JacopoPan/aerial-autonomy-stack) - ROS2 stack for simulating and deploying perception-based PX4/ArduPilot drone swarms with YOLO, LiDAR, and Jetson support. `OSS` `Active`
-- [gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones) - PyBullet Gymnasium environments for single and multi-agent quadcopter control. `OSS`
+- [gym-pybullet-drones](https://github.com/learnsyslab/gym-pybullet-drones) - PyBullet Gymnasium environments for single and multi-agent quadcopter control. `OSS`
 - [DiffPhysDrone](https://github.com/HenryHuYu/DiffPhysDrone) - Research code for learning vision-based agile quadrotor flight with differentiable physics. `Source-available`
 - [DroneDetour](https://github.com/xumeng367/DroneDetour) - Java and Android UAV path-planning library for detours around polygonal no-fly zones. `OSS`
 - [OpenAMASE](https://github.com/afrl-rq/OpenAMASE) - AFRL simulation environment for autonomous systems experimentation. `Source-available`
 - [OpenUxAS](https://github.com/afrl-rq/OpenUxAS) - Service-oriented autonomy framework for unmanned systems. `Source-available`
 - [Airspace Encounter Models](https://github.com/Airspace-Encounter-Models) - Repository hub for aircraft encounter simulation and safety-research models. `Index`
-- [CERLAB-UAV-Autonomy](https://github.com/Zhefan-Xu/CERLAB-UAV-Autonomy) - A versatile and modular autonomy framework for mapping, planning, and control of autonomous UAVs in dynamic environments. `OSS` `Active`
+- [CERLAB-UAV-Autonomy](https://github.com/Zhefan-Xu/CERLAB-UAV-Autonomy) - A versatile and modular autonomy framework for mapping, planning, and control of autonomous UAVs in dynamic environments. `OSS`
 - [NavRL](https://github.com/Zhefan-Xu/NavRL) - A reinforcement learning-based navigation framework for UAV flight in dynamic environments featuring a velocity obstacle safety shield. `OSS` `Paper`
 
 ## Guidance, Navigation, And Path Planning
@@ -273,7 +273,7 @@
 ## GPS-Denied Navigation, SLAM, And Terrain Mapping
 
 - [WildNav](https://github.com/TIERS/wildnav) - GNSS-free drone localization by matching onboard imagery against georeferenced satellite maps. `OSS`
-- [GISNav](https://github.com/hmakelin/gisnav) - ROS2 map-based visual navigation for estimating drone position from camera imagery and onboard GIS maps. `OSS`
+- [GISNav](https://github.com/hmakelin/gisnav) - ROS2 map-based visual navigation for estimating drone position from camera imagery and onboard GIS maps. `OSS` `Archive`
 - [OpenREALM](https://github.com/laxnpander/OpenREALM) - Real-time aerial mapping pipeline using visual SLAM and 3D reconstruction for multirotor platforms. `OSS`
 - [terrain-navigation](https://github.com/ethz-asl/terrain-navigation) - Safe low-altitude fixed-wing navigation in steep terrain using terrain-aware planning. `OSS`
 - [terrain-navigation2](https://github.com/ethz-asl/terrain-navigation2) - ROS2 port of the ETH Zurich steep-terrain fixed-wing navigation stack. `OSS`
@@ -308,7 +308,7 @@
 - [Stone Soup](https://github.com/dstl/Stone-Soup) - DSTL framework for target tracking, state estimation, and sensor fusion research. `OSS`
 - [Tracker Component Library](https://github.com/USNavalResearchLaboratory/TrackerComponentLibrary) - NRL tracking and estimation algorithms for multi-sensor fusion research. `Source-available`
 - [UAVros](https://github.com/shupx/UAVros) - PX4/Gazebo ROS simulation packages for visual landing, object tracking, formation, and multi-UAV gimbal-camera experiments. `OSS`
-- [GISNav](https://github.com/hmakelin/gisnav) - ROS2 simulation package for map-based visual navigation that estimates drone position by matching camera imagery to onboard GIS maps. `OSS`
+- [GISNav](https://github.com/hmakelin/gisnav) - ROS2 simulation package for map-based visual navigation that estimates drone position by matching camera imagery to onboard GIS maps. `OSS` `Archive`
 - [trochoids](https://github.com/castacks/trochoids) - C++ time-optimal UAV path-planning library for wind-aware Dubins and trochoidal trajectories. `OSS`
 - [autonomous_landing_uav](https://github.com/MikeS96/autonomous_landing_uav) - ROS/Gazebo autonomous landing stack with visual marker tracking, Kalman filtering, and PX4 offboard control. `OSS`
 
@@ -332,7 +332,7 @@
 - [Aerostack2](https://github.com/aerostack2/aerostack2) - ROS2 framework for autonomous multi-aerial-robot systems with modular swarming-oriented architecture. `OSS` `Active`
 - [OpenUxAS](https://github.com/afrl-rq/OpenUxAS) - AFRL service-oriented autonomy framework for unmanned systems, route planning, task ordering, and multi-vehicle decision support. `Source-available`
 - [EGO-Swarm](https://github.com/ZJU-FAST-Lab/ego-planner-swarm) - Decentralized asynchronous multi-robot quadrotor navigation in unknown cluttered environments. `OSS`
-- [RACER](https://github.com/SYSU-STAR/RACER) - Decentralized multi-UAV collaborative exploration framework with limited/asynchronous communication. `Source-available`
+- [RACER](https://github.com/Robotics-STAR-Lab/RACER) - Decentralized multi-UAV collaborative exploration framework with limited/asynchronous communication. `Source-available`
 - [Ardupilot Multiagent Simulation](https://github.com/aau-cns/Ardupilot_Multiagent_Simulation) - ArduPilot, ROS2, and Gazebo environment for spawning and controlling multiple simulated drones. `OSS`
 - [ArduSim](https://github.com/GRCDEV/ArduSim) - Historical real-time multi-UAV simulator for flight coordination protocols, planned missions, and swarm behavior over MAVLink. `Source-available` `Archive`
 - [ws_uspace_control_room](https://github.com/manudelu/ws_uspace_control_room) - ROS2, PX4, MQTT, and AirSim/Unreal control room for coordinated UAV fleet management and digital twins. `Source-available`
@@ -356,7 +356,7 @@
 - [OpenC2SIM](https://github.com/OpenC2SIM) - Repository hub for Command-and-Control Systems to Simulation Systems Interoperation artifacts. `Index` `Standard`
 - [OpenAMASE](https://github.com/afrl-rq/OpenAMASE) - AFRL Aerospace Multi-Agent Simulation Environment for multi-UAV mission-level simulation and C2 experiments. `Source-available`
 - [OpenUxAS](https://github.com/afrl-rq/OpenUxAS) - AFRL service-oriented autonomy framework for unmanned systems and mission-level autonomy. `Source-available`
-- [DISPluginForUnreal](https://github.com/AF-GRILL/DISPluginForUnreal) - Legacy Unreal Engine 4 plugin for Distributed Interactive Simulation. `OSS` `Archive`
+- [GRILLSimBridge](https://github.com/AF-GRILL/GRILLSimBridge) - Unreal Engine interoperability utilities for simulation standards, formerly DISPluginForUnreal. `OSS`
 - [DISPluginForUnity](https://github.com/AF-GRILL/DISPluginForUnity) - Unity plugin for Distributed Interactive Simulation. `Source-available`
 - [B-ACE](https://github.com/andrekuros/B-ACE) - An open-source Beyond Visual Range (BVR) Air Combat Environment built on the Godot Game Engine. It is designed for multi-agent reinforcement learning (MARL) research and features compliance with Gymnasium and PettingZoo standards. `OSS` `Active`
 
@@ -381,7 +381,7 @@
 - [QSpectrumAnalyzer](https://github.com/xmikos/qspectrumanalyzer) - Historical SDR spectrum analyzer for rtl-sdr, HackRF, Airspy, LimeSDR, SDRplay, USRP, and SoapySDR backends. `OSS` `Archive`
 - [RFAnalyzer](https://github.com/demantz/RFAnalyzer) - Android SDR spectrum analysis app. `OSS`
 - [SigMF](https://github.com/sigmf/SigMF) - Metadata standard and tooling for recorded signal datasets. `OSS` `Standard`
-- [sigint](https://github.com/arall/sigint) - Multi-protocol SDR signal detection and triangulation system that can output to ATAK. `Source-available` `Dual-use`
+- [sigint](https://github.com/arall/sigint) - Multi-protocol SDR signal detection and triangulation system that can output to ATAK. `OSS` `Dual-use`
 - [iNTERCEPT](https://github.com/smittix/intercept) - Open-source SIGINT platform for SDR-backed signal monitoring and protocol decoding. `OSS` `Dual-use`
 - [KrakenSDR DoA](https://github.com/krakenrf/krakensdr_doa) - Core data acquisition and digital signal processing software for KrakenSDR, a 5-channel coherent radio receiver. It implements direction-of-arrival (DoA) estimation using phase-coherent algorithms like MUSIC. `OSS` `HW` `Dual-use`
 - [DF Aggregator](https://github.com/ckoval7/df-aggregator) - A networked radio direction-finding aggregator that coordinates bearing data from multiple remotely deployed KrakenSDR or KerberosSDR units. It triangulates transmitter locations in real time and plots them on a live map. `OSS`
@@ -390,7 +390,7 @@
 
 - [AERIS-10 / PLFM_RADAR](https://github.com/NawfalMotii79/PLFM_RADAR) - Open-source 10.5 GHz phased-array radar research platform. `Source-available` `HW` `Dual-use`
 - [OpenRadar](https://github.com/PreSenseRadar/OpenRadar) - Open-source library for interacting with and processing MIMO mmWave radar data. `OSS`
-- [RETINA Node](https://github.com/offworldlabs/retina-node) - Node orchestration repository for the RETINA passive radar network, including compose configuration and OTA artifact generation. `Source-available` `HW` `Dual-use`
+- [RETINA Node](https://github.com/offworldlabs/retina-node) - Node orchestration repository for the RETINA passive radar network, including compose configuration and OTA artifact generation. `OSS` `HW` `Dual-use`
 - [virtualradar](https://github.com/chstetco/virtualradar) - Historical millimeter-wave radar simulation framework for robotic applications. `OSS` `Archive`
 - [FMCW-MIMO-Radar-Simulation](https://github.com/ekurtgl/FMCW-MIMO-Radar-Simulation) - MATLAB simulations for FMCW MIMO radar signal processing. `Source-available`
 - [software-radar](https://github.com/luigifcruz/software-radar) - Historical software-defined radar project using GNU Radio Companion and Python. `Source-available` `Archive` `Dual-use`
@@ -408,10 +408,10 @@
 - [Flight Blender](https://github.com/openutm/flight-blender) - Open-source UTM backend with Network Remote ID, flight authorization, geofencing, and traffic information services. `OSS` `Fork`
 - [InterUSS DSS](https://github.com/interuss/dss) - Discovery and Synchronization Service implementation for ASTM Remote ID and UTM interoperability standards. `OSS`
 - [RemoteIDReceiver](https://github.com/cyber-defence-campus/RemoteIDReceiver) - Web application for monitoring drones using Remote ID technology, including DJI DroneID. `OSS`
-- [drone-mesh-mapper](https://github.com/colonelpanichacks/drone-mesh-mapper) - Remote ID detection and mapping bridge that can forward detections over Meshtastic. `Source-available` `Fork`
-- [Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy) - Firmware for detecting and mapping drones broadcasting Remote ID over Wi-Fi and BLE. `Source-available`
+- [drone-mesh-mapper](https://github.com/colonelpanichacks/drone-mesh-mapper) - Remote ID detection and mapping bridge that can forward detections over Meshtastic. `OSS` `Fork`
+- [Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy) - Firmware for detecting and mapping drones broadcasting Remote ID over Wi-Fi and BLE. `OSS`
 - [Drone Remote ID Spoofer](https://github.com/cyber-defence-campus/droneRemoteIDSpoofer) - Remote ID test tool for ASTM F3411 message generation over Wi-Fi and BLE for receiver validation and interoperability research. `OSS` `Dual-use`
-- [OUI-Spy Remote ID Spoofer](https://github.com/colonelpanichacks/Remote-ID-Spoofer) - ESP32-S3 Remote ID transmitter and test firmware from the OUI-Spy ecosystem. `Source-available`
+- [OUI-Spy Remote ID Spoofer](https://github.com/colonelpanichacks/Remote-ID-Spoofer) - ESP32-S3 Remote ID transmitter and test firmware from the OUI-Spy ecosystem. `OSS`
 
 ## UTM, U-Space, Geofencing, And Airspace Compliance
 
@@ -434,9 +434,9 @@
 ## Counter-UAS Detection And Tracking
 
 - [Batear](https://github.com/batear-io/batear) - ESP32-S3 acoustic drone detector with encrypted LoRa or wired Ethernet/PoE alerting. `OSS` `HW` `Dual-use`
-- [Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy) - Firmware for detecting and mapping drones broadcasting Remote ID over Wi-Fi and BLE. `Source-available` `Dual-use`
-- [drone-mesh-mapper](https://github.com/colonelpanichacks/drone-mesh-mapper) - ESP32 and Meshtastic bridge for mapping Remote ID detections. `Source-available` `Fork`
-- [sigint](https://github.com/arall/sigint) - Distributed SDR signal detection and triangulation system with ATAK integration. `Source-available` `Dual-use`
+- [Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy) - Firmware for detecting and mapping drones broadcasting Remote ID over Wi-Fi and BLE. `OSS` `Dual-use`
+- [drone-mesh-mapper](https://github.com/colonelpanichacks/drone-mesh-mapper) - ESP32 and Meshtastic bridge for mapping Remote ID detections. `OSS` `Fork`
+- [sigint](https://github.com/arall/sigint) - Distributed SDR signal detection and triangulation system with ATAK integration. `OSS` `Dual-use`
 - [UCAS-VG Anti-UAV](https://github.com/ucas-vg/Anti-UAV) - Large-scale multi-modal benchmark for UAV detection and tracking. `Dataset` `Archive`
 - [ZhaoJ9014 Anti-UAV](https://github.com/ZhaoJ9014/Anti-UAV) - Anti-UAV detection and tracking benchmark resources. `OSS` `Dataset`
 - [MMAUD](https://github.com/ntu-aris/MMAUD) - Multi-modal anti-UAV dataset for miniature drone threats. `Dataset`
@@ -445,13 +445,13 @@
 - [UAVDETR](https://github.com/wd-sir/UAVDETR) - DETR-based anti-drone target detection research code. `Source-available`
 - [Drone Detection Dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset) - IR, visible, and audio data for drone detection systems. `Dataset`
 - [SudarshanChakra Acoustic UAV Threat Detection](https://github.com/kbhujbal/SudarshanChakra-acoustic_uav_threat_detection_CNN) - Acoustic UAV detection model repository using CNN classifiers. `Source-available`
-- [OUI-Spy](https://github.com/colonelpanichacks/oui-spy) - Passive detection platform for Seeed Studio XIAO ESP32-S3 hardware with BLE scanning, RSSI proximity tracking, and Remote ID parsing. `Source-available` `HW` `Dual-use`
+- [OUI-Spy](https://github.com/colonelpanichacks/oui-spy) - Passive detection platform for Seeed Studio XIAO ESP32-S3 hardware with BLE scanning, RSSI proximity tracking, and Remote ID parsing. `OSS` `HW` `Dual-use`
 
 ## Counter-UAS Detection Infrastructure
 
 - [Batear](https://github.com/batear-io/batear) - Low-cost ESP32-S3 acoustic drone detector with LoRa and Ethernet alerting paths. `OSS` `HW` `Dual-use`
-- [Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy) - Remote ID detection and mapping firmware for low-cost Wi-Fi/BLE monitoring nodes. `Source-available` `Dual-use`
-- [drone-mesh-mapper](https://github.com/colonelpanichacks/drone-mesh-mapper) - ESP32/Meshtastic bridge for forwarding Remote ID detections into a mesh map. `Source-available` `Fork`
+- [Sky-Spy](https://github.com/colonelpanichacks/Sky-Spy) - Remote ID detection and mapping firmware for low-cost Wi-Fi/BLE monitoring nodes. `OSS` `Dual-use`
+- [drone-mesh-mapper](https://github.com/colonelpanichacks/drone-mesh-mapper) - ESP32/Meshtastic bridge for forwarding Remote ID detections into a mesh map. `OSS` `Fork`
 - [TRIDENT](https://github.com/TRIDENT-2025/TRIDENT) - Tri-modal audio, visual, and RF drone-detection framework for edge-class hardware. `Source-available` `Dataset`
 - [RFClassification](https://github.com/IQTLabs/RFClassification) - IQT Labs RF signal-classification project for detecting and classifying drone communications using external RF datasets. `OSS` `Archive`
 - [Drone Detection Dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset) - IR, visible, and audio dataset for evaluating drone-detection sensor combinations. `Dataset`
@@ -478,7 +478,7 @@
 - [DeepStream Python Apps](https://github.com/NVIDIA-AI-IOT/deepstream_python_apps) - NVIDIA DeepStream Python examples for edge video analytics and multi-stream inference. `Source-available`
 - [DepthAI](https://github.com/luxonis/depthai) - OAK stereo-depth and edge-AI SDK for embedded perception pipelines. `Source-available` `HW`
 - [trackers](https://github.com/roboflow/trackers) - Clean implementations of SORT, ByteTrack, OC-SORT, BoT-SORT, and related multi-object trackers. `OSS` `Active`
-- [ByteTrack](https://github.com/ifzhang/ByteTrack) - Historical multi-object tracking framework focused on associating nearly every detection box. `OSS` `Archive`
+- [ByteTrack](https://github.com/FoundationVision/ByteTrack) - Historical multi-object tracking framework focused on associating nearly every detection box. `OSS` `Archive`
 - [OC-SORT](https://github.com/noahcao/OC_SORT) - Observation-centric SORT tracker for robust motion association. `OSS`
 - [Ultralytics](https://github.com/ultralytics/ultralytics) - YOLO training, inference, export, and deployment toolkit used across many edge-detection workflows. `OSS` `Active`
 - [SMART-TRACK](https://github.com/mzahana/smart_track) - A ROS 2 multi-object tracking framework using Kalman filter-guided sensor fusion. It combines YOLOv8 detection with RGB-D and LiDAR measurements to track drones continuously through occlusion. `OSS`
@@ -516,8 +516,8 @@
 ## Camouflage Detection And Remote-Sensing Tooling
 
 - [Awesome Camouflage Vision](https://github.com/visionxiang/awesome-camouflaged-object-detection) - Curated index of camouflaged and concealed object detection, segmentation, tracking, and dataset resources. `Index`
-- [Awesome COD](https://github.com/Awesome-COD/awesome-cod) - Curated index of research papers, codebases, and datasets for camouflaged object detection across RGB, multispectral, and polarized domains. `Index` `Active`
-- [ZoomNeXt](https://github.com/lartpang/ZoomNeXt) - Unified image/video camouflaged object detection model and benchmark code. `Source-available`
+- [Awesome Camouflage](https://github.com/Awesome-COD/awesome-camouflage) - Curated index of research papers, codebases, and datasets for camouflaged object detection across RGB, multispectral, and polarized domains. `Index` `Active`
+- [ZoomNeXt](https://github.com/lartpang/ZoomNeXt) - Unified image/video camouflaged object detection model and benchmark code. `OSS`
 - [DCNet](https://github.com/USTCL/DCNet) - Camouflaged instance segmentation research code. `OSS`
 - [MMRotate](https://github.com/open-mmlab/mmrotate) - OpenMMLab toolbox for rotated object detection in aerial and remote-sensing imagery. `OSS`
 - [DOTA Devkit](https://github.com/CAPTAIN-WHU/DOTA_devkit) - Development kit for the DOTA aerial-image object detection benchmark. `Source-available` `Dataset` `Archive`
@@ -560,8 +560,6 @@
 - [takproto](https://github.com/snstac/takproto) - Python protobuf/XML tools for sending and receiving TAK packets. `OSS` `Fork`
 - [pytak](https://github.com/snstac/pytak) - Python Cursor-on-Target and TAK client library for rapid integration. `OSS`
 - [adsbcot](https://github.com/snstac/adsbcot) - ADS-B to TAK gateway for adding aircraft tracks to a shared air picture. `OSS`
-- [aiscot](https://github.com/snstac/aiscot) - AIS to TAK gateway for adding maritime vessel tracks to TAK. `OSS`
-- [inrcot](https://github.com/snstac/inrcot) - Garmin inReach to Cursor-on-Target gateway for TAK products. `Source-available` `Archive`
 - [DragonSync](https://github.com/alphafox02/DragonSync) - Gateway for publishing drone detections and ADS-B/UAT aircraft data into TAK/ATAK and MQTT. `OSS`
 - [node-CoT](https://github.com/dfpc-coe/node-CoT) - TypeScript Cursor-on-Target library for TAK-related integrations. `OSS`
 - [node-tak](https://github.com/dfpc-coe/node-tak) - TAK Server SDK for Node.js and TypeScript applications. `OSS`
@@ -605,16 +603,16 @@
 - [RNode Firmware](https://github.com/markqvist/RNode_Firmware) - Firmware for Reticulum-compatible LoRa radio nodes. `OSS` `HW`
 - [LoRaMesher](https://github.com/LoRaMesher/LoRaMesher) - Distributed LoRa mesh communication library. `OSS`
 - [FlyNetSim](https://github.com/saburhb/FlyNetSim) - Historical synchronized UAV-network simulator combining ns-3 and ArduPilot. `Source-available` `Archive`
-- [ADOS Mission Control](https://github.com/altnautica/ADOSMissionControl) - Browser-based ground control station for ArduPilot, PX4, Betaflight, and INAV drones. `Source-available`
+- [ADOS Mission Control](https://github.com/altnautica/ADOSMissionControlGCS) - Browser-based ground control station for ArduPilot, PX4, Betaflight, and INAV drones. `Source-available`
 - [ADOS Drone Agent](https://github.com/altnautica/ADOSDroneAgent) - Companion-computer agent for MAVLink proxying, video pipeline, telemetry relay, cloud connectivity, and ground-station mode. `OSS`
-- [srsRAN Project](https://github.com/srsran/srsRAN_Project) - Historical open-source 4G/5G RAN stack for private-network and cellular-link experimentation. `OSS` `Archive`
+- [srsRAN Project](https://github.com/srsran/srsRAN_Project) - Archived 5G radio access network software with source and licence available in release_25_10. `OSS` `Archive`
 - [OpenAirInterface 5G](https://github.com/OPENAIRINTERFACE/openairinterface5g) - Open-source 5G RAN and core components for SDR-backed cellular-network research. `Source-available`
 - [Open5GS](https://github.com/open5gs/open5gs) - Open-source 4G/5G core network implementation for private cellular testbeds. `OSS`
 - [openwifi](https://github.com/open-sdr/openwifi) - Open-source IEEE 802.11 Wi-Fi baseband FPGA design, driver, and software stack. `OSS` `HW`
 - [GNSS-SDR](https://github.com/gnss-sdr/gnss-sdr) - Software-defined GNSS receiver for GNSS monitoring, analysis, and receiver research. `OSS`
 - [gnss-sdr-1pps](https://github.com/oscimp/gnss-sdr-1pps) - GNSS-SDR fork focused on 1-PPS, spoofing detection, and jamming-detection research. `Source-available`
 - [WildNav](https://github.com/TIERS/wildnav) - GNSS-free drone localization by matching onboard imagery against satellite maps. `OSS`
-- [GISNav](https://github.com/hmakelin/gisnav) - ROS2 map-based visual navigation for estimating drone position from camera imagery and GIS maps. `OSS`
+- [GISNav](https://github.com/hmakelin/gisnav) - ROS2 map-based visual navigation for estimating drone position from camera imagery and GIS maps. `OSS` `Archive`
 - [OpenVINS](https://github.com/rpng/open_vins) - Visual-inertial navigation research platform for camera-IMU localization. `OSS`
 - [MINS](https://github.com/rpng/MINS) - Multi-sensor-aided inertial navigation system combining IMU, camera, LiDAR, GNSS, and wheel data. `OSS`
 
@@ -638,7 +636,7 @@
 - [Cesium](https://github.com/CesiumGS/cesium) - Open-source 3D geospatial visualization engine for time-dynamic tracks and globe visualization. `OSS`
 - [OpenSpace](https://github.com/OpenSpace/OpenSpace) - Open-source interactive data visualization software for space and Earth science. `Source-available`
 - [WorldWind Java](https://github.com/NASAWorldWind/WorldWindJava) - NASA virtual globe SDK for geospatial visualization. `Source-available` `Archive`
-- [StarPerf](https://github.com/SpaceNetLab/StarPerf_Simulator) - Performance simulation platform for large satellite constellations, dynamic inter-satellite links, latency, and coverage analysis. `Source-available` `Active`
+- [StarPerf](https://github.com/SpaceNetLab/StarPerf_Simulator) - Performance simulation platform for large satellite constellations, dynamic inter-satellite links, latency, and coverage analysis. `Source-available`
 
 ## Video, Telemetry Links, And Payload Streaming
 
@@ -654,14 +652,14 @@
 - [MAVProxy](https://github.com/ArduPilot/MAVProxy) - Command-line MAVLink ground station, router, and telemetry proxy for ArduPilot-oriented workflows. `OSS`
 - [MAVROS](https://github.com/mavlink/mavros) - MAVLink communication node and gateway for ROS-based companion-computer and payload integrations. `Source-available` `Active`
 - [OpenIPC Firmware](https://github.com/OpenIPC/firmware) - Alternative open firmware for IP camera hardware used in FPV and embedded video systems. `OSS`
-- [OpenIPC Waybeam VENC](https://github.com/OpenIPC/waybeam_venc) - Standalone H.265/H.264 video encoder and RTP streamer for low-latency FPV and IP camera applications. `OSS`
+- [OpenIPC Waybeam](https://github.com/OpenIPC/waybeam) - Standalone H.265/H.264 video encoder and RTP streamer for low-latency FPV and IP camera applications. `OSS`
 - [OpenIPC Aviateur](https://github.com/OpenIPC/aviateur) - Cross-platform OpenIPC FPV ground station for Linux, Windows, and macOS. `OSS`
 - [hx-esp32-cam-fpv](https://github.com/RomanLut/hx-esp32-cam-fpv) - ESP32-CAM and ESP32-S3 digital FPV experiment with DMA video transmission, OSD overlays, and forward error correction. `OSS` `Active` `Fork`
 
 ## Geospatial Intelligence, Mapping, And Imagery
 
 - [OpenDroneMap](https://github.com/OpenDroneMap/ODM) - Command-line toolkit for drone imagery processing and reconstruction. `OSS`
-- [WebODM](https://github.com/OpenDroneMap/WebODM) - Web interface for processing aerial imagery. `OSS`
+- [WebODM](https://github.com/WebODM/WebODM) - Web interface for processing aerial imagery. `OSS`
 - [DroneDB](https://github.com/DroneDB/DroneDB) - Open-source platform for geospatial data storage, visualization, and sharing. `OSS`
 - [OpenGlobus](https://github.com/openglobus/openglobus) - Open-source TypeScript/WebGL library for high-precision, real-time 3D globe and map visualization with terrain, imagery, vector data, and 3D objects. `OSS`
 - [CloudCompare](https://github.com/CloudCompare/CloudCompare) - Open-source desktop software for inspecting, processing, registering, and comparing large 3D point clouds and meshes. `OSS`
@@ -675,17 +673,17 @@
 - [sarpy](https://github.com/ngageoint/sarpy) - Python tools for reading, writing, and processing SAR data. `OSS`
 - [MATLAB SAR](https://github.com/ngageoint/MATLAB_SAR) - MATLAB tools for synthetic aperture radar data. `OSS`
 - [QGIS](https://github.com/qgis/QGIS) - Free and open-source geographic information system for viewing, editing, analysis, and cartography. `OSS`
-- [TorchGeo](https://github.com/microsoft/torchgeo) - PyTorch datasets, samplers, transforms, and pretrained models for geospatial data. `OSS`
+- [TorchGeo](https://github.com/torchgeo/torchgeo) - PyTorch datasets, samplers, transforms, and pretrained models for geospatial data. `OSS`
 - [Raster Vision](https://github.com/azavea/raster-vision) - Deep-learning framework for satellite, aerial, and drone imagery. `OSS`
 - [segment-geospatial](https://github.com/opengeos/segment-geospatial) - Python package for segmenting geospatial and satellite imagery using Segment Anything (SAM) and SAM 2 workflows. `OSS` `Active`
-- [Prithvi-EO-2.0](https://github.com/NASA-IMPACT/Prithvi-EO-2.0) - NASA IMPACT repository for the Prithvi-EO-2.0 geospatial foundation model release. `OSS`
-- [TerraTorch](https://github.com/IBM/terratorch) - Framework for fine-tuning geospatial foundation models. `OSS`
+- [Prithvi-EO-2.0](https://github.com/team-odsi/Prithvi-EO-2.0) - NASA IMPACT repository for the Prithvi-EO-2.0 geospatial foundation model release. `OSS`
+- [TerraTorch](https://github.com/torchgeo/terratorch) - Framework for fine-tuning geospatial foundation models. `OSS`
 - [RADAR](https://github.com/Syntax-Error-1337/radar) - Open-source real-time geospatial intelligence dashboard. `OSS` `Dual-use`
 - [Crucix](https://github.com/calesthio/Crucix) - Personal intelligence dashboard aggregating satellite fire detection, flight tracking, radiation monitoring, sanctions, conflict, and other open feeds. `OSS`
 - [SkyIntel](https://github.com/0xchamin/skyintel) - Open sky intelligence app and MCP server for flight and satellite tracking from public data. `OSS`
 - [Open-CD](https://github.com/likyoo/open-cd) - An open-source remote sensing change detection toolbox based on MMSegmentation, providing unified implementations of popular architectures and benchmarks. `OSS` `Active`
 - [ChangeMamba](https://github.com/ChenHongruixuan/ChangeMamba) - Research implementation of a spatio-temporal Mamba framework for remote-sensing binary change detection, semantic change detection, and building damage assessment. `OSS` `Active` `Paper`
-- [UniChange](https://github.com/Erxucomeon/UniChange) - A unified change detection framework utilizing Multimodal Large Language Models (MLLMs) and custom prompt tokens to perform both binary and semantic change detection. `OSS` `Paper` `Active`
+- [UniChange](https://github.com/NKU-HLT/UniChange) - A unified change detection framework utilizing Multimodal Large Language Models (MLLMs) and custom prompt tokens to perform both binary and semantic change detection. `OSS` `Paper` `Active`
 - [Geo-SAM](https://github.com/coolzhao/Geo-SAM) - An interactive QGIS plugin implementing Meta's Segment Anything Model (SAM) with pre-encoded image features to enable rapid, real-time segmentation of landforms in large geospatial raster datasets. `OSS` `Active`
 - [RS2-SAM2](https://github.com/rongfu-dsb/RS2-SAM2) - Research implementation of Customized SAM2 for referring remote-sensing image segmentation with natural-language queries. `Source-available` `Paper` `Active`
 
@@ -699,13 +697,13 @@
 - [xBD Road Damage Assessment](https://github.com/seunghyeokleeme/xBD_road_damage_assessment) - Deep-learning road-damage detection and assessment with satellite imagery. `OSS`
 - [rschange](https://github.com/xwmaxwma/rschange) - Change-detection toolbox for remote-sensing imagery. `Source-available`
 - [xarray-sentinel](https://github.com/bopen/xarray-sentinel) - Xarray backend for accessing and exploring Copernicus Sentinel-1 data products. `OSS`
-- [TorchGeo](https://github.com/microsoft/torchgeo) - PyTorch geospatial datasets, samplers, transforms, and pretrained models. `OSS`
+- [TorchGeo](https://github.com/torchgeo/torchgeo) - PyTorch geospatial datasets, samplers, transforms, and pretrained models. `OSS`
 - [Raster Vision](https://github.com/azavea/raster-vision) - Deep-learning framework for satellite, aerial, and drone imagery. `OSS`
 - [OpenInfraMap](https://github.com/openinframap/openinframap) - OpenStreetMap-based infrastructure map for power, telecom, petroleum, water, and other networks. `OSS`
 - [OpenDSSDirect.py](https://github.com/dss-extensions/OpenDSSDirect.py) - Python interface to OpenDSS for electric power distribution system studies. `Source-available`
 - [pandapower](https://github.com/e2nIEE/pandapower) - Python power-system analysis tool for grid modeling, power flow, and optimal power flow. `Source-available`
 - [PyPSA](https://github.com/PyPSA/PyPSA) - Python for Power System Analysis, covering generation, storage, networks, and optimization. `OSS`
-- [GridCal](https://github.com/SanPen/GridCal) - Power systems simulation and optimization tool. `OSS`
+- [VeraGrid](https://github.com/SanPen/VeraGrid) - Power systems simulation and optimisation software formerly known as GridCal. `OSS`
 - [GridLAB-D](https://github.com/gridlab-d/gridlab-d) - Distribution-grid simulation platform. `Source-available`
 - [WNTR](https://github.com/USEPA/WNTR) - EPA water network tool for resilience modeling and disruption analysis. `Source-available`
 - [EPANET](https://github.com/OpenWaterAnalytics/EPANET) - Open-source hydraulic and water-quality modeling toolkit. `OSS`
@@ -716,14 +714,14 @@
 - [SAREnv](https://github.com/namurproject/SAREnv) - Dataset and evaluation framework for UAV-based search-and-rescue algorithms, scenarios, metrics, and planners. `Source-available` `Dataset`
 - [SeaDronesSee](https://github.com/Ben93kie/SeaDronesSee) - Maritime search-and-rescue UAV vision benchmark with object detection, single-object tracking, and multi-object tracking tracks. `Source-available` `Dataset`
 - [AIR](https://github.com/Accenture/AIR) - Aerial Inspection RetinaNet framework for detecting visual clues in drone imagery during land search-and-rescue missions. `OSS` `Archive`
-- [Drone Swarm Search Environment](https://github.com/pfeinsper/drone-swarm-search) - PettingZoo-based simulation environment for drone-swarm search strategies in maritime SAR scenarios. `OSS`
+- [Drone Swarm Search Environment](https://github.com/capstone-insper/drone-swarm-search) - PettingZoo-based simulation environment for drone-swarm search strategies in maritime SAR scenarios. `OSS`
 - [UAV-SaR-Tracking](https://github.com/spsingh37/UAV-SaR-Tracking) - ROS package for UAV search-and-rescue navigation experiments with reinforcement learning and PID control. `Source-available`
 - [Search Management Map](https://github.com/canterbury-air-patrol/search-management-map) - Django, Leaflet, and PostGIS application for planning and managing search-and-rescue missions. `OSS`
 - [Resgrid Core](https://github.com/Resgrid/Core) - Open-source dispatch, personnel, AVL, and emergency-management platform for first-response organizations. `OSS`
 - [OpenAerialMap](https://github.com/hotosm/openaerialmap) - Open platform for sharing openly licensed aerial imagery useful for disaster mapping and humanitarian response. `OSS`
 - [HOT fAIr](https://github.com/hotosm/fAIr) - Humanitarian OpenStreetMap AI-assisted mapping service for detecting map features from satellite and UAV imagery. `OSS`
 - [Pyronear Pyro Engine](https://github.com/pyronear/pyro-engine) - Wildfire detection engine for edge devices and low-cost early-warning deployments. `OSS`
-- [Pyronear Pyro Vision](https://github.com/pyronear/pyro-vision) - Computer-vision library for wildfire detection models in PyTorch, ONNX, and edge inference workflows. `OSS`
+- [Pyronear Pyro Vision](https://github.com/pyronear/pyro-vision) - Computer-vision library for wildfire detection models in PyTorch, ONNX, and edge inference workflows. `OSS` `Archive`
 - [ForeFire](https://github.com/forefireAPI/forefire) - Open-source wildfire spread simulation engine for research and operational forecasting. `OSS`
 - [SimFire](https://github.com/mitrefireline/simfire) - Python wildfire simulator for reinforcement-learning and emergency-response research. `OSS`
 - [fire-rs-saop](https://github.com/laas/fire-rs-saop) - Historical situation assessment and observation-planning tools for wildfire monitoring with UAV fleets. `OSS` `Archive`
@@ -746,7 +744,7 @@
 - [readsb](https://github.com/wiedehopf/readsb) - ADS-B decoder derived from dump1090-fa. `Source-available`
 - [stream1090](https://github.com/mgrone/stream1090) - Mode S demodulator using CRC-based framing for ADS-B receiver pipelines. `OSS` `Active`
 - [tar1090](https://github.com/wiedehopf/tar1090) - Web interface for aircraft tracking with readsb/dump1090-style backends. `Source-available`
-- [Stratux](https://github.com/b3nn0/stratux) - Open-source DIY ADS-B and flight-data system for aviation situational awareness. `OSS` `HW`
+- [Stratux](https://github.com/stratux/stratux) - Open-source DIY ADS-B and flight-data system for aviation situational awareness. `OSS` `HW`
 - [pyModeS](https://github.com/junzis/pyModeS) - Python decoder for Mode-S and ADS-B messages. `OSS`
 - [adsb_deku](https://github.com/rsadsb/adsb_deku) - Rust ADS-B decoder and terminal radar application. `OSS`
 - [dump1090_rs](https://github.com/rsadsb/dump1090_rs) - Multi-SDR Rust translation of dump1090 for ADS-B demodulation. `OSS`
@@ -756,7 +754,7 @@
 
 - [Open-DIS](https://github.com/open-dis) - Repository hub for Distributed Interactive Simulation implementations. `Index` `Standard`
 - [OpenC2SIM](https://github.com/OpenC2SIM) - Repository hub for Command-and-Control Simulation Interoperation artifacts and reference implementations. `Index` `Standard`
-- [DISPluginForUnreal](https://github.com/AF-GRILL/DISPluginForUnreal) - Legacy Unreal Engine 4 plugin for Distributed Interactive Simulation. `OSS` `Archive`
+- [GRILLSimBridge](https://github.com/AF-GRILL/GRILLSimBridge) - Unreal Engine interoperability utilities for simulation standards, formerly DISPluginForUnreal. `OSS`
 - [DISPluginForUnity](https://github.com/AF-GRILL/DISPluginForUnity) - Unity plugin for Distributed Interactive Simulation. `Source-available`
 - [IVCT Framework](https://github.com/IVCTool/IVCT_Framework) - Interoperability verification and certification framework for HLA federates. `OSS`
 - [NETN-FOM](https://github.com/AMSP-04/NETN-FOM) - NATO Education and Training Network Federation Object Model artifacts. `Standard`
@@ -775,7 +773,7 @@
 - [ArduPilot Gazebo](https://github.com/ArduPilot/ardupilot_gazebo) - Official ArduPilot Gazebo plugin and models for SITL simulation with current Gazebo releases. `OSS` `Active`
 - [PX4 Simulation with ROS2](https://github.com/ParsaKhaledi/px4_sim_ros2) - Dockerized PX4, ROS2, Gazebo, Nav2, and QGroundControl simulation environment. `Source-available`
 - [XTDrone](https://github.com/robin-shaun/XTDrone) - PX4, ROS, and Gazebo UAV simulation platform for multi-rotor, fixed-wing, VTOL, and swarm experiments. `OSS`
-- [MRS UAV Gazebo Simulation](https://github.com/ctu-mrs/mrs_uav_gazebo_simulation) - CTU MRS metapackage for Gazebo and PX4 SITL UAV simulation. `OSS`
+- [MRS UAV Gazebo Simulation](https://github.com/ctu-mrs/mrs_uav_gazebo_simulator) - CTU MRS metapackage for Gazebo and PX4 SITL UAV simulation. `OSS`
 - [ArduPilot Multiagent Simulation](https://github.com/aau-cns/Ardupilot_Multiagent_Simulation) - ArduPilot, ROS2, and Gazebo simulation environment for spawning and controlling multiple drones. `OSS`
 - [ws_uspace_control_room](https://github.com/manudelu/ws_uspace_control_room) - ROS2, PX4, MQTT, and AirSim/Unreal control room for coordinated UAV fleet management and digital twins. `Source-available`
 - [FlyAwareV2](https://github.com/LTTM/FlyAwareV2) - Code and tooling for a multimodal cross-domain UAV urban-scene dataset combining CARLA-generated and real UAV imagery. `OSS` `Dataset` `Active`
@@ -802,7 +800,7 @@
 - [AgileX UGV SDK](https://github.com/agilexrobotics/ugv_sdk) - SDK for AgileX UGV chassis control and integration. `OSS` `Fork`
 - [AgileX Hunter ROS2](https://github.com/agilexrobotics/hunter_ros2) - ROS2 driver package for the AgileX Hunter UGV platform. `OSS`
 - [AgileX Gazebo Simulation](https://github.com/agilexrobotics/ugv_gazebo_sim) - Gazebo simulation packages and URDF models for AgileX UGV chassis. `Source-available`
-- [OpenPodCar V2](https://github.com/Rak-r/OpenPodCar_V2) - Open hardware and software ROS2 platform for Ackermann autonomous ground-vehicle research. `OSS` `HW`
+- [OpenPodCar2](https://github.com/Rak-r/OpenPodcar2) - Open hardware and software ROS2 platform for Ackermann autonomous ground-vehicle research. `OSS` `HW`
 - [Autoware](https://github.com/autowarefoundation/autoware) - ROS2-based autonomous driving stack and metapackage for ground-vehicle autonomy. `OSS`
 - [RELLIS-3D](https://github.com/unmannedlab/RELLIS-3D) - Multi-modal off-road robotics dataset with camera, LiDAR, GPS, IMU, and ROS bag data. `Dataset` `Archive`
 - [WarNav](https://arxiv.org/abs/2511.15429) - Conflict-scene navigable-zone segmentation benchmark for autonomous ground vehicle research. `Paper` `Dataset`
@@ -829,8 +827,7 @@
 - [Orca4](https://github.com/clydemcqueen/orca4) - ROS2 AUV project based on BlueROV2, ArduSub, Gazebo, and Navigation2. `OSS`
 - [UNav-Sim](https://github.com/open-airlab/UNav-Sim) - Unreal Engine and AirSim-based underwater robotics simulator with ROS support. `Source-available`
 - [SeaDronesSee](https://github.com/Ben93kie/SeaDronesSee) - Maritime search-and-rescue UAV vision benchmark for object detection and tracking. `Source-available` `Dataset`
-- [Drone Swarm Search Environment](https://github.com/pfeinsper/drone-swarm-search) - PettingZoo simulation environment for drone-swarm maritime search strategies. `OSS`
-- [aiscot](https://github.com/snstac/aiscot) - AIS to TAK gateway for integrating ship tracks into a shared operational picture. `OSS`
+- [Drone Swarm Search Environment](https://github.com/capstone-insper/drone-swarm-search) - PettingZoo simulation environment for drone-swarm maritime search strategies. `OSS`
 
 ## Mine Action, EOD, And Humanitarian Demining
 
@@ -850,7 +847,7 @@
 - [VisDrone Dataset](https://github.com/VisDrone/VisDrone-Dataset) - Aerial image and video object detection and tracking benchmark resources. `Dataset`
 - [Drone-detection-dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset) - IR, visible, and audio drone-detection data. `Dataset`
 - [EuRoC MAV Dataset](https://projects.asl.ethz.ch/datasets/euroc-mav/) - Visual-inertial MAV datasets for SLAM and state-estimation research. `Dataset`
-- [UZH FPV Drone Racing Dataset](https://fpv.ifi.uzh.ch/datasets/) - Visual-inertial, event-camera, ground-truth, and FPV data for aggressive drone-racing state-estimation research. `Dataset`
+- [UZH FPV Drone Racing Dataset](https://github.com/uzh-rpg/uzh_fpv_open) - University of Zurich companion code and dataset reference for drone-racing state-estimation research with visual, inertial and ground-truth measurements. `Dataset` `OSS`
 
 ## Related Topics To Watch
 
@@ -878,7 +875,7 @@
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
-Every entry should be useful, public, clearly described, and relevant to the repository scope.
+Every entry should be useful, public, clearly described, and relevant to the repository scope. The only hard rule is that it must be lawful to share.
 
 Maintenance checks and duplicate-review workflow are documented in [docs/maintenance.md](docs/maintenance.md). Allowed metadata tags are defined in [data/tags.json](data/tags.json).
 

@@ -2,7 +2,7 @@
 
 Thanks for helping improve Awesome Defence.
 
-This repository is meant to be a curated, useful map of public physical-defence-adjacent resources. Please keep submissions high-signal, relevant, and based on sources that are openly available.
+This repository is a curated map of public defence-adjacent resources. Suggest anything you think belongs. The maintainers read every submission and decide.
 
 ## Inclusion Criteria
 
@@ -14,18 +14,22 @@ A resource should:
 - Prefer open-source software, source-available repositories, open hardware, public papers, public datasets, public standards, or official documentation.
 - Be placed in the most specific relevant section.
 
-## Quality Criteria
+## Out Of Scope
 
-Avoid submitting:
+One rule: nothing that is unlawful to publish or share. That means leaked or private material, export-controlled technical data, and tooling whose only use is an illegal act.
 
-- Spam, SEO pages, affiliate links, or link farms.
-- Broken links or projects with no usable public material.
-- Repos, papers, or datasets with unclear provenance.
-- Context-only news articles, landscape pieces, commentary, and status updates.
-- Duplicates unless the new entry adds meaningful context.
-- Abandoned forks with no unique value unless historically important.
-- Standalone courses or tutorials unless the repository also provides reusable code, data, standards, or hardware assets.
-- Non-defence resources with no clear connection to the scope.
+Everything else is judged on its merits when it arrives. If you are unsure whether something fits, open the issue and let the maintainers decide rather than filtering it yourself.
+
+## Quality Bar
+
+These are about whether an entry earns its place, not whether it is allowed:
+
+- No spam, SEO pages, affiliate links, or link farms.
+- No broken links or projects with no usable public material.
+- No context-only news articles, landscape pieces, commentary, or status updates.
+- No duplicates unless the new entry adds meaningful context.
+- No abandoned forks without unique value, unless historically important.
+- No standalone courses or tutorials unless the repository also provides reusable code, data, standards, or hardware assets.
 
 ## Entry Format
 
@@ -85,16 +89,15 @@ python3 scripts/validate_readme.py --write-duplicate-report docs/duplicate-urls.
 
 ## Pull Request Checklist
 
-- [ ] The resource fits the repository scope.
-- [ ] The link is public and working.
+- [ ] The link is public, working, and lawful to share.
 - [ ] The description is neutral, concise, and useful.
 - [ ] The entry is in the most relevant section.
 - [ ] The entry uses the standard format.
 - [ ] Metadata tags use the vocabulary in `data/tags.json`.
 - [ ] Any duplicate URL is intentional and reflected in `docs/duplicate-urls.md`.
 - [ ] `python3 scripts/validate_readme.py --check-duplicate-report docs/duplicate-urls.md` passes.
-- [ ] The source and provenance are clear enough for a curated list.
+- [ ] When catalogue inputs change, run `npm run catalog` and include `public/catalog.json`. See [the website guide](docs/website.md) for repository moves, workflow evidence and tests.
 
 ## Maintenance Notes
 
-Maintainers may remove entries that disappear, are taken over by spam, lose public access, have unclear provenance, or no longer fit the scope.
+Maintainers may remove entries that disappear, are taken over by spam, lose public access, or no longer fit the scope.

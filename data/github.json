@@ -1,0 +1,5847 @@
+{
+  "fetched": "2026-12-31",
+  "source": "GitHub GraphQL API",
+  "repos": {
+    "0xaf/openwebrxplus": {
+      "name": "0xAF/openwebrxplus",
+      "stars": 104,
+      "pushed": "2026-12-26",
+      "created": "2023-09-30",
+      "archived": false,
+      "fork": true,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "0xchamin/skyintel": {
+      "name": "0xchamin/skyintel",
+      "stars": 19,
+      "pushed": "2026-04-15",
+      "created": "2026-03-06",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "30hours/blah2": {
+      "name": "30hours/blah2",
+      "stars": 509,
+      "pushed": "2026-02-21",
+      "created": "2023-05-04",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "aau-cns/ardupilot_multiagent_simulation": {
+      "name": "aau-cns/Ardupilot_Multiagent_Simulation",
+      "stars": 126,
+      "pushed": "2026-03-31",
+      "created": "2025-07-31",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "accenture/air": {
+      "name": "Accenture/AIR",
+      "stars": 42,
+      "pushed": "2022-03-15",
+      "created": "2021-11-09",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "0.0.2",
+        "date": "2022-01-14"
+      }
+    },
+    "aerostack2/aerostack2": {
+      "name": "aerostack2/aerostack2",
+      "stars": 429,
+      "pushed": "2026-12-28",
+      "created": "2022-12-09",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "1.1.3",
+        "date": "2025-07-23"
+      }
+    },
+    "af-grill/displuginforunity": {
+      "name": "AF-GRILL/DISPluginForUnity",
+      "stars": 18,
+      "pushed": "2026-03-06",
+      "created": "2022-11-18",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C#",
+      "release": null
+    },
+    "af-grill/grillsimbridge": {
+      "name": "AF-GRILL/GRILLSimBridge",
+      "stars": 58,
+      "pushed": "2026-12-31",
+      "created": "2022-03-03",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-2-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "1.0.0-beta",
+        "date": "2026-12-16"
+      }
+    },
+    "afrl-rq/openamase": {
+      "name": "afrl-rq/OpenAMASE",
+      "stars": 92,
+      "pushed": "2026-10-23",
+      "created": "2017-05-07",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Java",
+      "release": {
+        "tag": "v1.3.2",
+        "date": "2024-01-23"
+      }
+    },
+    "afrl-rq/openuxas": {
+      "name": "afrl-rq/OpenUxAS",
+      "stars": 71,
+      "pushed": "2026-09-02",
+      "created": "2020-07-24",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
+    "agilexrobotics/hunter_ros2": {
+      "name": "agilexrobotics/hunter_ros2",
+      "stars": 28,
+      "pushed": "2026-10-22",
+      "created": "2022-02-22",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "agilexrobotics/ugv_gazebo_sim": {
+      "name": "agilexrobotics/ugv_gazebo_sim",
+      "stars": 341,
+      "pushed": "2026-12-10",
+      "created": "2021-10-13",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": {
+        "tag": "0.0.1",
+        "date": "2021-10-15"
+      }
+    },
+    "agilexrobotics/ugv_sdk": {
+      "name": "agilexrobotics/ugv_sdk",
+      "stars": 127,
+      "pushed": "2026-08-11",
+      "created": "2021-02-20",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "alexandrerouma/sdrplusplus": {
+      "name": "AlexandreRouma/SDRPlusPlus",
+      "stars": 6793,
+      "pushed": "2026-12-15",
+      "created": "2020-06-10",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "nightly",
+        "date": "2022-11-22"
+      }
+    },
+    "alicevision/meshroom": {
+      "name": "alicevision/Meshroom",
+      "stars": 13258,
+      "pushed": "2026-12-30",
+      "created": "2015-04-22",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v2026.1.0",
+        "date": "2026-12-24"
+      }
+    },
+    "alireza787b/mavlink-anywhere": {
+      "name": "alireza787b/mavlink-anywhere",
+      "stars": 84,
+      "pushed": "2026-12-20",
+      "created": "2024-08-04",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Go",
+      "release": {
+        "tag": "v3.1.3",
+        "date": "2026-12-20"
+      }
+    },
+    "alkamotors/am32-multirotor-esc-firmware": {
+      "name": "AlkaMotors/AM32-MultiRotor-ESC-firmware",
+      "stars": 1101,
+      "pushed": "2024-07-25",
+      "created": "2020-07-23",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v1.99",
+        "date": "2023-06-21"
+      }
+    },
+    "alphafox02/dragonsync": {
+      "name": "alphafox02/DragonSync",
+      "stars": 102,
+      "pushed": "2026-12-30",
+      "created": "2024-10-21",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "altnautica/adosdroneagent": {
+      "name": "altnautica/ADOSDroneAgent",
+      "stars": 30,
+      "pushed": "2026-12-30",
+      "created": "2026-03-03",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Rust",
+      "release": {
+        "tag": "v0.129.5",
+        "date": "2026-12-30"
+      }
+    },
+    "altnautica/adosmissioncontrolgcs": {
+      "name": "altnautica/ADOSMissionControlGCS",
+      "stars": 272,
+      "pushed": "2026-12-30",
+      "created": "2026-02-27",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v0.71.2",
+        "date": "2026-12-30"
+      }
+    },
+    "amsp-04/netn-fom": {
+      "name": "AMSP-04/NETN-FOM",
+      "stars": 39,
+      "pushed": "2026-12-15",
+      "created": "2019-05-06",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": null,
+      "release": {
+        "tag": "v4.0",
+        "date": "2025-04-15"
+      }
+    },
+    "andrekuros/b-ace": {
+      "name": "andrekuros/B-ACE",
+      "stars": 44,
+      "pushed": "2026-07-28",
+      "created": "2024-02-06",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "GDScript",
+      "release": null
+    },
+    "anduril/jetpack-nixos": {
+      "name": "anduril/jetpack-nixos",
+      "stars": 511,
+      "pushed": "2026-12-18",
+      "created": "2022-11-29",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Nix",
+      "release": null
+    },
+    "antirez/dump1090": {
+      "name": "antirez/dump1090",
+      "stars": 3001,
+      "pushed": "2026-12-21",
+      "created": "2013-01-05",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C",
+      "release": null
+    },
+    "arall/sigint": {
+      "name": "arall/sigint",
+      "stars": 208,
+      "pushed": "2026-12-15",
+      "created": "2020-01-10",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "arclab-hku/deio": {
+      "name": "arclab-hku/DEIO",
+      "stars": 126,
+      "pushed": "2026-07-07",
+      "created": "2024-10-28",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "ardupilot/ardupilot": {
+      "name": "ArduPilot/ardupilot",
+      "stars": 16705,
+      "pushed": "2026-12-31",
+      "created": "2013-01-09",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "Plane-4.7.3",
+        "date": "2026-11-19"
+      }
+    },
+    "ardupilot/ardupilot_gazebo": {
+      "name": "ArduPilot/ardupilot_gazebo",
+      "stars": 247,
+      "pushed": "2026-12-16",
+      "created": "2021-10-03",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "ardupilot/arduremoteid": {
+      "name": "ArduPilot/ArduRemoteID",
+      "stars": 262,
+      "pushed": "2025-07-04",
+      "created": "2022-08-04",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v1.14",
+        "date": "2023-10-16"
+      }
+    },
+    "ardupilot/mavproxy": {
+      "name": "ArduPilot/MAVProxy",
+      "stars": 609,
+      "pushed": "2026-12-31",
+      "created": "2012-05-02",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.8.75",
+        "date": "2026-09-24"
+      }
+    },
+    "ardupilot/missionplanner": {
+      "name": "ArduPilot/MissionPlanner",
+      "stars": 2445,
+      "pushed": "2026-12-28",
+      "created": "2013-02-04",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C#",
+      "release": {
+        "tag": "MissionPlanner1.3.83",
+        "date": "2025-09-10"
+      }
+    },
+    "ardupilot/pymavlink": {
+      "name": "ArduPilot/pymavlink",
+      "stars": 759,
+      "pushed": "2026-12-31",
+      "created": "2016-09-03",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v2.4.50",
+        "date": "2026-09-24"
+      }
+    },
+    "aredn/aredn": {
+      "name": "aredn/aredn",
+      "stars": 274,
+      "pushed": "2026-12-31",
+      "created": "2020-12-15",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "ucode",
+      "release": {
+        "tag": "4.26.10.0",
+        "date": "2026-10-29"
+      }
+    },
+    "ark-electronics/logloader": {
+      "name": "ARK-Electronics/logloader",
+      "stars": 22,
+      "pushed": "2026-12-22",
+      "created": "2024-02-17",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "arpanghosh8453/open-dronelog": {
+      "name": "arpanghosh8453/open-dronelog",
+      "stars": 1634,
+      "pushed": "2026-12-20",
+      "created": "2026-02-06",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "4.0.0",
+        "date": "2026-12-07"
+      }
+    },
+    "asv-soft/asv-drones": {
+      "name": "asv-soft/asv-drones",
+      "stars": 231,
+      "pushed": "2026-12-29",
+      "created": "2023-02-02",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C#",
+      "release": {
+        "tag": "v3.0.1",
+        "date": "2026-10-27"
+      }
+    },
+    "asv-soft/asv-drones-sdr": {
+      "name": "asv-soft/asv-drones-sdr",
+      "stars": 9,
+      "pushed": "2024-03-26",
+      "created": "2023-04-18",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C#",
+      "release": null
+    },
+    "atsushisakai/pythonrobotics": {
+      "name": "AtsushiSakai/PythonRobotics",
+      "stars": 31283,
+      "pushed": "2026-12-28",
+      "created": "2016-03-21",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": null
+    },
+    "autowarefoundation/autoware": {
+      "name": "autowarefoundation/autoware",
+      "stars": 12370,
+      "pushed": "2026-12-28",
+      "created": "2015-08-24",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Dockerfile",
+      "release": {
+        "tag": "2.1.1",
+        "date": "2026-12-01"
+      }
+    },
+    "awesome-cod/awesome-camouflage": {
+      "name": "Awesome-COD/awesome-camouflage",
+      "stars": 66,
+      "pushed": "2026-12-29",
+      "created": "2025-09-29",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "awslabs/palace": {
+      "name": "awslabs/palace",
+      "stars": 658,
+      "pushed": "2026-12-31",
+      "created": "2022-11-28",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v0.20.0",
+        "date": "2026-11-23"
+      }
+    },
+    "azavea/raster-vision": {
+      "name": "azavea/raster-vision",
+      "stars": 2256,
+      "pushed": "2026-12-23",
+      "created": "2017-02-02",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v0.31.1",
+        "date": "2024-08-30"
+      }
+    },
+    "bandofpv/vslam-uav": {
+      "name": "bandofpv/VSLAM-UAV",
+      "stars": 120,
+      "pushed": "2025-07-15",
+      "created": "2024-08-16",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Shell",
+      "release": null
+    },
+    "batear-io/batear": {
+      "name": "batear-io/batear",
+      "stars": 452,
+      "pushed": "2026-12-30",
+      "created": "2026-03-21",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "v3.6.1",
+        "date": "2026-12-29"
+      }
+    },
+    "ben93kie/seadronessee": {
+      "name": "Ben93kie/SeaDronesSee",
+      "stars": 128,
+      "pushed": "2023-12-13",
+      "created": "2022-05-31",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "betaflight/betaflight": {
+      "name": "betaflight/betaflight",
+      "stars": 12002,
+      "pushed": "2026-12-31",
+      "created": "2015-06-08",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "2026.12.2",
+        "date": "2026-12-10"
+      }
+    },
+    "bird-sanctuary/bluejay": {
+      "name": "bird-sanctuary/bluejay",
+      "stars": 560,
+      "pushed": "2026-12-23",
+      "created": "2022-08-31",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Assembly",
+      "release": {
+        "tag": "v0.21.0",
+        "date": "2024-07-19"
+      }
+    },
+    "bitcraze/crazyflie-firmware": {
+      "name": "bitcraze/crazyflie-firmware",
+      "stars": 1630,
+      "pushed": "2026-12-30",
+      "created": "2014-02-21",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "2026.08",
+        "date": "2026-08-20"
+      }
+    },
+    "bluenviron/gomavlib": {
+      "name": "bluenviron/gomavlib",
+      "stars": 206,
+      "pushed": "2026-12-31",
+      "created": "2019-03-12",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Go",
+      "release": null
+    },
+    "bluenviron/mavp2p": {
+      "name": "bluenviron/mavp2p",
+      "stars": 260,
+      "pushed": "2026-12-31",
+      "created": "2019-03-15",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Go",
+      "release": {
+        "tag": "v1.3.4",
+        "date": "2026-10-16"
+      }
+    },
+    "bluerobotics/blueos": {
+      "name": "bluerobotics/BlueOS",
+      "stars": 484,
+      "pushed": "2026-12-21",
+      "created": "2020-07-07",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "1.4.7",
+        "date": "2026-10-16"
+      }
+    },
+    "bluerobotics/cockpit": {
+      "name": "bluerobotics/cockpit",
+      "stars": 205,
+      "pushed": "2026-12-15",
+      "created": "2022-04-27",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v1.19.0",
+        "date": "2026-10-29"
+      }
+    },
+    "bopen/xarray-sentinel": {
+      "name": "bopen/xarray-sentinel",
+      "stars": 251,
+      "pushed": "2026-12-28",
+      "created": "2021-03-29",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v0.9.7",
+        "date": "2026-11-04"
+      }
+    },
+    "brandon-rhodes/python-sgp4": {
+      "name": "brandon-rhodes/python-sgp4",
+      "stars": 490,
+      "pushed": "2026-12-31",
+      "created": "2012-08-25",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "brian7704/opentakserver": {
+      "name": "brian7704/OpenTAKServer",
+      "stars": 413,
+      "pushed": "2026-12-26",
+      "created": "2023-12-08",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "1.8.4",
+        "date": "2026-12-02"
+      }
+    },
+    "calesthio/crucix": {
+      "name": "calesthio/Crucix",
+      "stars": 12336,
+      "pushed": "2026-05-20",
+      "created": "2026-03-14",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "JavaScript",
+      "release": null
+    },
+    "callmarcus/dji-drone-metadata-embedder": {
+      "name": "CallMarcus/dji-drone-metadata-embedder",
+      "stars": 38,
+      "pushed": "2026-12-30",
+      "created": "2025-07-15",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v2.23.0",
+        "date": "2026-12-30"
+      }
+    },
+    "camurban/pterasoftware": {
+      "name": "camUrban/PteraSoftware",
+      "stars": 284,
+      "pushed": "2026-12-12",
+      "created": "2020-03-23",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v5.2.0",
+        "date": "2026-12-09"
+      }
+    },
+    "canterbury-air-patrol/search-management-map": {
+      "name": "canterbury-air-patrol/search-management-map",
+      "stars": 11,
+      "pushed": "2026-12-30",
+      "created": "2019-03-22",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "capstone-insper/drone-swarm-search": {
+      "name": "capstone-insper/drone-swarm-search",
+      "stars": 90,
+      "pushed": "2026-12-10",
+      "created": "2023-02-08",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v0.2.6",
+        "date": "2024-07-05"
+      }
+    },
+    "captain-whu/dota_devkit": {
+      "name": "CAPTAIN-WHU/DOTA_devkit",
+      "stars": 678,
+      "pushed": "2019-07-05",
+      "created": "2018-03-08",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "captaineven/mcmot": {
+      "name": "CaptainEven/MCMOT",
+      "stars": 411,
+      "pushed": "2022-02-09",
+      "created": "2020-06-15",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "castacks/cvar-energy-risk-deep-model": {
+      "name": "castacks/cvar-energy-risk-deep-model",
+      "stars": 27,
+      "pushed": "2023-07-27",
+      "created": "2021-03-19",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-4-Clause",
+      "language": "Python",
+      "release": null
+    },
+    "castacks/trochoids": {
+      "name": "castacks/trochoids",
+      "stars": 46,
+      "pushed": "2026-12-30",
+      "created": "2023-06-12",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause-Clear",
+      "language": "C++",
+      "release": null
+    },
+    "cesiumgs/cesium": {
+      "name": "CesiumGS/cesium",
+      "stars": 16167,
+      "pushed": "2026-12-30",
+      "created": "2012-03-02",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "JavaScript",
+      "release": {
+        "tag": "1.148.1",
+        "date": "2026-12-02"
+      }
+    },
+    "chaytonmin/orad-3d-dataset-for-off-road-ad": {
+      "name": "chaytonmin/ORAD-3D-Dataset-For-Off-Road-AD",
+      "stars": 86,
+      "pushed": "2026-02-13",
+      "created": "2025-02-26",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "chenhongruixuan/changemamba": {
+      "name": "ChenHongruixuan/ChangeMamba",
+      "stars": 671,
+      "pushed": "2026-04-24",
+      "created": "2024-04-04",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "chstetco/virtualradar": {
+      "name": "chstetco/virtualradar",
+      "stars": 131,
+      "pushed": "2021-07-23",
+      "created": "2021-02-20",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C#",
+      "release": {
+        "tag": "V0.1.0",
+        "date": "2021-03-07"
+      }
+    },
+    "ckoval7/df-aggregator": {
+      "name": "ckoval7/df-aggregator",
+      "stars": 103,
+      "pushed": "2026-05-05",
+      "created": "2020-11-01",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "clearpathrobotics/clearpath_simulator": {
+      "name": "clearpathrobotics/clearpath_simulator",
+      "stars": 53,
+      "pushed": "2026-12-16",
+      "created": "2023-01-09",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": null
+    },
+    "cloud-rf/tak-server": {
+      "name": "Cloud-RF/tak-server",
+      "stars": 339,
+      "pushed": "2026-07-22",
+      "created": "2022-07-25",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Shell",
+      "release": {
+        "tag": "5.7-r32",
+        "date": "2026-07-22"
+      }
+    },
+    "cloudcompare/cloudcompare": {
+      "name": "CloudCompare/CloudCompare",
+      "stars": 4964,
+      "pushed": "2026-12-31",
+      "created": "2012-11-06",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "v2.14.0",
+        "date": "2026-12-13"
+      }
+    },
+    "clydemcqueen/orca4": {
+      "name": "clydemcqueen/orca4",
+      "stars": 204,
+      "pushed": "2026-06-26",
+      "created": "2022-06-17",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "colmap/colmap": {
+      "name": "colmap/colmap",
+      "stars": 13593,
+      "pushed": "2026-12-31",
+      "created": "2014-08-16",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "4.2.1",
+        "date": "2026-09-29"
+      }
+    },
+    "colonelpanichacks/drone-mesh-mapper": {
+      "name": "colonelpanichacks/drone-mesh-mapper",
+      "stars": 256,
+      "pushed": "2026-12-09",
+      "created": "2025-04-20",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "colonelpanichacks/oui-spy": {
+      "name": "colonelpanichacks/oui-spy",
+      "stars": 613,
+      "pushed": "2026-11-28",
+      "created": "2025-08-02",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": null,
+      "release": null
+    },
+    "colonelpanichacks/remote-id-spoofer": {
+      "name": "colonelpanichacks/Remote-ID-Spoofer",
+      "stars": 51,
+      "pushed": "2026-10-27",
+      "created": "2025-04-21",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": null
+    },
+    "colonelpanichacks/sky-spy": {
+      "name": "colonelpanichacks/Sky-Spy",
+      "stars": 192,
+      "pushed": "2026-11-14",
+      "created": "2025-10-08",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "coolzhao/geo-sam": {
+      "name": "coolzhao/Geo-SAM",
+      "stars": 435,
+      "pushed": "2026-07-07",
+      "created": "2023-06-14",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v2.0",
+        "date": "2026-06-22"
+      }
+    },
+    "ctu-mrs/mrs_uav_gazebo_simulator": {
+      "name": "ctu-mrs/mrs_uav_gazebo_simulator",
+      "stars": 45,
+      "pushed": "2026-12-28",
+      "created": "2023-07-26",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Jinja",
+      "release": null
+    },
+    "ctu-mrs/mrs_uav_system": {
+      "name": "ctu-mrs/mrs_uav_system",
+      "stars": 661,
+      "pushed": "2026-12-17",
+      "created": "2020-05-03",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Shell",
+      "release": null
+    },
+    "ctu-vras/gazebo_ros_battery": {
+      "name": "ctu-vras/gazebo_ros_battery",
+      "stars": 3,
+      "pushed": "2023-09-01",
+      "created": "2023-06-26",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "cyber-defence-campus/droneremoteidspoofer": {
+      "name": "cyber-defence-campus/droneRemoteIDSpoofer",
+      "stars": 166,
+      "pushed": "2026-11-15",
+      "created": "2023-07-06",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "cyber-defence-campus/remoteidreceiver": {
+      "name": "cyber-defence-campus/RemoteIDReceiver",
+      "stars": 321,
+      "pushed": "2026-10-04",
+      "created": "2023-06-27",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v2.0",
+        "date": "2025-06-10"
+      }
+    },
+    "danielrossi1/takunet": {
+      "name": "DanielRossi1/TakuNet",
+      "stars": 55,
+      "pushed": "2025-07-18",
+      "created": "2025-01-11",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "daniestevez/gr-satellites": {
+      "name": "daniestevez/gr-satellites",
+      "stars": 1010,
+      "pushed": "2026-12-22",
+      "created": "2016-08-26",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Jupyter Notebook",
+      "release": {
+        "tag": "v5.9.0",
+        "date": "2025-12-14"
+      }
+    },
+    "darkplusplus/opentakrouter": {
+      "name": "darkplusplus/opentakrouter",
+      "stars": 42,
+      "pushed": "2026-06-14",
+      "created": "2022-02-28",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v2.0.5",
+        "date": "2026-04-21"
+      }
+    },
+    "demantz/rfanalyzer": {
+      "name": "demantz/RFAnalyzer",
+      "stars": 1132,
+      "pushed": "2026-12-22",
+      "created": "2014-10-19",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "Kotlin",
+      "release": null
+    },
+    "dfki-ric/ugv_nav4d_ros2": {
+      "name": "dfki-ric/ugv_nav4d_ros2",
+      "stars": 18,
+      "pushed": "2026-12-18",
+      "created": "2024-06-19",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "dfloreaa/point_lio_ros2": {
+      "name": "dfloreaa/point_lio_ros2",
+      "stars": 275,
+      "pushed": "2025-08-14",
+      "created": "2024-12-09",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "dfpc-coe/cloudtak": {
+      "name": "dfpc-coe/CloudTAK",
+      "stars": 147,
+      "pushed": "2026-12-31",
+      "created": "2022-11-23",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v14.23.1",
+        "date": "2026-12-30"
+      }
+    },
+    "dfpc-coe/node-cot": {
+      "name": "dfpc-coe/node-CoT",
+      "stars": 44,
+      "pushed": "2026-12-30",
+      "created": "2022-11-24",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v14.70.0",
+        "date": "2026-12-30"
+      }
+    },
+    "dfpc-coe/node-tak": {
+      "name": "dfpc-coe/node-tak",
+      "stars": 23,
+      "pushed": "2026-12-29",
+      "created": "2023-10-23",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v12.54.0",
+        "date": "2026-12-29"
+      }
+    },
+    "dhondtguido/calculix": {
+      "name": "Dhondtguido/CalculiX",
+      "stars": 304,
+      "pushed": "2026-12-22",
+      "created": "2022-09-12",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "Fortran",
+      "release": {
+        "tag": "v2.24",
+        "date": "2026-11-25"
+      }
+    },
+    "digitalfabrik/opendrift-leeway-webgui": {
+      "name": "digitalfabrik/opendrift-leeway-webgui",
+      "stars": 19,
+      "pushed": "2026-12-30",
+      "created": "2022-12-05",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "diux-xview/xview2_baseline": {
+      "name": "DIUx-xView/xView2_baseline",
+      "stars": 245,
+      "pushed": "2023-07-26",
+      "created": "2019-09-25",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v1.0",
+        "date": "2019-10-10"
+      }
+    },
+    "divyanshupundir/mavlink-kotlin": {
+      "name": "divyanshupundir/mavlink-kotlin",
+      "stars": 83,
+      "pushed": "2026-04-15",
+      "created": "2022-04-24",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Kotlin",
+      "release": {
+        "tag": "v1.2.14",
+        "date": "2025-11-16"
+      }
+    },
+    "dji-sdk/payload-sdk": {
+      "name": "dji-sdk/Payload-SDK",
+      "stars": 567,
+      "pushed": "2026-11-05",
+      "created": "2019-03-29",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C",
+      "release": {
+        "tag": "3.18.0",
+        "date": "2026-11-05"
+      }
+    },
+    "dronecrew/px4tools": {
+      "name": "dronecrew/px4tools",
+      "stars": 92,
+      "pushed": "2022-01-06",
+      "created": "2015-10-13",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": null
+    },
+    "dronedb/dronedb": {
+      "name": "DroneDB/DroneDB",
+      "stars": 293,
+      "pushed": "2026-12-30",
+      "created": "2019-07-31",
+      "archived": false,
+      "fork": false,
+      "license": "MPL-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.22.0",
+        "date": "2026-12-30"
+      }
+    },
+    "dronedetectionthesis/drone-detection-dataset": {
+      "name": "DroneDetectionThesis/Drone-detection-dataset",
+      "stars": 356,
+      "pushed": "2026-04-26",
+      "created": "2020-05-15",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "language": "MATLAB",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2021-09-10"
+      }
+    },
+    "dronekit/dronekit-la": {
+      "name": "dronekit/dronekit-la",
+      "stars": 49,
+      "pushed": "2022-03-25",
+      "created": "2015-08-19",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v0.5",
+        "date": "2016-01-29"
+      }
+    },
+    "dss-extensions/opendssdirect.py": {
+      "name": "dss-extensions/OpenDSSDirect.py",
+      "stars": 121,
+      "pushed": "2026-02-26",
+      "created": "2017-06-20",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v0.9.4",
+        "date": "2024-03-29"
+      }
+    },
+    "dstl/apex-sapient-middleware": {
+      "name": "dstl/Apex-SAPIENT-Middleware",
+      "stars": 13,
+      "pushed": "2026-12-14",
+      "created": "2024-08-27",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v4.2.0",
+        "date": "2024-08-28"
+      }
+    },
+    "dstl/sapient-middleware-and-test-harness": {
+      "name": "dstl/SAPIENT-Middleware-and-Test-Harness",
+      "stars": 13,
+      "pushed": "2024-08-28",
+      "created": "2021-08-12",
+      "archived": true,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C#",
+      "release": {
+        "tag": "v2.7.4",
+        "date": "2022-03-18"
+      }
+    },
+    "dstl/sapient-proto-files": {
+      "name": "dstl/SAPIENT-Proto-Files",
+      "stars": 81,
+      "pushed": "2024-07-15",
+      "created": "2023-04-04",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": null,
+      "release": {
+        "tag": "BSI_Flex_335_v2.0_SAPIENT",
+        "date": "2024-07-15"
+      }
+    },
+    "dstl/stone-soup": {
+      "name": "dstl/Stone-Soup",
+      "stars": 701,
+      "pushed": "2026-12-18",
+      "created": "2017-07-26",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v1.9.1",
+        "date": "2026-06-24"
+      }
+    },
+    "dusty-nv/jetson-inference": {
+      "name": "dusty-nv/jetson-inference",
+      "stars": 9048,
+      "pushed": "2025-10-16",
+      "created": "2016-07-30",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "model-mirror-190618",
+        "date": "2019-06-18"
+      }
+    },
+    "e2niee/pandapower": {
+      "name": "e2nIEE/pandapower",
+      "stars": 1366,
+      "pushed": "2026-12-18",
+      "created": "2017-01-12",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v3.5.6",
+        "date": "2026-10-07"
+      }
+    },
+    "ekurtgl/fmcw-mimo-radar-simulation": {
+      "name": "ekurtgl/FMCW-MIMO-Radar-Simulation",
+      "stars": 368,
+      "pushed": "2026-02-06",
+      "created": "2022-08-18",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "MATLAB",
+      "release": {
+        "tag": "DOI",
+        "date": "2025-08-10"
+      }
+    },
+    "engindearing-projects/omnitak-android": {
+      "name": "engindearing-projects/OmniTAK-Android",
+      "stars": 25,
+      "pushed": "2026-12-23",
+      "created": "2026-04-25",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Kotlin",
+      "release": {
+        "tag": "v0.49.2",
+        "date": "2026-12-10"
+      }
+    },
+    "engindearing-projects/omnitak-ios": {
+      "name": "engindearing-projects/OmniTAK-iOS",
+      "stars": 14,
+      "pushed": "2026-12-28",
+      "created": "2026-04-25",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Swift",
+      "release": {
+        "tag": "v2.41.0",
+        "date": "2026-09-09"
+      }
+    },
+    "esa/nanosat-mo-framework": {
+      "name": "esa/nanosat-mo-framework",
+      "stars": 130,
+      "pushed": "2026-12-31",
+      "created": "2018-03-26",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Java",
+      "release": {
+        "tag": "release-6.0",
+        "date": "2026-12-20"
+      }
+    },
+    "espressif/esp-drone": {
+      "name": "espressif/esp-drone",
+      "stars": 2754,
+      "pushed": "2026-10-26",
+      "created": "2020-06-22",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": null
+    },
+    "espressif/esp-idf": {
+      "name": "espressif/esp-idf",
+      "stars": 19898,
+      "pushed": "2026-12-30",
+      "created": "2016-08-17",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C",
+      "release": {
+        "tag": "v6.1.1",
+        "date": "2026-11-16"
+      }
+    },
+    "espressif/esptool": {
+      "name": "espressif/esptool",
+      "stars": 6621,
+      "pushed": "2026-12-28",
+      "created": "2014-09-06",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v5.7.0",
+        "date": "2026-11-24"
+      }
+    },
+    "ethz-asl/terrain-navigation": {
+      "name": "ethz-asl/terrain-navigation",
+      "stars": 188,
+      "pushed": "2025-07-01",
+      "created": "2023-08-11",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "ethz-asl/terrain-navigation2": {
+      "name": "ethz-asl/terrain-navigation2",
+      "stars": 59,
+      "pushed": "2026-10-02",
+      "created": "2025-03-11",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "ethz-asl/tmplanner": {
+      "name": "ethz-asl/tmplanner",
+      "stars": 60,
+      "pushed": "2020-07-01",
+      "created": "2017-11-01",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": null
+    },
+    "expresslrs/expresslrs": {
+      "name": "ExpressLRS/ExpressLRS",
+      "stars": 5652,
+      "pushed": "2026-12-27",
+      "created": "2018-10-01",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "4.1.0",
+        "date": "2026-07-17"
+      }
+    },
+    "expresslrs/expresslrs-hardware": {
+      "name": "ExpressLRS/ExpressLRS-Hardware",
+      "stars": 441,
+      "pushed": "2025-10-11",
+      "created": "2021-05-19",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "f5oeo/tezuka_fw": {
+      "name": "F5OEO/tezuka_fw",
+      "stars": 541,
+      "pushed": "2026-12-31",
+      "created": "2024-09-20",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v0.3.24",
+        "date": "2026-10-17"
+      }
+    },
+    "fast-aircraft-design/fast-oad": {
+      "name": "fast-aircraft-design/FAST-OAD",
+      "stars": 101,
+      "pushed": "2026-12-23",
+      "created": "2019-05-14",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.11.0",
+        "date": "2026-10-29"
+      }
+    },
+    "fcsonline/droneroute": {
+      "name": "fcsonline/droneroute",
+      "stars": 88,
+      "pushed": "2026-12-31",
+      "created": "2026-04-06",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v0.7.3",
+        "date": "2026-12-30"
+      }
+    },
+    "fennhelloworld/drone-scanner": {
+      "name": "fennhelloworld/drone-scanner",
+      "stars": 30,
+      "pushed": "2022-09-12",
+      "created": "2022-09-13",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Dart",
+      "release": null
+    },
+    "fieldroboticslab/multivessel_simulation": {
+      "name": "FieldRoboticsLab/MultiVessel_Simulation",
+      "stars": 21,
+      "pushed": "2025-08-11",
+      "created": "2023-04-09",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "fields2cover/fields2cover": {
+      "name": "Fields2Cover/Fields2Cover",
+      "stars": 955,
+      "pushed": "2026-12-11",
+      "created": "2022-06-08",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v2.1.0",
+        "date": "2026-09-03"
+      }
+    },
+    "forefireapi/forefire": {
+      "name": "forefireAPI/forefire",
+      "stars": 117,
+      "pushed": "2026-12-03",
+      "created": "2014-02-27",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.6.0",
+        "date": "2026-10-28"
+      }
+    },
+    "foundationvision/bytetrack": {
+      "name": "FoundationVision/ByteTrack",
+      "stars": 6888,
+      "pushed": "2024-06-19",
+      "created": "2021-08-27",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "freecad/freecad": {
+      "name": "FreeCAD/FreeCAD",
+      "stars": 37208,
+      "pushed": "2026-12-31",
+      "created": "2012-09-09",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-2.1",
+      "language": "C++",
+      "release": {
+        "tag": "26.3",
+        "date": "2026-12-03"
+      }
+    },
+    "freetakteam/freetakhub": {
+      "name": "FreeTAKTeam/FreeTAKHub",
+      "stars": 26,
+      "pushed": "2023-05-08",
+      "created": "2021-04-21",
+      "archived": false,
+      "fork": false,
+      "license": "EPL-2.0",
+      "language": null,
+      "release": {
+        "tag": "v0.2.5",
+        "date": "2021-05-12"
+      }
+    },
+    "freetakteam/freetakserver": {
+      "name": "FreeTAKTeam/FreeTakServer",
+      "stars": 971,
+      "pushed": "2026-12-26",
+      "created": "2020-02-05",
+      "archived": false,
+      "fork": false,
+      "license": "EPL-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v2.2.1",
+        "date": "2024-05-10"
+      }
+    },
+    "freetakteam/freetakuas": {
+      "name": "FreeTAKTeam/FreeTAKUAS",
+      "stars": 131,
+      "pushed": "2022-11-06",
+      "created": "2021-06-14",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Java",
+      "release": {
+        "tag": "1.4.14",
+        "date": "2022-04-20"
+      }
+    },
+    "freetakteam/opentakpicklist": {
+      "name": "FreeTAKTeam/openTAKpickList",
+      "stars": 308,
+      "pushed": "2026-12-30",
+      "created": "2021-02-16",
+      "archived": false,
+      "fork": false,
+      "license": "EPL-2.0",
+      "language": null,
+      "release": null
+    },
+    "gazebosim/gz-sim": {
+      "name": "gazebosim/gz-sim",
+      "stars": 1655,
+      "pushed": "2026-12-31",
+      "created": "2020-04-15",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "gz-sim10_10.0.0",
+        "date": "2025-10-14"
+      }
+    },
+    "gem/oq-engine": {
+      "name": "gem/oq-engine",
+      "stars": 477,
+      "pushed": "2026-12-31",
+      "created": "2010-06-28",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v3.26.2",
+        "date": "2026-07-23"
+      }
+    },
+    "gisma/uavrmp": {
+      "name": "gisma/uavRmp",
+      "stars": 29,
+      "pushed": "2026-12-28",
+      "created": "2017-06-30",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "HTML",
+      "release": null
+    },
+    "gist-ailab/drone-colosseum": {
+      "name": "gist-ailab/drone-colosseum",
+      "stars": 4,
+      "pushed": "2025-08-25",
+      "created": "2025-08-24",
+      "archived": false,
+      "fork": true,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
+    "gliax/tourniquet": {
+      "name": "GliaX/tourniquet",
+      "stars": 187,
+      "pushed": "2026-11-25",
+      "created": "2017-02-27",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": null,
+      "release": null
+    },
+    "gnss-sdr/gnss-sdr": {
+      "name": "gnss-sdr/gnss-sdr",
+      "stars": 2364,
+      "pushed": "2026-12-28",
+      "created": "2014-04-13",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v0.0.22",
+        "date": "2026-10-04"
+      }
+    },
+    "gnuradio/gnuradio": {
+      "name": "gnuradio/gnuradio",
+      "stars": 6443,
+      "pushed": "2026-12-31",
+      "created": "2011-12-21",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v3.10.12.0",
+        "date": "2025-02-20"
+      }
+    },
+    "google-research/skai": {
+      "name": "google-research/skai",
+      "stars": 168,
+      "pushed": "2026-12-29",
+      "created": "2022-06-01",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v0.4",
+        "date": "2025-05-30"
+      }
+    },
+    "gprmax/gprmax": {
+      "name": "gprMax/gprMax",
+      "stars": 927,
+      "pushed": "2026-12-31",
+      "created": "2015-09-30",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v.4.0.2",
+        "date": "2026-11-24"
+      }
+    },
+    "gqrx-sdr/gqrx": {
+      "name": "gqrx-sdr/gqrx",
+      "stars": 3744,
+      "pushed": "2026-11-23",
+      "created": "2010-10-28",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.17.7",
+        "date": "2025-05-27"
+      }
+    },
+    "grcdev/ardusim": {
+      "name": "GRCDEV/ArduSim",
+      "stars": 17,
+      "pushed": "2022-11-28",
+      "created": "2021-03-12",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Java",
+      "release": null
+    },
+    "gridlab-d/gridlab-d": {
+      "name": "gridlab-d/gridlab-d",
+      "stars": 225,
+      "pushed": "2026-12-29",
+      "created": "2016-08-29",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "v5.3.0",
+        "date": "2025-01-07"
+      }
+    },
+    "helsing-ai/buffrs": {
+      "name": "helsing-ai/buffrs",
+      "stars": 385,
+      "pushed": "2026-12-16",
+      "created": "2023-06-13",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Rust",
+      "release": {
+        "tag": "v0.13.3",
+        "date": "2026-06-03"
+      }
+    },
+    "helsing-ai/dson": {
+      "name": "helsing-ai/dson",
+      "stars": 200,
+      "pushed": "2026-04-02",
+      "created": "2025-07-09",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Rust",
+      "release": null
+    },
+    "henryhuyu/diffphysdrone": {
+      "name": "HenryHuYu/DiffPhysDrone",
+      "stars": 679,
+      "pushed": "2025-06-25",
+      "created": "2025-04-17",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Cuda",
+      "release": {
+        "tag": "v1.0",
+        "date": "2025-04-20"
+      }
+    },
+    "hku-mars/dyn_small_obs_avoidance": {
+      "name": "hku-mars/dyn_small_obs_avoidance",
+      "stars": 231,
+      "pushed": "2024-07-23",
+      "created": "2021-02-24",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "hku-mars/fast-livo2": {
+      "name": "hku-mars/FAST-LIVO2",
+      "stars": 5018,
+      "pushed": "2026-03-08",
+      "created": "2024-04-22",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "hku-mars/fast_lio": {
+      "name": "hku-mars/FAST_LIO",
+      "stars": 5537,
+      "pushed": "2026-10-25",
+      "created": "2020-10-12",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "hku-mars/point-lio": {
+      "name": "hku-mars/Point-LIO",
+      "stars": 1415,
+      "pushed": "2026-06-13",
+      "created": "2022-12-08",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
+    "hku-mars/swarm-lio2": {
+      "name": "hku-mars/Swarm-LIO2",
+      "stars": 480,
+      "pushed": "2026-01-13",
+      "created": "2024-03-25",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "hku-mars/voxel-slam": {
+      "name": "hku-mars/Voxel-SLAM",
+      "stars": 719,
+      "pushed": "2025-04-07",
+      "created": "2024-06-03",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "hkust-aerial-robotics/d2slam": {
+      "name": "HKUST-Aerial-Robotics/D2SLAM",
+      "stars": 485,
+      "pushed": "2024-12-13",
+      "created": "2023-03-11",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "hkust-aerial-robotics/vins-fusion": {
+      "name": "HKUST-Aerial-Robotics/VINS-Fusion",
+      "stars": 4822,
+      "pushed": "2024-05-23",
+      "created": "2019-01-10",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "hmakelin/gisnav": {
+      "name": "hmakelin/gisnav",
+      "stars": 93,
+      "pushed": "2024-08-18",
+      "created": "2022-08-01",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v0.68.1",
+        "date": "2024-08-13"
+      }
+    },
+    "homerreid/scuff-em": {
+      "name": "HomerReid/scuff-em",
+      "stars": 173,
+      "pushed": "2020-06-16",
+      "created": "2014-10-08",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C",
+      "release": null
+    },
+    "horizon-eda/horizon": {
+      "name": "horizon-eda/horizon",
+      "stars": 1343,
+      "pushed": "2026-11-17",
+      "created": "2017-01-29",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v2.7.2",
+        "date": "2025-12-05"
+      }
+    },
+    "hotosm/fair": {
+      "name": "hotosm/fAIr",
+      "stars": 164,
+      "pushed": "2026-12-31",
+      "created": "2022-06-03",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v3.10.1",
+        "date": "2026-12-31"
+      }
+    },
+    "hotosm/openaerialmap": {
+      "name": "hotosm/openaerialmap",
+      "stars": 312,
+      "pushed": "2026-12-28",
+      "created": "2014-06-26",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "husky/husky": {
+      "name": "husky/husky",
+      "stars": 511,
+      "pushed": "2025-10-01",
+      "created": "2015-03-23",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "CMake",
+      "release": null
+    },
+    "hwangbo94/anti-uav410": {
+      "name": "HwangBo94/Anti-UAV410",
+      "stars": 205,
+      "pushed": "2025-07-11",
+      "created": "2023-10-17",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "iamaisim/projectairsim": {
+      "name": "iamaisim/ProjectAirSim",
+      "stars": 995,
+      "pushed": "2026-12-31",
+      "created": "2025-05-13",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2026-09-24"
+      }
+    },
+    "imrclab/crazyswarm2": {
+      "name": "IMRCLab/crazyswarm2",
+      "stars": 277,
+      "pushed": "2026-12-11",
+      "created": "2021-11-04",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "inavflight/inav": {
+      "name": "iNavFlight/inav",
+      "stars": 4392,
+      "pushed": "2026-12-31",
+      "created": "2015-03-13",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "9.1.0",
+        "date": "2026-07-09"
+      }
+    },
+    "interuss/dss": {
+      "name": "interuss/dss",
+      "stars": 160,
+      "pushed": "2026-12-31",
+      "created": "2018-07-27",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Go",
+      "release": {
+        "tag": "interuss/dss/v0.26.0",
+        "date": "2026-12-26"
+      }
+    },
+    "interuss/monitoring": {
+      "name": "interuss/monitoring",
+      "stars": 33,
+      "pushed": "2026-12-31",
+      "created": "2022-12-28",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "interuss/monitoring/v0.41.1",
+        "date": "2026-12-22"
+      }
+    },
+    "iqtlabs/rfclassification": {
+      "name": "IQTLabs/RFClassification",
+      "stars": 48,
+      "pushed": "2022-09-29",
+      "created": "2022-06-27",
+      "archived": true,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Jupyter Notebook",
+      "release": {
+        "tag": "v0.1.0",
+        "date": "2022-07-29"
+      }
+    },
+    "ircvlab/depth-anything-for-jetson-orin": {
+      "name": "IRCVLab/Depth-Anything-for-Jetson-Orin",
+      "stars": 72,
+      "pushed": "2025-11-10",
+      "created": "2024-04-04",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "isec-ahu/uav-express": {
+      "name": "ISEC-AHU/UAV-EXPRESS",
+      "stars": 14,
+      "pushed": "2022-12-16",
+      "created": "2020-05-29",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "ivctool/ivct_framework": {
+      "name": "IVCTool/IVCT_Framework",
+      "stars": 20,
+      "pushed": "2025-08-07",
+      "created": "2015-03-19",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Java",
+      "release": {
+        "tag": "v4.1.0",
+        "date": "2024-02-21"
+      }
+    },
+    "jacopopan/aerial-autonomy-stack": {
+      "name": "JacopoPan/aerial-autonomy-stack",
+      "stars": 686,
+      "pushed": "2026-12-29",
+      "created": "2025-06-20",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v4.0.0",
+        "date": "2026-12-28"
+      }
+    },
+    "janesmae/awesome-drones": {
+      "name": "janesmae/awesome-drones",
+      "stars": 721,
+      "pushed": "2026-09-01",
+      "created": "2018-02-09",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "language": null,
+      "release": null
+    },
+    "jittor/jdet": {
+      "name": "Jittor/JDet",
+      "stars": 212,
+      "pushed": "2025-03-02",
+      "created": "2021-08-04",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "jonasctrl/monocular-slam-drone": {
+      "name": "jonasctrl/monocular-slam-drone",
+      "stars": 40,
+      "pushed": "2025-05-28",
+      "created": "2024-10-11",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2025-05-27"
+      }
+    },
+    "jonasmc83/usrp_software_defined_radar": {
+      "name": "jonasmc83/USRP_Software_defined_radar",
+      "stars": 68,
+      "pushed": "2023-08-11",
+      "created": "2018-08-30",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "jp4327/ulvio": {
+      "name": "jp4327/ulvio",
+      "stars": 38,
+      "pushed": "2024-10-23",
+      "created": "2024-10-10",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "junzis/pymodes": {
+      "name": "junzis/pyModeS",
+      "stars": 677,
+      "pushed": "2026-12-07",
+      "created": "2015-03-17",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v3.7.0",
+        "date": "2026-11-11"
+      }
+    },
+    "kabartsjc/boomslang-c2-sim": {
+      "name": "kabartsjc/boomslang-c2-sim",
+      "stars": 19,
+      "pushed": "2023-02-28",
+      "created": "2021-11-01",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Java",
+      "release": null
+    },
+    "kbhujbal/sudarshanchakra-acoustic_uav_threat_detection_cnn": {
+      "name": "kbhujbal/SudarshanChakra-acoustic_uav_threat_detection_CNN",
+      "stars": 50,
+      "pushed": "2025-11-24",
+      "created": "2025-11-24",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": null
+    },
+    "koide3/glim": {
+      "name": "koide3/glim",
+      "stars": 2006,
+      "pushed": "2026-10-08",
+      "created": "2021-11-19",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "koide3/hdl_graph_slam": {
+      "name": "koide3/hdl_graph_slam",
+      "stars": 2356,
+      "pushed": "2024-07-16",
+      "created": "2018-01-01",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-2-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "kostadinovshalon/uavdetectiontrackingbenchmark": {
+      "name": "KostadinovShalon/UAVDetectionTrackingBenchmark",
+      "stars": 148,
+      "pushed": "2026-08-17",
+      "created": "2021-03-05",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "kousheekc/nmpc_px4_ros2": {
+      "name": "kousheekc/nmpc_px4_ros2",
+      "stars": 137,
+      "pushed": "2025-02-13",
+      "created": "2025-01-05",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C",
+      "release": null
+    },
+    "krakenrf/krakensdr_doa": {
+      "name": "krakenrf/krakensdr_doa",
+      "stars": 328,
+      "pushed": "2025-12-13",
+      "created": "2021-01-31",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "V1.8.0",
+        "date": "2024-03-01"
+      }
+    },
+    "l-belluomini/otn": {
+      "name": "L-Belluomini/OTN",
+      "stars": 37,
+      "pushed": "2026-07-20",
+      "created": "2022-01-29",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Java",
+      "release": {
+        "tag": "1.8",
+        "date": "2023-10-29"
+      }
+    },
+    "laas/fire-rs-saop": {
+      "name": "laas/fire-rs-saop",
+      "stars": 20,
+      "pushed": "2021-07-09",
+      "created": "2017-10-04",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-2-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "lans1ng/ossod": {
+      "name": "Lans1ng/OSSOD",
+      "stars": 34,
+      "pushed": "2025-12-12",
+      "created": "2024-04-05",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "lartpang/zoomnext": {
+      "name": "lartpang/ZoomNeXt",
+      "stars": 411,
+      "pushed": "2026-12-02",
+      "created": "2023-10-30",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "laxnpander/openrealm": {
+      "name": "laxnpander/OpenREALM",
+      "stars": 564,
+      "pushed": "2023-12-27",
+      "created": "2018-05-06",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-2.1",
+      "language": "C++",
+      "release": null
+    },
+    "leadsgroup/rcaide_leads": {
+      "name": "leadsgroup/RCAIDE_LEADS",
+      "stars": 40,
+      "pushed": "2026-12-29",
+      "created": "2023-09-27",
+      "archived": false,
+      "fork": true,
+      "license": "AGPL-3.0",
+      "language": "HTML",
+      "release": null
+    },
+    "learnsyslab/gym-pybullet-drones": {
+      "name": "learnsyslab/gym-pybullet-drones",
+      "stars": 2294,
+      "pushed": "2026-12-31",
+      "created": "2020-08-10",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2021-03-09"
+      }
+    },
+    "librepcb/librepcb": {
+      "name": "LibrePCB/LibrePCB",
+      "stars": 3123,
+      "pushed": "2026-12-31",
+      "created": "2015-06-19",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "2.1.1",
+        "date": "2026-06-12"
+      }
+    },
+    "likyoo/open-cd": {
+      "name": "likyoo/open-cd",
+      "stars": 920,
+      "pushed": "2026-12-18",
+      "created": "2022-07-30",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2024-02-10"
+      }
+    },
+    "linorobot/linorobot": {
+      "name": "linorobot/linorobot",
+      "stars": 1119,
+      "pushed": "2023-05-10",
+      "created": "2016-02-28",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-2-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v1.4.0",
+        "date": "2018-11-06"
+      }
+    },
+    "linorobot/linorobot2": {
+      "name": "linorobot/linorobot2",
+      "stars": 1135,
+      "pushed": "2026-12-31",
+      "created": "2021-08-03",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "liquid-ai/plankton": {
+      "name": "Liquid-ai/Plankton",
+      "stars": 174,
+      "pushed": "2024-01-16",
+      "created": "2020-04-05",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "lis-epfl/multi_agent_pkgs": {
+      "name": "lis-epfl/multi_agent_pkgs",
+      "stars": 142,
+      "pushed": "2025-05-26",
+      "created": "2023-09-09",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "ljbotero/opendrone": {
+      "name": "ljbotero/OpenDrone",
+      "stars": 26,
+      "pushed": "2016-03-06",
+      "created": "2016-02-24",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "loramesher/loramesher": {
+      "name": "LoRaMesher/LoRaMesher",
+      "stars": 324,
+      "pushed": "2026-12-28",
+      "created": "2021-04-25",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v2.0.0",
+        "date": "2026-12-10"
+      }
+    },
+    "lttm/flyawarev2": {
+      "name": "LTTM/FlyAwareV2",
+      "stars": 22,
+      "pushed": "2026-01-16",
+      "created": "2025-08-12",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "lttm/syndrone": {
+      "name": "LTTM/Syndrone",
+      "stars": 46,
+      "pushed": "2025-10-15",
+      "created": "2023-08-05",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "luigifcruz/software-radar": {
+      "name": "luigifcruz/software-radar",
+      "stars": 78,
+      "pushed": "2018-11-26",
+      "created": "2018-11-14",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "luxonis/depthai": {
+      "name": "luxonis/depthai",
+      "stars": 1070,
+      "pushed": "2026-12-08",
+      "created": "2019-10-28",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": {
+        "tag": "v3.6.1",
+        "date": "2024-07-17"
+      }
+    },
+    "manudelu/ws_uspace_control_room": {
+      "name": "manudelu/ws_uspace_control_room",
+      "stars": 5,
+      "pushed": "2025-11-12",
+      "created": "2025-08-18",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "mapillary/opensfm": {
+      "name": "mapillary/OpenSfM",
+      "stars": 3837,
+      "pushed": "2026-12-08",
+      "created": "2014-11-12",
+      "archived": true,
+      "fork": false,
+      "license": "BSD-2-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "v0.5.1",
+        "date": "2020-08-11"
+      }
+    },
+    "mariomlz99/mineinsight": {
+      "name": "mariomlz99/MineInsight",
+      "stars": 27,
+      "pushed": "2026-12-21",
+      "created": "2025-02-26",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": null,
+      "release": {
+        "tag": "v2",
+        "date": "2026-02-20"
+      }
+    },
+    "markqvist/reticulum": {
+      "name": "markqvist/Reticulum",
+      "stars": 7986,
+      "pushed": "2026-12-02",
+      "created": "2018-04-04",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "1.6.2",
+        "date": "2026-12-02"
+      }
+    },
+    "markqvist/rnode_firmware": {
+      "name": "markqvist/RNode_Firmware",
+      "stars": 764,
+      "pushed": "2026-09-27",
+      "created": "2018-04-05",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "1.86",
+        "date": "2026-04-24"
+      }
+    },
+    "marnonel6/ros2_offboard_drone_control": {
+      "name": "Marnonel6/ROS2_offboard_drone_control",
+      "stars": 76,
+      "pushed": "2023-12-08",
+      "created": "2023-04-08",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "matthias84/awesome-flying-fpv": {
+      "name": "Matthias84/awesome-flying-fpv",
+      "stars": 745,
+      "pushed": "2026-03-06",
+      "created": "2022-08-31",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "language": null,
+      "release": null
+    },
+    "mavlink-router/mavlink-router": {
+      "name": "mavlink-router/mavlink-router",
+      "stars": 633,
+      "pushed": "2026-10-23",
+      "created": "2016-12-01",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v4",
+        "date": "2024-02-13"
+      }
+    },
+    "mavlink/mavlink": {
+      "name": "mavlink/mavlink",
+      "stars": 2506,
+      "pushed": "2026-12-30",
+      "created": "2011-08-12",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": null
+    },
+    "mavlink/mavros": {
+      "name": "mavlink/mavros",
+      "stars": 1274,
+      "pushed": "2026-12-31",
+      "created": "2013-12-14",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "2.18.0",
+        "date": "2026-12-12"
+      }
+    },
+    "mavlink/mavsdk": {
+      "name": "mavlink/MAVSDK",
+      "stars": 1006,
+      "pushed": "2026-12-30",
+      "created": "2017-06-19",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v4.8.0",
+        "date": "2026-12-30"
+      }
+    },
+    "mavlink/qgroundcontrol": {
+      "name": "mavlink/qgroundcontrol",
+      "stars": 5237,
+      "pushed": "2026-12-31",
+      "created": "2011-10-13",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v5.1.5",
+        "date": "2026-10-01"
+      }
+    },
+    "mbrossar/ai-imu-dr": {
+      "name": "mbrossar/ai-imu-dr",
+      "stars": 1015,
+      "pushed": "2025-01-08",
+      "created": "2019-04-01",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "merbanan/rtl_433": {
+      "name": "merbanan/rtl_433",
+      "stars": 8064,
+      "pushed": "2026-12-31",
+      "created": "2013-01-19",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C",
+      "release": {
+        "tag": "25.12",
+        "date": "2025-12-12"
+      }
+    },
+    "meshcore-dev/meshcore": {
+      "name": "meshcore-dev/MeshCore",
+      "stars": 4383,
+      "pushed": "2026-12-30",
+      "created": "2025-01-19",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "companion-v1.19.0",
+        "date": "2026-12-03"
+      }
+    },
+    "meshtastic/atak-plugin": {
+      "name": "meshtastic/ATAK-Plugin",
+      "stars": 551,
+      "pushed": "2026-06-04",
+      "created": "2023-08-09",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "1.1.42",
+        "date": "2026-03-31"
+      }
+    },
+    "meshtastic/firmware": {
+      "name": "meshtastic/firmware",
+      "stars": 8809,
+      "pushed": "2026-12-31",
+      "created": "2020-02-01",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.7.26.54e0d8d",
+        "date": "2026-06-24"
+      }
+    },
+    "meshtastic/meshtastic-android": {
+      "name": "meshtastic/Meshtastic-Android",
+      "stars": 2022,
+      "pushed": "2026-12-31",
+      "created": "2020-01-20",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Kotlin",
+      "release": {
+        "tag": "v2.8.6",
+        "date": "2026-12-25"
+      }
+    },
+    "meshtastic/meshtastic-apple": {
+      "name": "meshtastic/Meshtastic-Apple",
+      "stars": 1022,
+      "pushed": "2026-12-30",
+      "created": "2021-08-20",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Swift",
+      "release": {
+        "tag": "v2.7.31",
+        "date": "2026-12-24"
+      }
+    },
+    "mgrone/stream1090": {
+      "name": "mgrone/stream1090",
+      "stars": 68,
+      "pushed": "2026-12-20",
+      "created": "2025-08-12",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "miccunifi/suland-dataset": {
+      "name": "miccunifi/SULAND-Dataset",
+      "stars": 9,
+      "pushed": "2023-12-12",
+      "created": "2023-12-11",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": null
+    },
+    "microsoft/airsim": {
+      "name": "microsoft/AirSim",
+      "stars": 18728,
+      "pushed": "2026-09-15",
+      "created": "2017-02-14",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "v1.8.1-windows",
+        "date": "2022-07-18"
+      }
+    },
+    "microsoft/building-damage-assessment": {
+      "name": "microsoft/building-damage-assessment",
+      "stars": 165,
+      "pushed": "2026-08-11",
+      "created": "2024-09-30",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "mikes96/autonomous_landing_uav": {
+      "name": "MikeS96/autonomous_landing_uav",
+      "stars": 219,
+      "pushed": "2023-08-07",
+      "created": "2019-11-23",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "2.1",
+        "date": "2021-08-21"
+      }
+    },
+    "missioncommand/mil-sym-ts": {
+      "name": "missioncommand/mil-sym-ts",
+      "stars": 35,
+      "pushed": "2026-12-16",
+      "created": "2025-03-25",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v2.11.3",
+        "date": "2026-12-14"
+      }
+    },
+    "mit-han-lab/bevfusion": {
+      "name": "mit-han-lab/bevfusion",
+      "stars": 3234,
+      "pushed": "2024-07-31",
+      "created": "2022-05-28",
+      "archived": true,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "mit-ll-trusted-autonomy/pyquaticus": {
+      "name": "mit-ll-trusted-autonomy/pyquaticus",
+      "stars": 37,
+      "pushed": "2026-06-19",
+      "created": "2023-07-25",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": null
+    },
+    "mit-spark/kimera-vio": {
+      "name": "MIT-SPARK/Kimera-VIO",
+      "stars": 1947,
+      "pushed": "2026-08-06",
+      "created": "2019-09-17",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-2-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v5.0",
+        "date": "2019-12-28"
+      }
+    },
+    "mitre-public/open-aria": {
+      "name": "mitre-public/open-aria",
+      "stars": 44,
+      "pushed": "2025-06-09",
+      "created": "2024-01-09",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Java",
+      "release": {
+        "tag": "0.5.0",
+        "date": "2025-06-09"
+      }
+    },
+    "mitrefireline/simfire": {
+      "name": "mitrefireline/simfire",
+      "stars": 57,
+      "pushed": "2024-11-19",
+      "created": "2022-11-16",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "2.0.1",
+        "date": "2024-07-10"
+      }
+    },
+    "molaorg/mola": {
+      "name": "MOLAorg/mola",
+      "stars": 1103,
+      "pushed": "2026-12-30",
+      "created": "2018-11-05",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "3.9.0",
+        "date": "2026-12-29"
+      }
+    },
+    "moos-ivp/moos-ivp": {
+      "name": "moos-ivp/moos-ivp",
+      "stars": 105,
+      "pushed": "2026-12-29",
+      "created": "2024-08-05",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "v26.11.0",
+        "date": "2026-12-15"
+      }
+    },
+    "mugheessarwarawan/uett4k-anti-uav": {
+      "name": "mugheessarwarawan/UETT4K-Anti-UAV",
+      "stars": 13,
+      "pushed": "2026-04-11",
+      "created": "2025-01-20",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": null,
+      "release": null
+    },
+    "mzahana/px4_fast_planner": {
+      "name": "mzahana/px4_fast_planner",
+      "stars": 255,
+      "pushed": "2021-05-17",
+      "created": "2020-06-21",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Shell",
+      "release": null
+    },
+    "mzahana/smart_track": {
+      "name": "mzahana/smart_track",
+      "stars": 51,
+      "pushed": "2025-02-17",
+      "created": "2024-10-13",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "namurproject/sarenv": {
+      "name": "namurproject/SAREnv",
+      "stars": 33,
+      "pushed": "2026-03-30",
+      "created": "2025-04-03",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v1.0",
+        "date": "2025-07-11"
+      }
+    },
+    "nanocomp/meep": {
+      "name": "NanoComp/meep",
+      "stars": 1906,
+      "pushed": "2026-12-31",
+      "created": "2014-03-28",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v1.37.0",
+        "date": "2026-12-28"
+      }
+    },
+    "nasa-jpl/m2020-urdf-models": {
+      "name": "nasa-jpl/m2020-urdf-models",
+      "stars": 122,
+      "pushed": "2023-06-07",
+      "created": "2022-06-09",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "nasa-jpl/open-source-rover": {
+      "name": "nasa-jpl/open-source-rover",
+      "stars": 9889,
+      "pushed": "2026-12-09",
+      "created": "2018-06-29",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "HTML",
+      "release": {
+        "tag": "v4.0.0",
+        "date": "2023-09-14"
+      }
+    },
+    "nasa/baseball-avoidance-multirotor-bam": {
+      "name": "nasa/Baseball-Avoidance-Multirotor-BAM",
+      "stars": 6,
+      "pushed": "2026-01-21",
+      "created": "2026-01-12",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
+    "nasa/openmct": {
+      "name": "nasa/openmct",
+      "stars": 13267,
+      "pushed": "2026-12-29",
+      "created": "2015-06-02",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v4.3.1",
+        "date": "2026-08-31"
+      }
+    },
+    "nasaworldwind/worldwindjava": {
+      "name": "NASAWorldWind/WorldWindJava",
+      "stars": 797,
+      "pushed": "2026-10-31",
+      "created": "2015-10-27",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Java",
+      "release": {
+        "tag": "v2.2.1",
+        "date": "2022-06-07"
+      }
+    },
+    "nawfalmotii79/plfm_radar": {
+      "name": "NawfalMotii79/PLFM_RADAR",
+      "stars": 27779,
+      "pushed": "2026-12-09",
+      "created": "2026-03-08",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "PLSQL",
+      "release": {
+        "tag": "v2.0.2-p0-audit",
+        "date": "2026-04-20"
+      }
+    },
+    "neonpangolin/geospatial-intelligence-library": {
+      "name": "neonpangolin/geospatial-intelligence-library",
+      "stars": 199,
+      "pushed": "2022-01-23",
+      "created": "2022-01-17",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "HTML",
+      "release": null
+    },
+    "nervsystems/cotlib": {
+      "name": "NERVsystems/cotlib",
+      "stars": 13,
+      "pushed": "2026-10-05",
+      "created": "2025-01-30",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Go",
+      "release": null
+    },
+    "ngageoint/geopackage-js": {
+      "name": "ngageoint/geopackage-js",
+      "stars": 335,
+      "pushed": "2026-10-07",
+      "created": "2015-12-18",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "TypeScript",
+      "release": {
+        "tag": "4.2.10",
+        "date": "2026-10-07"
+      }
+    },
+    "ngageoint/geoq": {
+      "name": "ngageoint/geoq",
+      "stars": 801,
+      "pushed": "2022-12-08",
+      "created": "2014-04-04",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "JavaScript",
+      "release": null
+    },
+    "ngageoint/hootenanny": {
+      "name": "ngageoint/hootenanny",
+      "stars": 399,
+      "pushed": "2026-12-28",
+      "created": "2015-06-13",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v0.2.87",
+        "date": "2025-10-03"
+      }
+    },
+    "ngageoint/mage-server": {
+      "name": "ngageoint/mage-server",
+      "stars": 102,
+      "pushed": "2026-12-31",
+      "created": "2015-09-11",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "6.7.3",
+        "date": "2026-12-10"
+      }
+    },
+    "ngageoint/matlab_sar": {
+      "name": "ngageoint/MATLAB_SAR",
+      "stars": 258,
+      "pushed": "2024-11-22",
+      "created": "2018-03-22",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "MATLAB",
+      "release": null
+    },
+    "ngageoint/sarpy": {
+      "name": "ngageoint/sarpy",
+      "stars": 339,
+      "pushed": "2026-12-16",
+      "created": "2018-03-22",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v2.1.2",
+        "date": "2026-12-16"
+      }
+    },
+    "nickkarpowicz/lightwaveexplorer": {
+      "name": "NickKarpowicz/LightwaveExplorer",
+      "stars": 115,
+      "pushed": "2026-12-30",
+      "created": "2022-03-07",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v2026.2.7",
+        "date": "2026-11-20"
+      }
+    },
+    "nickrehm/drehmflight": {
+      "name": "nickrehm/dRehmFlight",
+      "stars": 1492,
+      "pushed": "2025-01-20",
+      "created": "2020-01-26",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "nku-hlt/unichange": {
+      "name": "NKU-HLT/UniChange",
+      "stars": 41,
+      "pushed": "2026-10-20",
+      "created": "2025-11-03",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "noahcao/oc_sort": {
+      "name": "noahcao/OC_SORT",
+      "stars": 1173,
+      "pushed": "2026-04-21",
+      "created": "2022-03-22",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "ntu-aris/mmaud": {
+      "name": "ntu-aris/MMAUD",
+      "stars": 307,
+      "pushed": "2026-10-27",
+      "created": "2023-09-10",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "SCSS",
+      "release": null
+    },
+    "nvidia-ai-iot/deepstream_python_apps": {
+      "name": "NVIDIA-AI-IOT/deepstream_python_apps",
+      "stars": 1908,
+      "pushed": "2026-04-01",
+      "created": "2019-10-29",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Jupyter Notebook",
+      "release": {
+        "tag": "v1.2.2",
+        "date": "2025-09-15"
+      }
+    },
+    "nvidia-ai-iot/jetson-multicamera-pipelines": {
+      "name": "NVIDIA-AI-IOT/jetson-multicamera-pipelines",
+      "stars": 193,
+      "pushed": "2023-06-13",
+      "created": "2021-10-29",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "nvidia-ai-iot/nanoowl": {
+      "name": "NVIDIA-AI-IOT/nanoowl",
+      "stars": 536,
+      "pushed": "2025-02-06",
+      "created": "2023-09-12",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "nvidia-ai-iot/nanosam": {
+      "name": "NVIDIA-AI-IOT/nanosam",
+      "stars": 937,
+      "pushed": "2023-11-20",
+      "created": "2023-09-07",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "offroad-robotics/otter_ros": {
+      "name": "offroad-robotics/otter_ros",
+      "stars": 48,
+      "pushed": "2024-05-08",
+      "created": "2024-02-24",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "offworldlabs/retina-node": {
+      "name": "offworldlabs/retina-node",
+      "stars": 2,
+      "pushed": "2026-12-29",
+      "created": "2025-12-17",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v0.4.9.0",
+        "date": "2026-11-29"
+      }
+    },
+    "olliw42/storm32bgc": {
+      "name": "olliw42/storm32bgc",
+      "stars": 786,
+      "pushed": "2025-11-30",
+      "created": "2013-12-02",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "v2.xx",
+        "date": "2023-11-14"
+      }
+    },
+    "open-airlab/unav-sim": {
+      "name": "open-airlab/UNav-Sim",
+      "stars": 342,
+      "pushed": "2025-05-02",
+      "created": "2023-02-22",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
+    "open-mmlab/mmdetection": {
+      "name": "open-mmlab/mmdetection",
+      "stars": 33078,
+      "pushed": "2024-08-21",
+      "created": "2018-08-22",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v3.3.0",
+        "date": "2024-01-05"
+      }
+    },
+    "open-mmlab/mmdetection3d": {
+      "name": "open-mmlab/mmdetection3d",
+      "stars": 6596,
+      "pushed": "2024-07-10",
+      "created": "2020-07-08",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.4.0",
+        "date": "2024-01-08"
+      }
+    },
+    "open-mmlab/mmrotate": {
+      "name": "open-mmlab/mmrotate",
+      "stars": 2184,
+      "pushed": "2024-09-28",
+      "created": "2022-02-17",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v0.3.4",
+        "date": "2023-02-01"
+      }
+    },
+    "open-mmlab/openpcdet": {
+      "name": "open-mmlab/OpenPCDet",
+      "stars": 5798,
+      "pushed": "2025-10-08",
+      "created": "2020-03-14",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "open-sdr/openwifi": {
+      "name": "open-sdr/openwifi",
+      "stars": 4964,
+      "pushed": "2026-11-16",
+      "created": "2019-11-08",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v1.5.0",
+        "date": "2025-08-06"
+      }
+    },
+    "open5gs/open5gs": {
+      "name": "open5gs/open5gs",
+      "stars": 2864,
+      "pushed": "2026-12-31",
+      "created": "2017-02-01",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v2.8.0",
+        "date": "2026-06-20"
+      }
+    },
+    "openairinterface/openairinterface5g": {
+      "name": "openairinterface/openairinterface5g",
+      "stars": 243,
+      "pushed": "2026-12-25",
+      "created": "2023-09-28",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C",
+      "release": null
+    },
+    "opencourant/opencourant": {
+      "name": "OpenCourant/OpenCourant",
+      "stars": 506,
+      "pushed": "2026-12-29",
+      "created": "2026-10-02",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Fortran",
+      "release": {
+        "tag": "latest-20261011",
+        "date": "2026-10-11"
+      }
+    },
+    "opencpn/opencpn": {
+      "name": "OpenCPN/OpenCPN",
+      "stars": 1544,
+      "pushed": "2026-12-30",
+      "created": "2010-02-02",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C",
+      "release": {
+        "tag": "Release_5.14.2",
+        "date": "2026-09-28"
+      }
+    },
+    "opendroneid/opendroneid-core-c": {
+      "name": "opendroneid/opendroneid-core-c",
+      "stars": 408,
+      "pushed": "2026-11-28",
+      "created": "2019-05-14",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C",
+      "release": {
+        "tag": "v2.0",
+        "date": "2022-04-06"
+      }
+    },
+    "opendroneid/receiver-android": {
+      "name": "opendroneid/receiver-android",
+      "stars": 408,
+      "pushed": "2026-11-26",
+      "created": "2020-01-07",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Java",
+      "release": {
+        "tag": "v3.7.0",
+        "date": "2026-07-24"
+      }
+    },
+    "opendroneid/specs": {
+      "name": "opendroneid/specs",
+      "stars": 45,
+      "pushed": "2020-03-12",
+      "created": "2018-05-31",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "opendroneid/transmitter-linux": {
+      "name": "opendroneid/transmitter-linux",
+      "stars": 71,
+      "pushed": "2023-08-23",
+      "created": "2021-10-15",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C",
+      "release": {
+        "tag": "v1.0",
+        "date": "2021-10-15"
+      }
+    },
+    "opendroneid/wireshark-dissector": {
+      "name": "opendroneid/wireshark-dissector",
+      "stars": 116,
+      "pushed": "2026-06-12",
+      "created": "2021-05-12",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Lua",
+      "release": null
+    },
+    "opendronemap/nodeodm": {
+      "name": "OpenDroneMap/NodeODM",
+      "stars": 313,
+      "pushed": "2026-09-24",
+      "created": "2016-07-28",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v3.6.2",
+        "date": "2026-09-24"
+      }
+    },
+    "opendronemap/odm": {
+      "name": "OpenDroneMap/ODM",
+      "stars": 6748,
+      "pushed": "2026-12-16",
+      "created": "2014-09-25",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v3.6.2",
+        "date": "2026-08-12"
+      }
+    },
+    "opengeoone/qgis_drone_flight_planner": {
+      "name": "OpenGeoOne/qgis_drone_flight_planner",
+      "stars": 23,
+      "pushed": "2026-08-03",
+      "created": "2024-11-08",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "opengeos/segment-geospatial": {
+      "name": "opengeos/segment-geospatial",
+      "stars": 4260,
+      "pushed": "2026-12-27",
+      "created": "2023-04-19",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v1.7.0",
+        "date": "2026-12-26"
+      }
+    },
+    "openglobus/openglobus": {
+      "name": "openglobus/openglobus",
+      "stars": 969,
+      "pushed": "2026-12-31",
+      "created": "2013-08-16",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v1.0.0-rc.59",
+        "date": "2026-12-25"
+      }
+    },
+    "openhd/openhd": {
+      "name": "OpenHD/OpenHD",
+      "stars": 2770,
+      "pushed": "2026-12-30",
+      "created": "2018-12-09",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.6.0",
+        "date": "2024-05-24"
+      }
+    },
+    "openhd/qopenhd": {
+      "name": "OpenHD/QOpenHD",
+      "stars": 295,
+      "pushed": "2026-12-30",
+      "created": "2019-10-02",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "v2.6.0",
+        "date": "2024-06-20"
+      }
+    },
+    "openhd/wifibroadcast": {
+      "name": "OpenHD/wifibroadcast",
+      "stars": 37,
+      "pushed": "2026-12-21",
+      "created": "2022-07-09",
+      "archived": false,
+      "fork": true,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.5.0-beta3",
+        "date": "2023-08-13"
+      }
+    },
+    "openinframap/openinframap": {
+      "name": "openinframap/openinframap",
+      "stars": 820,
+      "pushed": "2026-12-17",
+      "created": "2016-10-16",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "TypeScript",
+      "release": null
+    },
+    "openipc/aviateur": {
+      "name": "OpenIPC/aviateur",
+      "stars": 75,
+      "pushed": "2026-12-27",
+      "created": "2025-01-09",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v0.4.7",
+        "date": "2026-12-27"
+      }
+    },
+    "openipc/firmware": {
+      "name": "OpenIPC/firmware",
+      "stars": 2447,
+      "pushed": "2026-12-31",
+      "created": "2021-04-13",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "nightly",
+        "date": "2026-05-20"
+      }
+    },
+    "openipc/waybeam": {
+      "name": "OpenIPC/waybeam",
+      "stars": 42,
+      "pushed": "2026-12-19",
+      "created": "2026-03-15",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "latest",
+        "date": "2026-03-15"
+      }
+    },
+    "openipc/wfb-ng-openwrt": {
+      "name": "OpenIPC/wfb-ng-openwrt",
+      "stars": 38,
+      "pushed": "2024-11-15",
+      "created": "2024-08-14",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Shell",
+      "release": {
+        "tag": "v20240818",
+        "date": "2024-09-01"
+      }
+    },
+    "openlmis/openlmis-ref-distro": {
+      "name": "OpenLMIS/openlmis-ref-distro",
+      "stars": 75,
+      "pushed": "2026-12-21",
+      "created": "2017-02-17",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "PLpgSQL",
+      "release": {
+        "tag": "v3.20.2",
+        "date": "2026-10-16"
+      }
+    },
+    "openmdao/aviary": {
+      "name": "OpenMDAO/Aviary",
+      "stars": 308,
+      "pushed": "2026-12-29",
+      "created": "2023-12-20",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "v1.0.2",
+        "date": "2026-08-11"
+      }
+    },
+    "openmdao/openmdao": {
+      "name": "OpenMDAO/OpenMDAO",
+      "stars": 847,
+      "pushed": "2026-12-16",
+      "created": "2016-08-25",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "3.46.0",
+        "date": "2026-12-16"
+      }
+    },
+    "openmodelica/openmodelica": {
+      "name": "OpenModelica/OpenModelica",
+      "stars": 1543,
+      "pushed": "2026-12-31",
+      "created": "2015-05-03",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Modelica",
+      "release": {
+        "tag": "v1.28.0",
+        "date": "2026-12-24"
+      }
+    },
+    "openmvg/openmvg": {
+      "name": "openMVG/openMVG",
+      "stars": 6637,
+      "pushed": "2026-12-31",
+      "created": "2013-02-08",
+      "archived": false,
+      "fork": false,
+      "license": "MPL-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.1",
+        "date": "2023-12-28"
+      }
+    },
+    "openpnp/openpnp": {
+      "name": "openpnp/openpnp",
+      "stars": 2323,
+      "pushed": "2026-12-20",
+      "created": "2013-01-25",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Java",
+      "release": {
+        "tag": "2.6",
+        "date": "2026-03-01"
+      }
+    },
+    "openracer/openracer": {
+      "name": "OpenRacer/OpenRacer",
+      "stars": 125,
+      "pushed": "2026-03-14",
+      "created": "2021-07-24",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": null,
+      "release": null
+    },
+    "openscad/openscad": {
+      "name": "openscad/openscad",
+      "stars": 11089,
+      "pushed": "2026-12-31",
+      "created": "2010-11-03",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "openscad-2021.01",
+        "date": "2021-02-07"
+      }
+    },
+    "openspace/openspace": {
+      "name": "OpenSpace/OpenSpace",
+      "stars": 1367,
+      "pushed": "2026-12-29",
+      "created": "2015-07-01",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "releases/v0.22.1",
+        "date": "2026-11-05"
+      }
+    },
+    "openutm/flight-blender": {
+      "name": "openutm/flight-blender",
+      "stars": 17,
+      "pushed": "2026-12-31",
+      "created": "2024-06-17",
+      "archived": false,
+      "fork": true,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "openvsp/openvsp": {
+      "name": "OpenVSP/OpenVSP",
+      "stars": 926,
+      "pushed": "2026-12-31",
+      "created": "2012-01-14",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C",
+      "release": null
+    },
+    "openvtx/openvtx": {
+      "name": "OpenVTx/OpenVTx",
+      "stars": 507,
+      "pushed": "2024-04-04",
+      "created": "2020-04-04",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v0.2.0",
+        "date": "2022-10-25"
+      }
+    },
+    "openwateranalytics/epanet": {
+      "name": "OpenWaterAnalytics/EPANET",
+      "stars": 443,
+      "pushed": "2026-12-31",
+      "created": "2014-09-18",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "v2.3.5",
+        "date": "2026-02-20"
+      }
+    },
+    "opticspy/lightpipes": {
+      "name": "opticspy/lightpipes",
+      "stars": 329,
+      "pushed": "2026-12-20",
+      "created": "2017-01-26",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "v2.1.3",
+        "date": "2019-10-30"
+      }
+    },
+    "ornlslicer/ornlslicer": {
+      "name": "ORNLSlicer/ORNLSlicer",
+      "stars": 108,
+      "pushed": "2026-12-21",
+      "created": "2023-04-10",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.3.0",
+        "date": "2026-11-20"
+      }
+    },
+    "oscimp/gnss-sdr-1pps": {
+      "name": "oscimp/gnss-sdr-1pps",
+      "stars": 45,
+      "pushed": "2025-05-09",
+      "created": "2021-03-01",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Roff",
+      "release": null
+    },
+    "osrf/vrx": {
+      "name": "osrf/vrx",
+      "stars": 783,
+      "pushed": "2026-08-02",
+      "created": "2020-05-04",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v3.1.0",
+        "date": "2025-11-26"
+      }
+    },
+    "ouradar/simradar": {
+      "name": "ouradar/SimRadar",
+      "stars": 31,
+      "pushed": "2020-07-16",
+      "created": "2018-10-16",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": null
+    },
+    "panitsasi/jamshield-dataset": {
+      "name": "panitsasi/JamShield-Dataset",
+      "stars": 11,
+      "pushed": "2024-10-23",
+      "created": "2024-10-15",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "paparazzi/paparazzi": {
+      "name": "paparazzi/paparazzi",
+      "stars": 1732,
+      "pushed": "2026-12-31",
+      "created": "2010-11-10",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C",
+      "release": {
+        "tag": "v7.0.0_stable",
+        "date": "2026-07-12"
+      }
+    },
+    "parsakhaledi/px4_sim_ros2": {
+      "name": "ParsaKhaledi/px4_sim_ros2",
+      "stars": 29,
+      "pushed": "2026-11-20",
+      "created": "2024-03-16",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jinja",
+      "release": {
+        "tag": "V3.0",
+        "date": "2026-06-30"
+      }
+    },
+    "patrykcieslak/stonefish": {
+      "name": "patrykcieslak/stonefish",
+      "stars": 356,
+      "pushed": "2026-11-26",
+      "created": "2019-05-10",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v1.6",
+        "date": "2026-11-20"
+      }
+    },
+    "pdal/pdal": {
+      "name": "PDAL/PDAL",
+      "stars": 1466,
+      "pushed": "2026-12-30",
+      "created": "2011-08-19",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "2.10.2",
+        "date": "2026-06-12"
+      }
+    },
+    "pdal/wrench": {
+      "name": "PDAL/wrench",
+      "stars": 92,
+      "pushed": "2026-07-01",
+      "created": "2023-01-11",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v1.5.1",
+        "date": "2026-07-01"
+      }
+    },
+    "pegasussimulator/pegasussimulator": {
+      "name": "PegasusSimulator/PegasusSimulator",
+      "stars": 939,
+      "pushed": "2026-08-07",
+      "created": "2023-02-27",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "v5.1.0",
+        "date": "2025-10-26"
+      }
+    },
+    "peterdsharpe/aerosandbox": {
+      "name": "peterdsharpe/AeroSandbox",
+      "stars": 1443,
+      "pushed": "2026-12-31",
+      "created": "2019-05-15",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v4.6.2",
+        "date": "2026-12-29"
+      }
+    },
+    "peterdsharpe/neuralfoil": {
+      "name": "peterdsharpe/NeuralFoil",
+      "stars": 529,
+      "pushed": "2026-12-29",
+      "created": "2023-07-02",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v0.4.10",
+        "date": "2026-12-29"
+      }
+    },
+    "pixhawk/hardware": {
+      "name": "pixhawk/Hardware",
+      "stars": 1429,
+      "pushed": "2022-08-25",
+      "created": "2012-08-04",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Shell",
+      "release": null
+    },
+    "pixhawk/pixhawk-standards": {
+      "name": "pixhawk/Pixhawk-Standards",
+      "stars": 835,
+      "pushed": "2026-03-17",
+      "created": "2020-04-14",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "platformio/platformio-core": {
+      "name": "platformio/platformio-core",
+      "stars": 9753,
+      "pushed": "2026-12-29",
+      "created": "2014-05-09",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v6.2.0",
+        "date": "2026-09-05"
+      }
+    },
+    "plotjuggler/plotjuggler": {
+      "name": "PlotJuggler/PlotJuggler",
+      "stars": 6430,
+      "pushed": "2026-12-30",
+      "created": "2016-03-01",
+      "archived": false,
+      "fork": false,
+      "license": "MPL-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "4.2.3",
+        "date": "2026-12-21"
+      }
+    },
+    "poliastro/poliastro": {
+      "name": "poliastro/poliastro",
+      "stars": 1017,
+      "pushed": "2023-10-14",
+      "created": "2013-07-04",
+      "archived": true,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v0.17.0",
+        "date": "2022-07-11"
+      }
+    },
+    "potree/potree": {
+      "name": "potree/potree",
+      "stars": 5718,
+      "pushed": "2026-11-20",
+      "created": "2012-08-04",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "JavaScript",
+      "release": {
+        "tag": "1.8.2",
+        "date": "2023-12-12"
+      }
+    },
+    "presenseradar/openradar": {
+      "name": "PreSenseRadar/OpenRadar",
+      "stars": 971,
+      "pushed": "2024-04-30",
+      "created": "2019-09-20",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "prs-eth/ukraine-damage-mapping-tool": {
+      "name": "prs-eth/ukraine-damage-mapping-tool",
+      "stars": 51,
+      "pushed": "2025-03-26",
+      "created": "2024-11-14",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Jupyter Notebook",
+      "release": null
+    },
+    "prusa3d/prusaslicer": {
+      "name": "prusa3d/PrusaSlicer",
+      "stars": 9621,
+      "pushed": "2026-12-16",
+      "created": "2016-03-01",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "version_2.9.8",
+        "date": "2026-12-10"
+      }
+    },
+    "pulp-platform/pulp-dronet": {
+      "name": "pulp-platform/pulp-dronet",
+      "stars": 636,
+      "pushed": "2025-07-03",
+      "created": "2019-04-09",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C",
+      "release": {
+        "tag": "pulp-dronet-v3",
+        "date": "2025-03-10"
+      }
+    },
+    "px4/flight_review": {
+      "name": "PX4/flight_review",
+      "stars": 283,
+      "pushed": "2026-12-15",
+      "created": "2016-10-25",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "JavaScript",
+      "release": null
+    },
+    "px4/px4-autopilot": {
+      "name": "PX4/PX4-Autopilot",
+      "stars": 13377,
+      "pushed": "2026-12-31",
+      "created": "2012-08-04",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v1.18.0",
+        "date": "2026-11-24"
+      }
+    },
+    "px4/px4-gazebo-models": {
+      "name": "PX4/PX4-gazebo-models",
+      "stars": 120,
+      "pushed": "2026-12-25",
+      "created": "2022-09-03",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": null
+    },
+    "px4/pyulog": {
+      "name": "PX4/pyulog",
+      "stars": 173,
+      "pushed": "2026-12-07",
+      "created": "2016-07-05",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "v1.4.0",
+        "date": "2026-11-26"
+      }
+    },
+    "px4/ulog_cpp": {
+      "name": "PX4/ulog_cpp",
+      "stars": 27,
+      "pushed": "2026-11-26",
+      "created": "2023-08-02",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v1.1.0",
+        "date": "2026-11-26"
+      }
+    },
+    "pypsa/pypsa": {
+      "name": "PyPSA/PyPSA",
+      "stars": 2308,
+      "pushed": "2026-12-26",
+      "created": "2016-01-11",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v1.4.0",
+        "date": "2026-10-09"
+      }
+    },
+    "pyronear/pyro-engine": {
+      "name": "pyronear/pyro-engine",
+      "stars": 22,
+      "pushed": "2026-12-28",
+      "created": "2020-09-03",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.1.5",
+        "date": "2026-12-23"
+      }
+    },
+    "pyronear/pyro-vision": {
+      "name": "pyronear/pyro-vision",
+      "stars": 65,
+      "pushed": "2024-04-12",
+      "created": "2019-09-08",
+      "archived": true,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v0.2.0",
+        "date": "2022-07-20"
+      }
+    },
+    "qgis/qgis": {
+      "name": "qgis/QGIS",
+      "stars": 15075,
+      "pushed": "2026-12-31",
+      "created": "2011-05-02",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "final-3_44_17",
+        "date": "2026-12-18"
+      }
+    },
+    "qingwei-wang/dacod": {
+      "name": "qingwei-wang/DaCOD",
+      "stars": 19,
+      "pushed": "2024-10-18",
+      "created": "2023-06-05",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "qqqlab/madflight": {
+      "name": "qqqlab/madflight",
+      "stars": 537,
+      "pushed": "2026-11-19",
+      "created": "2021-11-12",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "v2.4.3",
+        "date": "2026-11-09"
+      }
+    },
+    "radarcode/awesome-sar": {
+      "name": "RadarCODE/awesome-sar",
+      "stars": 1216,
+      "pushed": "2025-07-22",
+      "created": "2016-06-03",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": null,
+      "release": null
+    },
+    "radarsimx/radarsimpy": {
+      "name": "radarsimx/radarsimpy",
+      "stars": 601,
+      "pushed": "2026-12-28",
+      "created": "2020-07-27",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "rahulsarchive/fos_uav": {
+      "name": "rahulsarchive/FOS_UAV",
+      "stars": 65,
+      "pushed": "2021-07-22",
+      "created": "2018-06-20",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "rak-r/openpodcar2": {
+      "name": "Rak-r/OpenPodcar2",
+      "stars": 8,
+      "pushed": "2026-11-16",
+      "created": "2023-04-17",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "resgrid/core": {
+      "name": "Resgrid/Core",
+      "stars": 241,
+      "pushed": "2026-12-30",
+      "created": "2018-12-15",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C#",
+      "release": {
+        "tag": "4.1155.0",
+        "date": "2026-12-30"
+      }
+    },
+    "rickstaa/awesome-adsb": {
+      "name": "rickstaa/awesome-adsb",
+      "stars": 409,
+      "pushed": "2026-11-01",
+      "created": "2023-02-27",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "language": "HTML",
+      "release": {
+        "tag": "v1.2.0",
+        "date": "2026-02-25"
+      }
+    },
+    "rmargar/pymavlog": {
+      "name": "rmargar/pymavlog",
+      "stars": 11,
+      "pushed": "2025-12-12",
+      "created": "2023-04-06",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v0.4.3",
+        "date": "2024-09-26"
+      }
+    },
+    "robin-shaun/xtdrone": {
+      "name": "robin-shaun/XTDrone",
+      "stars": 1760,
+      "pushed": "2026-10-14",
+      "created": "2020-03-20",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "roboflow/trackers": {
+      "name": "roboflow/trackers",
+      "stars": 4045,
+      "pushed": "2026-12-31",
+      "created": "2025-04-14",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "2.7.2",
+        "date": "2026-12-29"
+      }
+    },
+    "robotics-star-lab/racer": {
+      "name": "Robotics-STAR-Lab/RACER",
+      "stars": 825,
+      "pushed": "2024-11-19",
+      "created": "2023-02-24",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": null
+    },
+    "robotics-upo/marsupial_simulator_ros2": {
+      "name": "robotics-upo/marsupial_simulator_ros2",
+      "stars": 46,
+      "pushed": "2026-07-24",
+      "created": "2024-09-11",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "robustini/exploravtol": {
+      "name": "robustini/eXploraVTOL",
+      "stars": 184,
+      "pushed": "2026-06-07",
+      "created": "2022-10-25",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": null,
+      "release": {
+        "tag": "eXplora1.0.0",
+        "date": "2022-10-25"
+      }
+    },
+    "romanlut/hx-esp32-cam-fpv": {
+      "name": "RomanLut/hx-esp32-cam-fpv",
+      "stars": 269,
+      "pushed": "2026-12-30",
+      "created": "2023-08-12",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "language": "C",
+      "release": {
+        "tag": "v0.6.5",
+        "date": "2026-08-18"
+      }
+    },
+    "rongfu-dsb/rs2-sam2": {
+      "name": "rongfu-dsb/RS2-SAM2",
+      "stars": 31,
+      "pushed": "2026-02-22",
+      "created": "2025-11-12",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "ros-navigation/navigation2": {
+      "name": "ros-navigation/navigation2",
+      "stars": 5281,
+      "pushed": "2026-12-31",
+      "created": "2018-05-29",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "1.5.4",
+        "date": "2026-12-12"
+      }
+    },
+    "ros2swarm/ros2swarm": {
+      "name": "ROS2swarm/ROS2swarm",
+      "stars": 121,
+      "pushed": "2026-08-03",
+      "created": "2022-08-16",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": null
+    },
+    "rosflight/rosflight_firmware": {
+      "name": "rosflight/rosflight_firmware",
+      "stars": 158,
+      "pushed": "2026-08-27",
+      "created": "2016-05-07",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C",
+      "release": {
+        "tag": "v2.0.1",
+        "date": "2026-03-11"
+      }
+    },
+    "rosflight/rosflight_ros_pkgs": {
+      "name": "rosflight/rosflight_ros_pkgs",
+      "stars": 99,
+      "pushed": "2026-10-02",
+      "created": "2017-05-15",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "v2.0.1",
+        "date": "2026-03-17"
+      }
+    },
+    "roverrobotics/roverrobotics_ros2": {
+      "name": "RoverRobotics/roverrobotics_ros2",
+      "stars": 88,
+      "pushed": "2026-12-08",
+      "created": "2023-06-14",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": null
+    },
+    "rpng/mins": {
+      "name": "rpng/MINS",
+      "stars": 843,
+      "pushed": "2026-11-25",
+      "created": "2023-08-03",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "rpng/open_vins": {
+      "name": "rpng/open_vins",
+      "stars": 3250,
+      "pushed": "2025-11-30",
+      "created": "2019-01-17",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.7",
+        "date": "2023-06-20"
+      }
+    },
+    "rsadsb/adsb_deku": {
+      "name": "rsadsb/adsb_deku",
+      "stars": 736,
+      "pushed": "2026-01-04",
+      "created": "2021-01-20",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Rust",
+      "release": {
+        "tag": "v2025.05.03",
+        "date": "2025-05-03"
+      }
+    },
+    "rsadsb/dump1090_rs": {
+      "name": "rsadsb/dump1090_rs",
+      "stars": 152,
+      "pushed": "2025-11-25",
+      "created": "2021-09-20",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "Rust",
+      "release": {
+        "tag": "v0.8.1",
+        "date": "2024-09-04"
+      }
+    },
+    "rseal/gnuradar": {
+      "name": "rseal/GnuRadar",
+      "stars": 39,
+      "pushed": "2018-09-30",
+      "created": "2010-06-14",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Verilog",
+      "release": null
+    },
+    "rubyfpv/rubyfpv": {
+      "name": "RubyFPV/RubyFPV",
+      "stars": 327,
+      "pushed": "2026-02-23",
+      "created": "2023-01-26",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "11.8",
+        "date": "2026-02-23"
+      }
+    },
+    "saburhb/flynetsim": {
+      "name": "saburhb/FlyNetSim",
+      "stars": 64,
+      "pushed": "2021-12-15",
+      "created": "2019-04-28",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "safecast/bgeigiezen": {
+      "name": "Safecast/bGeigieZen",
+      "stars": 26,
+      "pushed": "2026-12-21",
+      "created": "2018-12-01",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "HTML",
+      "release": null
+    },
+    "sanpen/veragrid": {
+      "name": "SanPen/VeraGrid",
+      "stars": 666,
+      "pushed": "2026-12-18",
+      "created": "2016-01-13",
+      "archived": false,
+      "fork": false,
+      "license": "MPL-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v7.0.2",
+        "date": "2026-12-14"
+      }
+    },
+    "sashgorokhov/mavlog2csv": {
+      "name": "sashgorokhov/mavlog2csv",
+      "stars": 5,
+      "pushed": "2026-02-24",
+      "created": "2023-09-19",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "latest",
+        "date": "2026-02-24"
+      }
+    },
+    "satdump/satdump": {
+      "name": "SatDump/SatDump",
+      "stars": 2672,
+      "pushed": "2026-11-03",
+      "created": "2021-02-14",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "1.2.2",
+        "date": "2024-11-29"
+      }
+    },
+    "satellogic/orbit-predictor": {
+      "name": "satellogic/orbit-predictor",
+      "stars": 151,
+      "pushed": "2025-06-16",
+      "created": "2017-11-10",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v1.15.1",
+        "date": "2025-05-22"
+      }
+    },
+    "seeed-studio/modelassistant": {
+      "name": "Seeed-Studio/ModelAssistant",
+      "stars": 448,
+      "pushed": "2026-09-04",
+      "created": "2022-10-18",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": {
+        "tag": "2.0.0rc3",
+        "date": "2023-08-21"
+      }
+    },
+    "seeed-studio/sensecraft-ai": {
+      "name": "Seeed-Studio/SenseCraft-AI",
+      "stars": 65,
+      "pushed": "2025-01-08",
+      "created": "2023-09-11",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Shell",
+      "release": null
+    },
+    "seunghyeokleeme/xbd_road_damage_assessment": {
+      "name": "seunghyeokleeme/xBD_road_damage_assessment",
+      "stars": 21,
+      "pushed": "2025-07-09",
+      "created": "2025-04-03",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "shupx/uavros": {
+      "name": "shupx/UAVros",
+      "stars": 18,
+      "pushed": "2024-03-14",
+      "created": "2021-03-26",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "sigmf/sigmf": {
+      "name": "sigmf/SigMF",
+      "stars": 479,
+      "pushed": "2026-01-13",
+      "created": "2017-02-01",
+      "archived": false,
+      "fork": false,
+      "license": "CC-BY-SA-4.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.2.6",
+        "date": "2025-12-21"
+      }
+    },
+    "sizinglab/fast-uav": {
+      "name": "SizingLab/FAST-UAV",
+      "stars": 52,
+      "pushed": "2026-12-31",
+      "created": "2021-01-22",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jupyter Notebook",
+      "release": {
+        "tag": "v0.2.0-beta",
+        "date": "2026-06-23"
+      }
+    },
+    "skyfielders/python-skyfield": {
+      "name": "skyfielders/python-skyfield",
+      "stars": 1836,
+      "pushed": "2026-09-29",
+      "created": "2013-01-30",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "slic3r/slic3r": {
+      "name": "slic3r/Slic3r",
+      "stars": 3686,
+      "pushed": "2024-06-18",
+      "created": "2011-09-01",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "1.3.0",
+        "date": "2018-05-10"
+      }
+    },
+    "smittix/intercept": {
+      "name": "smittix/intercept",
+      "stars": 2535,
+      "pushed": "2026-12-29",
+      "created": "2025-12-19",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v2.33.89",
+        "date": "2026-11-12"
+      }
+    },
+    "snape/rvo2": {
+      "name": "snape/RVO2",
+      "stars": 999,
+      "pushed": "2026-12-31",
+      "created": "2013-06-25",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "v2.0.2",
+        "date": "2016-05-11"
+      }
+    },
+    "snkas/hypatia": {
+      "name": "snkas/hypatia",
+      "stars": 545,
+      "pushed": "2024-05-15",
+      "created": "2020-08-29",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
+    "snstac/adsbcot": {
+      "name": "snstac/adsbcot",
+      "stars": 2,
+      "pushed": "2026-12-09",
+      "created": "2020-10-16",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v9.2.2",
+        "date": "2026-09-05"
+      }
+    },
+    "snstac/aircot": {
+      "name": "snstac/aircot",
+      "stars": 15,
+      "pushed": "2026-12-30",
+      "created": "2021-05-19",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v4.0.2",
+        "date": "2026-01-11"
+      }
+    },
+    "snstac/aryaos": {
+      "name": "snstac/aryaos",
+      "stars": 96,
+      "pushed": "2026-12-30",
+      "created": "2023-06-10",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v2.4.3",
+        "date": "2026-09-22"
+      }
+    },
+    "snstac/pytak": {
+      "name": "snstac/pytak",
+      "stars": 261,
+      "pushed": "2026-12-30",
+      "created": "2020-10-26",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v7.6.1",
+        "date": "2026-08-23"
+      }
+    },
+    "snstac/takproto": {
+      "name": "snstac/takproto",
+      "stars": 31,
+      "pushed": "2026-12-30",
+      "created": "2022-08-25",
+      "archived": false,
+      "fork": true,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v3.0.1",
+        "date": "2024-08-30"
+      }
+    },
+    "spacenetlab/starperf_simulator": {
+      "name": "SpaceNetLab/StarPerf_Simulator",
+      "stars": 213,
+      "pushed": "2025-12-11",
+      "created": "2020-08-03",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "spacetelescope/poppy": {
+      "name": "spacetelescope/poppy",
+      "stars": 298,
+      "pushed": "2026-12-01",
+      "created": "2018-07-09",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Jupyter Notebook",
+      "release": {
+        "tag": "1.2.1",
+        "date": "2026-11-23"
+      }
+    },
+    "spatialillusions/milsymbol": {
+      "name": "spatialillusions/milsymbol",
+      "stars": 835,
+      "pushed": "2026-12-30",
+      "created": "2014-10-26",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v3.0.7",
+        "date": "2026-12-26"
+      }
+    },
+    "spencerfolk/rotorpy": {
+      "name": "spencerfolk/rotorpy",
+      "stars": 341,
+      "pushed": "2026-09-07",
+      "created": "2023-03-15",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v3.0.0",
+        "date": "2026-09-07"
+      }
+    },
+    "spsingh37/uav-sar-tracking": {
+      "name": "spsingh37/UAV-SaR-Tracking",
+      "stars": 11,
+      "pushed": "2024-07-06",
+      "created": "2024-06-16",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": null
+    },
+    "srsran/srsran_project": {
+      "name": "srsran/srsRAN_Project",
+      "stars": 1107,
+      "pushed": "2026-06-01",
+      "created": "2023-02-22",
+      "archived": true,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": {
+        "tag": "release_25_10",
+        "date": "2025-11-11"
+      }
+    },
+    "starlinguas/projectstarling": {
+      "name": "StarlingUAS/ProjectStarling",
+      "stars": 18,
+      "pushed": "2023-03-17",
+      "created": "2021-01-18",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Shell",
+      "release": {
+        "tag": "v0.1.4",
+        "date": "2022-06-21"
+      }
+    },
+    "stratux/stratux": {
+      "name": "stratux/stratux",
+      "stars": 339,
+      "pushed": "2026-10-29",
+      "created": "2019-05-04",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Go",
+      "release": {
+        "tag": "v2.0-pre4",
+        "date": "2025-02-27"
+      }
+    },
+    "suavecode/suave": {
+      "name": "suavecode/SUAVE",
+      "stars": 542,
+      "pushed": "2024-02-14",
+      "created": "2014-03-21",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-2.1",
+      "language": "ReScript",
+      "release": {
+        "tag": "2.5.2",
+        "date": "2022-03-17"
+      }
+    },
+    "svpcom/wfb-ng": {
+      "name": "svpcom/wfb-ng",
+      "stars": 1612,
+      "pushed": "2026-12-30",
+      "created": "2017-01-11",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "wfb-ng-26.11",
+        "date": "2026-11-16"
+      }
+    },
+    "syncpoint/odinv2": {
+      "name": "syncpoint/ODINv2",
+      "stars": 100,
+      "pushed": "2026-10-21",
+      "created": "2022-11-25",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v3.3.0",
+        "date": "2026-03-24"
+      }
+    },
+    "syntax-error-1337/radar": {
+      "name": "Syntax-Error-1337/radar",
+      "stars": 68,
+      "pushed": "2026-04-09",
+      "created": "2026-02-25",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "TypeScript",
+      "release": null
+    },
+    "szebedy/autonomous-drone": {
+      "name": "szebedy/autonomous-drone",
+      "stars": 196,
+      "pushed": "2019-07-02",
+      "created": "2018-07-16",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": null
+    },
+    "szpajder/dumpvdl2": {
+      "name": "szpajder/dumpvdl2",
+      "stars": 268,
+      "pushed": "2026-10-20",
+      "created": "2017-02-26",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "v2.7.0",
+        "date": "2026-08-01"
+      }
+    },
+    "tak-product-center/server": {
+      "name": "TAK-Product-Center/Server",
+      "stars": 725,
+      "pushed": "2026-04-03",
+      "created": "2022-06-27",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Java",
+      "release": {
+        "tag": "5.7-RELEASE-14",
+        "date": "2026-04-03"
+      }
+    },
+    "tartistbz/uav-insight-toolkit": {
+      "name": "Tartistbz/UAV-Insight-Toolkit",
+      "stars": 10,
+      "pushed": "2026-04-15",
+      "created": "2025-11-26",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "tbs-trappy/source_one": {
+      "name": "tbs-trappy/source_one",
+      "stars": 667,
+      "pushed": "2025-09-17",
+      "created": "2018-05-21",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": {
+        "tag": "v6",
+        "date": "2025-09-17"
+      }
+    },
+    "team-odsi/prithvi-eo-2.0": {
+      "name": "team-odsi/Prithvi-EO-2.0",
+      "stars": 355,
+      "pushed": "2025-02-13",
+      "created": "2024-11-22",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": null,
+      "release": null
+    },
+    "thliebig/openems": {
+      "name": "thliebig/openEMS",
+      "stars": 844,
+      "pushed": "2026-12-30",
+      "created": "2012-04-11",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v0.37.0",
+        "date": "2026-10-09"
+      }
+    },
+    "tiers/wildnav": {
+      "name": "TIERS/wildnav",
+      "stars": 290,
+      "pushed": "2025-06-12",
+      "created": "2022-09-28",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "wildnav_v1.0",
+        "date": "2022-10-18"
+      }
+    },
+    "tilak-io/tiplot": {
+      "name": "tilak-io/tiplot",
+      "stars": 65,
+      "pushed": "2026-03-25",
+      "created": "2022-11-02",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "JavaScript",
+      "release": {
+        "tag": "v1.2.5",
+        "date": "2024-03-18"
+      }
+    },
+    "tixiaoshan/lio-sam": {
+      "name": "TixiaoShan/LIO-SAM",
+      "stars": 5009,
+      "pushed": "2026-11-27",
+      "created": "2020-07-01",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": null
+    },
+    "tomojitakasu/rtklib": {
+      "name": "tomojitakasu/RTKLIB",
+      "stars": 3198,
+      "pushed": "2024-05-28",
+      "created": "2013-04-29",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C",
+      "release": {
+        "tag": "v2.4.3-b34",
+        "date": "2021-01-06"
+      }
+    },
+    "torchgeo/terratorch": {
+      "name": "torchgeo/terratorch",
+      "stars": 906,
+      "pushed": "2026-12-30",
+      "created": "2024-05-15",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v1.2.17",
+        "date": "2026-12-17"
+      }
+    },
+    "torchgeo/torchgeo": {
+      "name": "torchgeo/torchgeo",
+      "stars": 4286,
+      "pushed": "2026-12-31",
+      "created": "2021-05-21",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": {
+        "tag": "v0.10.1",
+        "date": "2026-09-29"
+      }
+    },
+    "trident-2025/trident": {
+      "name": "TRIDENT-2025/TRIDENT",
+      "stars": 23,
+      "pushed": "2025-05-15",
+      "created": "2025-04-09",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "tudelft-cns-atm/openap": {
+      "name": "TUDelft-CNS-ATM/openap",
+      "stars": 165,
+      "pushed": "2026-06-18",
+      "created": "2018-06-25",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "tudelft/event_orin_drone": {
+      "name": "tudelft/event_orin_drone",
+      "stars": 25,
+      "pushed": "2025-03-07",
+      "created": "2024-11-27",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": null
+    },
+    "uastech/standards": {
+      "name": "uastech/standards",
+      "stars": 15,
+      "pushed": "2023-12-15",
+      "created": "2019-09-30",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "ucas-vg/anti-uav": {
+      "name": "ucas-vg/Anti-UAV",
+      "stars": 157,
+      "pushed": "2022-03-09",
+      "created": "2020-12-16",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": null,
+      "release": null
+    },
+    "ultimaker/cura": {
+      "name": "Ultimaker/Cura",
+      "stars": 7120,
+      "pushed": "2026-12-27",
+      "created": "2014-06-16",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "5.14.1",
+        "date": "2026-12-08"
+      }
+    },
+    "ultimaker/curaengine": {
+      "name": "Ultimaker/CuraEngine",
+      "stars": 1862,
+      "pushed": "2026-12-17",
+      "created": "2013-03-04",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "2.7.0",
+        "date": "2017-08-30"
+      }
+    },
+    "ultralytics/ultralytics": {
+      "name": "ultralytics/ultralytics",
+      "stars": 64662,
+      "pushed": "2026-12-31",
+      "created": "2022-09-11",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v8.4.269",
+        "date": "2026-12-31"
+      }
+    },
+    "unmannedlab/rellis-3d": {
+      "name": "unmannedlab/RELLIS-3D",
+      "stars": 479,
+      "pushed": "2026-12-25",
+      "created": "2020-10-22",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Jupyter Notebook",
+      "release": {
+        "tag": "v1.1",
+        "date": "2021-03-05"
+      }
+    },
+    "usepa/wntr": {
+      "name": "USEPA/WNTR",
+      "stars": 488,
+      "pushed": "2026-12-23",
+      "created": "2016-07-13",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "1.5.0",
+        "date": "2026-07-01"
+      }
+    },
+    "usnavalresearchlaboratory/trackercomponentlibrary": {
+      "name": "USNavalResearchLaboratory/TrackerComponentLibrary",
+      "stars": 477,
+      "pushed": "2026-09-11",
+      "created": "2017-02-02",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "MATLAB",
+      "release": {
+        "tag": "v6.1.1",
+        "date": "2025-08-05"
+      }
+    },
+    "ustcl/dcnet": {
+      "name": "USTCL/DCNet",
+      "stars": 22,
+      "pushed": "2023-10-01",
+      "created": "2023-06-02",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "utmimplementationus/getstarted": {
+      "name": "utmimplementationus/getstarted",
+      "stars": 42,
+      "pushed": "2026-12-14",
+      "created": "2024-04-16",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "HTML",
+      "release": null
+    },
+    "uuvsimulator/uuv_simulator": {
+      "name": "uuvsimulator/uuv_simulator",
+      "stars": 892,
+      "pushed": "2023-08-08",
+      "created": "2016-07-13",
+      "archived": true,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": null
+    },
+    "uz-slamlab/orb_slam3": {
+      "name": "UZ-SLAMLab/ORB_SLAM3",
+      "stars": 9343,
+      "pushed": "2024-07-24",
+      "created": "2020-07-18",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": {
+        "tag": "v1.0-release",
+        "date": "2021-12-22"
+      }
+    },
+    "uzh-rpg/agilicious": {
+      "name": "uzh-rpg/agilicious",
+      "stars": 694,
+      "pushed": "2023-03-07",
+      "created": "2022-06-14",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "TeX",
+      "release": null
+    },
+    "uzh-rpg/uzh_fpv_open": {
+      "name": "uzh-rpg/uzh_fpv_open",
+      "stars": 63,
+      "pushed": "2020-11-13",
+      "created": "2020-05-04",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": null
+    },
+    "valentinomario/lidar-visual-inertial-slam": {
+      "name": "valentinomario/LiDAR-Visual-Inertial-SLAM",
+      "stars": 77,
+      "pushed": "2025-03-18",
+      "created": "2024-11-29",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "vectr-ucla/direct_lidar_inertial_odometry": {
+      "name": "vectr-ucla/direct_lidar_inertial_odometry",
+      "stars": 1089,
+      "pushed": "2026-04-03",
+      "created": "2023-06-09",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v1.1.1",
+        "date": "2023-06-27"
+      }
+    },
+    "visdrone/multi-drone-multi-object-detection-and-tracking": {
+      "name": "VisDrone/Multi-Drone-Multi-Object-Detection-and-Tracking",
+      "stars": 192,
+      "pushed": "2025-05-22",
+      "created": "2022-11-18",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "visdrone/visdrone-dataset": {
+      "name": "VisDrone/VisDrone-Dataset",
+      "stars": 2703,
+      "pushed": "2023-09-24",
+      "created": "2019-08-28",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "visionxiang/awesome-camouflaged-object-detection": {
+      "name": "visionxiang/awesome-camouflaged-object-detection",
+      "stars": 509,
+      "pushed": "2026-09-17",
+      "created": "2022-01-02",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": null,
+      "release": null
+    },
+    "wang-jh18-svm/griffin": {
+      "name": "wang-jh18-SVM/Griffin",
+      "stars": 132,
+      "pushed": "2025-08-26",
+      "created": "2025-03-01",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "wangdongdut/dut-anti-uav": {
+      "name": "wangdongdut/DUT-Anti-UAV",
+      "stars": 308,
+      "pushed": "2023-10-10",
+      "created": "2020-05-18",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": null,
+      "release": null
+    },
+    "wcrum/py-cot": {
+      "name": "wcrum/py-cot",
+      "stars": 34,
+      "pushed": "2025-11-13",
+      "created": "2024-02-24",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "3.0.1",
+        "date": "2025-04-29"
+      }
+    },
+    "wd-sir/uavdetr": {
+      "name": "wd-sir/UAVDETR",
+      "stars": 107,
+      "pushed": "2026-08-01",
+      "created": "2026-02-10",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": null
+    },
+    "webodm/webodm": {
+      "name": "WebODM/WebODM",
+      "stars": 4358,
+      "pushed": "2026-12-27",
+      "created": "2016-08-08",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v4.1.2",
+        "date": "2026-12-22"
+      }
+    },
+    "wiedehopf/readsb": {
+      "name": "wiedehopf/readsb",
+      "stars": 732,
+      "pushed": "2026-12-28",
+      "created": "2021-01-02",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C",
+      "release": null
+    },
+    "wiedehopf/tar1090": {
+      "name": "wiedehopf/tar1090",
+      "stars": 2010,
+      "pushed": "2026-12-30",
+      "created": "2019-04-22",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "JavaScript",
+      "release": null
+    },
+    "xmikos/qspectrumanalyzer": {
+      "name": "xmikos/qspectrumanalyzer",
+      "stars": 1472,
+      "pushed": "2024-04-03",
+      "created": "2015-03-02",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
+      "release": {
+        "tag": "v2.2.0",
+        "date": "2017-03-31"
+      }
+    },
+    "xumeng367/dronedetour": {
+      "name": "xumeng367/DroneDetour",
+      "stars": 517,
+      "pushed": "2026-03-17",
+      "created": "2025-10-14",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Java",
+      "release": null
+    },
+    "xwmaxwma/rschange": {
+      "name": "xwmaxwma/rschange",
+      "stars": 228,
+      "pushed": "2026-04-20",
+      "created": "2023-04-13",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "Python",
+      "release": {
+        "tag": "ckpt4",
+        "date": "2025-06-04"
+      }
+    },
+    "yamcs/yamcs": {
+      "name": "yamcs/yamcs",
+      "stars": 349,
+      "pushed": "2026-12-16",
+      "created": "2011-09-29",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "Java",
+      "release": {
+        "tag": "yamcs-5.14.3",
+        "date": "2026-12-16"
+      }
+    },
+    "zephyrproject-rtos/zephyr": {
+      "name": "zephyrproject-rtos/zephyr",
+      "stars": 17464,
+      "pushed": "2026-12-31",
+      "created": "2016-05-26",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C",
+      "release": {
+        "tag": "v4.5.1",
+        "date": "2026-12-17"
+      }
+    },
+    "zhaoj9014/anti-uav": {
+      "name": "ZhaoJ9014/Anti-UAV",
+      "stars": 919,
+      "pushed": "2025-05-07",
+      "created": "2020-02-12",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "Python",
+      "release": null
+    },
+    "zhefan-xu/cerlab-uav-autonomy": {
+      "name": "Zhefan-Xu/CERLAB-UAV-Autonomy",
+      "stars": 895,
+      "pushed": "2025-04-02",
+      "created": "2023-12-20",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": {
+        "tag": "v1.0",
+        "date": "2024-01-10"
+      }
+    },
+    "zhefan-xu/intent-mpc": {
+      "name": "Zhefan-Xu/Intent-MPC",
+      "stars": 384,
+      "pushed": "2025-10-20",
+      "created": "2025-03-16",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "zhefan-xu/navrl": {
+      "name": "Zhefan-Xu/NavRL",
+      "stars": 1701,
+      "pushed": "2025-07-03",
+      "created": "2025-02-12",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "zhefan-xu/onboard_detector": {
+      "name": "Zhefan-Xu/onboard_detector",
+      "stars": 391,
+      "pushed": "2025-04-02",
+      "created": "2023-11-14",
+      "archived": false,
+      "fork": false,
+      "license": "MIT",
+      "language": "C++",
+      "release": null
+    },
+    "zhefan-xu/trajectory_optimization": {
+      "name": "Zhefan-Xu/trajectory_optimization",
+      "stars": 39,
+      "pushed": "2022-02-17",
+      "created": "2021-06-19",
+      "archived": false,
+      "fork": false,
+      "license": null,
+      "language": "C++",
+      "release": null
+    },
+    "zju-fast-lab/ego-planner-swarm": {
+      "name": "ZJU-FAST-Lab/ego-planner-swarm",
+      "stars": 2314,
+      "pushed": "2025-03-08",
+      "created": "2020-10-14",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "zju-fast-lab/fact-coordinate-initialization": {
+      "name": "ZJU-FAST-Lab/FACT-Coordinate-Initialization",
+      "stars": 23,
+      "pushed": "2024-12-25",
+      "created": "2024-03-02",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    },
+    "zju-fast-lab/primitive-planner": {
+      "name": "ZJU-FAST-Lab/Primitive-Planner",
+      "stars": 217,
+      "pushed": "2026-08-26",
+      "created": "2022-09-16",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C++",
+      "release": null
+    }
+  },
+  "missing": []
+}

@@ -25,10 +25,10 @@ GITHUB_HOSTS = {"github.com", "www.github.com"}
 
 # Keep this list tiny and limited to redirects confirmed during README curation.
 KNOWN_GITHUB_REPO_ALIASES = {
-    ("webodm", "webodm"): ("opendronemap", "webodm"),
+    ("opendronemap", "webodm"): ("webodm", "webodm"),
 }
 KNOWN_GITHUB_REPO_DISPLAYS = {
-    ("opendronemap", "webodm"): ("OpenDroneMap", "WebODM"),
+    ("webodm", "webodm"): ("WebODM", "WebODM"),
 }
 
 

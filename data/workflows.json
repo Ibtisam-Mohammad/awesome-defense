@@ -1,0 +1,1350 @@
+{
+  "version": 1,
+  "evidenceTypes": {
+    "direct": {
+      "label": "Documented",
+      "description": "The cited source directly shows the capability, output, or handoff."
+    },
+    "cross-source": {
+      "label": "Format match",
+      "description": "One source shows the file going out, another shows the same file going in. Neither side claims to integrate with the other."
+    }
+  },
+  "evidenceClasses": {
+    "documentation": {
+      "label": "Documentation",
+      "description": "The maintainers document a capability, format, interface, or constraint."
+    },
+    "worked-example": {
+      "label": "Worked example",
+      "description": "The maintainers publish sample data, commands, or a run you can follow."
+    },
+    "usage-report": {
+      "label": "Reported in use",
+      "description": "A named organisation says publicly that it used the tool for real work, and says where."
+    }
+  },
+  "sourceTypes": {
+    "public-usage-report": {
+      "label": "Public usage report",
+      "description": "A named organisation describes its own use of a tool in a dated public account."
+    },
+    "official-documentation": {
+      "label": "Documentation",
+      "description": "Documentation or a README controlled by the project maintainer."
+    },
+    "official-worked-example": {
+      "label": "Worked example",
+      "description": "A maintainer-published tutorial or example with concrete inputs and outputs."
+    },
+    "official-sample-data": {
+      "label": "Sample data",
+      "description": "A maintainer-published sample or test-data index suitable for reproducing part of a workflow."
+    }
+  },
+  "sources": [
+    {
+      "id": "qgc-survey",
+      "title": "Survey pattern",
+      "publisher": "QGroundControl",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/plan_view/pattern_survey.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "QGroundControl plans a grid survey over a polygon, with overlap, ground resolution, and camera settings for geotagged photos.",
+        "Survey planning assumes the ground is flat and level with the take-off point. Higher ground gives less overlap than planned, lower ground gives more."
+      ]
+    },
+    {
+      "id": "qgc-geotag",
+      "title": "GeoTag Images",
+      "publisher": "QGroundControl",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/analyze_view/geotag_images.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The GeoTag Images tool adds positions from a flight log to the photos from a survey.",
+        "It only works with PX4 logs, not ArduPilot."
+      ]
+    },
+    {
+      "id": "odm-readme",
+      "title": "README quickstart",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/OpenDroneMap/ODM#quickstart",
+      "accessed": "2026-09-28",
+      "supports": [
+        "OpenDroneMap processes JPEG, TIFF, and DNG photos.",
+        "It recommends QGIS for opening the GeoTIFF files it produces."
+      ]
+    },
+    {
+      "id": "odm-geo",
+      "title": "Image geolocation files",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.opendronemap.org/geo/",
+      "accessed": "2026-09-28",
+      "supports": [
+        "OpenDroneMap uses the GPS positions stored in the photos when they are there.",
+        "A geo.txt file can supply positions for photos that have none, or better ones such as RTK."
+      ]
+    },
+    {
+      "id": "odm-gcp",
+      "title": "Ground control points",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.opendronemap.org/gcp/",
+      "accessed": "2026-09-28",
+      "supports": [
+        "OpenDroneMap picks up ground control points from a file named gcp_list.txt.",
+        "At least 5 points works for most jobs; larger projects need 8 to 10."
+      ]
+    },
+    {
+      "id": "odm-outputs",
+      "title": "Outputs",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.opendronemap.org/outputs/",
+      "accessed": "2026-09-28",
+      "supports": [
+        "OpenDroneMap writes a GeoTIFF orthophoto to odm_orthophoto/ and the georeferenced point cloud to odm_georeferencing/ as PLY, LAZ, and CSV.",
+        "The orthophoto can be opened in QGIS as a raster layer.",
+        "Elevation models (DSM and DTM) are only made with the --dsm or --dtm option."
+      ]
+    },
+    {
+      "id": "odm-pc-copc",
+      "title": "--pc-copc option",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.opendronemap.org/arguments/pc-copc/",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The --pc-copc option saves the georeferenced point cloud as COPC. It is off by default."
+      ]
+    },
+    {
+      "id": "odm-accuracy",
+      "title": "Map accuracy",
+      "publisher": "OpenDroneMap",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.opendronemap.org/map-accuracy/",
+      "accessed": "2026-09-28",
+      "supports": [
+        "Relative accuracy is how well distances on the map match the ground. Absolute accuracy is how close the map is to its true position.",
+        "Relative accuracy is usually 1 to 3 times the ground sample distance.",
+        "Without ground control points, standard GPS puts the map within about 2 to 6 m horizontally, with vertical error 3 to 4 times larger.",
+        "With ground control points, horizontal accuracy improves to about 2.5 times the ground sample distance and vertical to about 4 times."
+      ]
+    },
+    {
+      "id": "odmdata",
+      "title": "ODMdata example datasets",
+      "publisher": "OpenDroneMap",
+      "type": "official-sample-data",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/OpenDroneMap/ODMdata",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The index lists example photo sets with photo counts, sizes, and whether each has GPS in the photos, ground control points, or RTK.",
+        "Datasets in bold are ones known to process successfully."
+      ]
+    },
+    {
+      "id": "qgis-raster",
+      "title": "Supported data formats",
+      "publisher": "QGIS",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/supported_data.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "QGIS uses the georeferencing stored in a raster such as a GeoTIFF to place it on the map."
+      ]
+    },
+    {
+      "id": "qgis-point-clouds",
+      "title": "Working with point clouds",
+      "publisher": "QGIS",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.qgis.org/3.44/en/docs/user_manual/working_with_point_clouds/point_clouds.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "QGIS opens LAS and LAZ point clouds directly.",
+        "The first time a LAS or LAZ file is loaded, QGIS builds an index in a folder next to it, which can take a while for large files."
+      ]
+    },
+    {
+      "id": "px4-logging",
+      "title": "Logging",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.px4.io/v1.17/en/dev_log/logging",
+      "accessed": "2026-09-28",
+      "supports": [
+        "By default PX4 logs from arming until disarming, one ULog file per flight.",
+        "The default logging setup is chosen for Flight Review.",
+        "The small mission log (SDLOG_MISSION) can't be opened in Flight Review, but is useful for geotagging."
+      ]
+    },
+    {
+      "id": "flight-review-readme",
+      "title": "Flight Review README",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/PX4/flight_review",
+      "accessed": "2026-09-28",
+      "supports": [
+        "Flight Review reads ULog files and shows them in a browser.",
+        "It can open a file on your own machine with ./serve.py -f <file.ulg>.",
+        "PX4-Autopilot includes Tools/upload_log.py for uploading logs to a Flight Review server."
+      ]
+    },
+    {
+      "id": "flight-review-guide",
+      "title": "Log analysis with Flight Review",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://docs.px4.io/v1.17/en/log/flight_review",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The plots cover vibration, actuator outputs, GPS uncertainty, GPS noise and jamming, the estimator, sampling regularity, and logged messages.",
+        "PX4 says it takes some experience to know what ranges are acceptable.",
+        "The GPS jamming indicator should be around 40 or below. Around 80 or higher means the setup needs inspecting."
+      ]
+    },
+    {
+      "id": "flight-review-upload",
+      "title": "Flight Review upload page",
+      "publisher": "PX4",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://review.px4.io/upload",
+      "accessed": "2026-09-28",
+      "supports": [
+        "By default an uploaded log can be opened by anyone who has its link.",
+        "Ticking Public makes the log publicly available under a CC-BY licence."
+      ]
+    },
+    {
+      "id": "px4-sample-log",
+      "title": "PlotJuggler guide sample log",
+      "publisher": "PX4",
+      "type": "official-sample-data",
+      "evidenceClass": "worked-example",
+      "url": "https://docs.px4.io/v1.17/en/log/plotjuggler_log_analysis",
+      "accessed": "2026-09-28",
+      "supports": [
+        "PX4 publishes a ULog from a boat test, with a PlotJuggler layout, for practising log analysis."
+      ]
+    },
+    {
+      "id": "meshtastic-tak",
+      "title": "TAK integration (Android app guide)",
+      "publisher": "Meshtastic",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/meshtastic/meshtastic/blob/master/docs/software/android/user/tak.md",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The TAK module is turned on under Settings, Module Config, TAK. Nodes need the TAK or TAK Tracker role; ordinary client nodes don't take part.",
+        "TAK sends and receives positions and chat. TAK Tracker only broadcasts its position and doesn't pass chat.",
+        "Every TAK node must be on the same channel with the same encryption.",
+        "Firmware 2.7.x and older carries positions and GeoChat only. Firmware 2.8.0 and later adds shapes, markers, routes, and other CoT types.",
+        "The Android app can run a local TAK server on the phone at 127.0.0.1:8089 with mutual TLS, and export a data package for ATAK. The guide calls the ATAK plugin the legacy plugin."
+      ]
+    },
+    {
+      "id": "meshtastic-atak-guide",
+      "title": "ATAK plugin guide",
+      "publisher": "Meshtastic",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://meshtastic.org/docs/software/integrations/integrations-atak-plugin/",
+      "accessed": "2026-09-28",
+      "supports": [
+        "Install the plugin version that matches the ATAK version on every device.",
+        "A red plugin icon means the plugin couldn't connect to the Meshtastic Android app."
+      ]
+    },
+    {
+      "id": "meshtastic-atak-plugin",
+      "title": "ATAK plugin README",
+      "publisher": "Meshtastic",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/meshtastic/ATAK-Plugin",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The plugin carries positions, GeoChat, and other CoT events between ATAK and the mesh through the Meshtastic Android app.",
+        "Defaults: hop limit 3, position reports every 5 minutes.",
+        "File transfer needs the Short_Turbo preset and is limited to 56 KB.",
+        "Relay to Server and Relay from Server are off by default."
+      ]
+    },
+    {
+      "id": "meshtastic-firmware-releases",
+      "title": "Firmware releases",
+      "publisher": "Meshtastic",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/meshtastic/firmware/releases",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The newest stable firmware is 2.7.26. Firmware 2.8.0 is published as a pre-release."
+      ]
+    },
+    {
+      "id": "readsb",
+      "title": "readsb README",
+      "publisher": "readsb",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/wiedehopf/readsb",
+      "accessed": "2026-09-28",
+      "supports": [
+        "readsb decodes ADS-B and writes aircraft.json to the folder given by --write-json.",
+        "It rewrites the file every second by default (--write-json-every).",
+        "The author says it is always in development and to expect bugs."
+      ]
+    },
+    {
+      "id": "adsbcot-readme",
+      "title": "ADSBCOT README",
+      "publisher": "Sensors and Signals",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/snstac/adsbcot/blob/main/README.md",
+      "accessed": "2026-09-28",
+      "supports": [
+        "ADSBCOT turns ADS-B data into Cursor on Target events for TAK products.",
+        "It lists readsb among its supported decoders."
+      ]
+    },
+    {
+      "id": "adsbcot-config",
+      "title": "ADSBCOT configuration",
+      "publisher": "Sensors and Signals",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/snstac/adsbcot/blob/main/docs/configuration.md",
+      "accessed": "2026-09-28",
+      "supports": [
+        "FEED_URL can be a file:// path to aircraft.json, an http:// URL for it, or a tcp:// raw or Beast feed.",
+        "The default FEED_URL is file:///run/dump1090-fa/aircraft.json.",
+        "Settings for sending to TAK Server are documented by PyTAK."
+      ]
+    },
+    {
+      "id": "pytak-config",
+      "title": "PyTAK configuration",
+      "publisher": "Sensors and Signals",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/snstac/pytak/blob/main/docs/configuration.md",
+      "accessed": "2026-09-28",
+      "supports": [
+        "COT_URL sets where events go. tls://takserver.example.com:8089 is the documented TAK Server example.",
+        "If COT_URL isn't set, events go to the ATAK multicast group at udp+wo://239.2.3.1:6969.",
+        "Client certificates are set with PYTAK_TLS_CLIENT_CERT, PYTAK_TLS_CLIENT_KEY, and PYTAK_TLS_CLIENT_CAFILE."
+      ]
+    },
+    {
+      "id": "aryaos-adsb",
+      "title": "Deploy aircraft ADS-B",
+      "publisher": "AryaOS",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://github.com/snstac/aryaos/blob/main/docs/deploy/air-adsb.md",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The decoder writes aircraft.json to /run/adsb and ADSBCOT reads it from there.",
+        "The guide checks each step with systemctl status readsb adsbcot and ls -l /run/adsb/aircraft.json. A growing, recently changed file means the decoder is receiving.",
+        "AryaOS sends ADSBCOT's output to a local hub at udp+wo://127.0.0.1:28087, not directly to TAK Server."
+      ]
+    },
+    {
+      "id": "takserver-guide",
+      "title": "TAK Server Configuration Guide 5.7",
+      "publisher": "TAK Product Center",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/TAK-Product-Center/Server/blob/main/src/docs/TAK_Server_Configuration_Guide.pdf",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The <input> elements in CoreConfig.xml set the ports TAK Server listens on.",
+        "The tls input is the encrypted streaming connection for TAK clients. stcp is unencrypted and for testing only.",
+        "TAK Server filters traffic by group, so users only see others in the groups they share.",
+        "The Metrics page under Monitoring shows connected clients and network traffic."
+      ]
+    },
+    {
+      "id": "tak-protocol",
+      "title": "TAK protocol README",
+      "publisher": "TAK Product Center",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://github.com/TAK-Product-Center/atak-civ/blob/main/takproto/README.txt",
+      "accessed": "2026-09-28",
+      "supports": [
+        "Streaming connections to TAK servers carry XML Cursor on Target events, one after another, over TCP."
+      ]
+    },
+    {
+      "id": "pdal-las-reader",
+      "title": "readers.las",
+      "publisher": "PDAL",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://pdal.io/en/latest/stages/readers.las.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "PDAL reads LAS and compressed LAZ point clouds.",
+        "default_srs sets a coordinate system when the file has none. override_srs replaces the one in the file."
+      ]
+    },
+    {
+      "id": "pdal-info",
+      "title": "pdal info",
+      "publisher": "PDAL",
+      "type": "official-documentation",
+      "evidenceClass": "documentation",
+      "url": "https://pdal.io/en/latest/apps/info.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "pdal info shows a point cloud's extent, point count, point format, coordinate system, and summary statistics."
+      ]
+    },
+    {
+      "id": "pdal-denoising",
+      "title": "Workshop: removing noise",
+      "publisher": "PDAL",
+      "type": "official-worked-example",
+      "evidenceClass": "worked-example",
+      "url": "https://pdal.io/en/2.10.2/workshop/manipulation/denoising/denoising.html",
+      "accessed": "2026-09-28",
+      "supports": [
+        "The workshop reads an airborne LAZ, marks outliers with filters.outlier, drops them, and writes clean.laz and clean.copc.laz.",
+        "It opens clean.copc.laz in QGIS.",
+        "filters.outlier needs the whole point cloud in memory, and mean_k controls how aggressive it is."
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "uav-survey-orthophoto-review",
+      "title": "Drone survey to orthophoto",
+      "category": "Mapping and imagery",
+      "summary": "Plan a survey flight in QGroundControl, turn the photos into a GeoTIFF orthophoto with OpenDroneMap, and check it in QGIS.",
+      "outcome": "An orthophoto open in QGIS in the right place, with the processing outputs kept so the result can be checked.",
+      "evidenceType": "cross-source",
+      "reviewed": "2026-09-28",
+      "assumptions": [
+        "Your drone and camera can fly the mission and take the photos.",
+        "You can copy the photos from the drone or camera to the computer that runs OpenDroneMap.",
+        "Permission to fly, site safety, weather, and how the data is handled are sorted out separately."
+      ],
+      "stages": [
+        {
+          "id": "plan-survey",
+          "title": "Plan the survey",
+          "resourceUrl": "https://github.com/mavlink/qgroundcontrol",
+          "purpose": "Draw the survey area, then set the camera overlap and either the altitude or the ground resolution. QGroundControl works out the grid and when the camera fires.",
+          "inputs": [
+            "Survey area",
+            "Drone and camera settings",
+            "Altitude or ground resolution"
+          ],
+          "outputs": [
+            "Survey mission",
+            "Overlap and camera trigger settings"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "qgc-survey"
+          ],
+          "operatorChecks": [
+            {
+              "text": "QGroundControl assumes the ground is flat and level with the take-off point. On hilly ground, check the terrain before you fly: overlap drops over high ground.",
+              "evidence": [
+                "qgc-survey"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "process-images",
+          "title": "Process the photos",
+          "resourceUrl": "https://github.com/OpenDroneMap/ODM",
+          "purpose": "Run OpenDroneMap on the photo folder to build the point cloud and the orthophoto.",
+          "inputs": [
+            "Photos with GPS positions (JPG, TIFF, or DNG)",
+            "Optional: geo.txt with better positions, or gcp_list.txt with ground control points"
+          ],
+          "outputs": [
+            "GeoTIFF orthophoto",
+            "Point cloud (LAZ)",
+            "Processing logs"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "odm-readme",
+            "odm-geo",
+            "odm-gcp",
+            "odm-outputs"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Check the photos carry GPS positions before you start. If they don't, add them first; see Other ways to do it.",
+              "evidence": [
+                "odm-geo"
+              ]
+            },
+            {
+              "text": "Decide how accurate the map needs to be. Without ground control points expect it to be off by 2 to 6 m; with at least 5 points, about 2.5 times the ground sample distance.",
+              "evidence": [
+                "odm-accuracy",
+                "odm-gcp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspect-raster",
+          "title": "Open the orthophoto in QGIS",
+          "resourceUrl": "https://github.com/qgis/QGIS",
+          "purpose": "Load the GeoTIFF from odm_orthophoto/ as a raster layer and check it lands where it should.",
+          "inputs": [
+            "GeoTIFF orthophoto"
+          ],
+          "outputs": [
+            "Orthophoto layer in QGIS"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "odm-outputs",
+            "qgis-raster"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Check the layer sits in the right place and uses the coordinate system you expect before measuring anything.",
+              "evidence": [
+                "qgis-raster"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "plan-survey",
+          "to": "process-images",
+          "label": "The photos",
+          "method": "You copy the files across",
+          "artifact": "Photos with GPS positions (JPG, TIFF, or DNG)",
+          "mapLabel": "Geotagged photos",
+          "relationshipType": "operator-mediated",
+          "evidenceType": "cross-source",
+          "explanation": "QGroundControl plans the flight that takes the photos, and OpenDroneMap reads photos that carry GPS positions. The two tools don't talk to each other: you copy the photo folder from the camera to the processing computer.",
+          "evidence": [
+            "qgc-survey",
+            "odm-readme",
+            "odm-geo"
+          ]
+        },
+        {
+          "from": "process-images",
+          "to": "inspect-raster",
+          "label": "The orthophoto",
+          "method": "OpenDroneMap's docs point to QGIS",
+          "artifact": "GeoTIFF orthophoto",
+          "mapLabel": "GeoTIFF",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "OpenDroneMap's documentation says its GeoTIFF orthophoto can be opened in QGIS as a raster layer.",
+          "evidence": [
+            "odm-outputs",
+            "qgis-raster"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "terrain-and-overlap",
+          "label": "Terrain allowed for",
+          "detail": "If the ground isn't flat, the plan accounts for the change in overlap and clearance.",
+          "evidence": [
+            "qgc-survey"
+          ]
+        },
+        {
+          "id": "image-geolocation",
+          "label": "Every photo has a position",
+          "detail": "Positions come from the camera, from a geo.txt file, or from the flight log.",
+          "evidence": [
+            "odm-geo",
+            "qgc-geotag"
+          ]
+        },
+        {
+          "id": "output-artifacts",
+          "label": "Outputs kept",
+          "detail": "The orthophoto, the point cloud, and the processing logs are all there.",
+          "evidence": [
+            "odm-outputs"
+          ]
+        },
+        {
+          "id": "accuracy-requirement",
+          "label": "Accuracy checked",
+          "detail": "Compare the map with points you know on the ground. A map that looks right can still be several metres out.",
+          "evidence": [
+            "odm-accuracy"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "A map can have the right shape and still sit in the wrong place. OpenDroneMap puts relative accuracy at 1 to 3 times the ground sample distance; how close it is to the true position depends on your GPS and ground control.",
+          "evidence": [
+            "odm-accuracy"
+          ]
+        },
+        {
+          "text": "Elevation models (DSM and DTM) are only made if you ask for them with --dsm or --dtm.",
+          "evidence": [
+            "odm-outputs"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "text": "Camera doesn't record GPS? If the flight ran on PX4, QGroundControl's GeoTag Images tool adds positions to the photos from the flight log. It doesn't work with ArduPilot logs.",
+          "evidence": [
+            "qgc-geotag",
+            "px4-logging"
+          ]
+        },
+        {
+          "text": "Have better positions from RTK? Put them in a geo.txt file and OpenDroneMap uses those instead of the ones in the photos.",
+          "evidence": [
+            "odm-geo"
+          ]
+        }
+      ],
+      "sampleData": [
+        {
+          "title": "aukerman",
+          "format": "77 photos, 543 MB",
+          "url": "https://github.com/OpenDroneMap/odm_data_aukerman",
+          "note": "Marked as known to process in the ODMdata index. GPS positions are stored in the photos.",
+          "evidence": [
+            "odmdata"
+          ]
+        },
+        {
+          "title": "helenenschacht",
+          "format": "176 photos, 2.5 GB",
+          "url": "https://github.com/OpenDroneMap/odm_data_helenenschacht",
+          "note": "The only dataset marked as known to process that has both ground control points and RTK positions. Use it to practise accuracy checks.",
+          "evidence": [
+            "odmdata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "px4-log-to-flight-review",
+      "title": "PX4 flight log review",
+      "category": "Flight logs",
+      "summary": "Keep the full log from a PX4 flight and open it in Flight Review to look at vibration, GPS, the estimator, and logged messages.",
+      "outcome": "The flight log open in Flight Review, with its plots and messages ready for someone who knows the vehicle.",
+      "evidenceType": "direct",
+      "reviewed": "2026-09-28",
+      "assumptions": [
+        "The vehicle logs to an SD card, or streams its log to a ground station.",
+        "You're allowed to share the log with the Flight Review server you use.",
+        "Whoever reads the plots knows the vehicle and what the flight was for."
+      ],
+      "stages": [
+        {
+          "id": "record-full-ulog",
+          "title": "Record the flight log",
+          "resourceUrl": "https://github.com/PX4/PX4-Autopilot",
+          "purpose": "PX4 logs from arming until disarming by default, one file per flight, using a set of topics chosen for Flight Review.",
+          "inputs": [
+            "The vehicle's data during the flight",
+            "Logging settings"
+          ],
+          "outputs": [
+            "Full flight log (.ulg)"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "px4-logging"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Keep the full log. The small mission log (SDLOG_MISSION) won't open in Flight Review.",
+              "evidence": [
+                "px4-logging"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "review-ulog",
+          "title": "Open it in Flight Review",
+          "resourceUrl": "https://github.com/PX4/flight_review",
+          "purpose": "Load the log and go through the plots and messages that matter for your question.",
+          "inputs": [
+            "Full flight log (.ulg)"
+          ],
+          "outputs": [
+            "Plots in the browser",
+            "Notes on what you found"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "flight-review-readme",
+            "flight-review-guide"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Look at several plots before drawing a conclusion. PX4 says it takes experience to know what normal looks like.",
+              "evidence": [
+                "flight-review-guide"
+              ]
+            },
+            {
+              "text": "Check the GPS Noise & Jamming plot. The jamming indicator should be around 40 or below; around 80 or higher means the setup needs inspecting.",
+              "evidence": [
+                "flight-review-guide"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "record-full-ulog",
+          "to": "review-ulog",
+          "label": "The flight log",
+          "method": "Upload it, or open it locally",
+          "artifact": "Full flight log (.ulg)",
+          "mapLabel": "ULog (.ulg)",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "PX4 writes ULog files and Flight Review reads them. PX4-Autopilot ships an upload script (Tools/upload_log.py), and Flight Review can also open a file directly with ./serve.py -f.",
+          "evidence": [
+            "px4-logging",
+            "flight-review-readme"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "full-log-present",
+          "label": "Right log",
+          "detail": "It's the full .ulg, not the mission log.",
+          "evidence": [
+            "px4-logging"
+          ]
+        },
+        {
+          "id": "review-loads",
+          "label": "It opens",
+          "detail": "Flight Review loads the file and shows its plots and messages.",
+          "evidence": [
+            "flight-review-readme",
+            "flight-review-guide"
+          ]
+        },
+        {
+          "id": "logging-quality-reviewed",
+          "label": "Logging was healthy",
+          "detail": "Check the sampling regularity plot for dropouts before trusting the other plots.",
+          "evidence": [
+            "flight-review-guide"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Flight Review shows the data. Working out what's wrong still takes someone who knows what the plots should look like.",
+          "evidence": [
+            "flight-review-guide"
+          ]
+        },
+        {
+          "text": "On the hosted site (review.px4.io), anyone with a log's link can open it, and ticking Public releases it under CC-BY. For sensitive flights, run Flight Review on your own machine with ./serve.py -f.",
+          "evidence": [
+            "flight-review-upload",
+            "flight-review-readme"
+          ]
+        }
+      ],
+      "sampleData": [
+        {
+          "title": "PX4 boat test log",
+          "format": "ULog, 27 MB",
+          "url": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/main/docs/assets/flight_log_analysis/plot_juggler/sample_log_boat_testing_2022-7-28-13-31-16.ulg",
+          "note": "Published by PX4 for practising log analysis. It comes from a boat test.",
+          "evidence": [
+            "px4-sample-log"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meshtastic-position-chat-atak",
+      "title": "Meshtastic positions and chat in ATAK",
+      "category": "Mesh radio and TAK",
+      "summary": "Turn on Meshtastic's TAK module and use the Meshtastic ATAK plugin, so mesh radios show up in ATAK and chat passes both ways.",
+      "outcome": "Meshtastic radios on the ATAK map, with positions and GeoChat crossing between the mesh and ATAK.",
+      "evidenceType": "direct",
+      "reviewed": "2026-09-28",
+      "assumptions": [
+        "You have Meshtastic radios, the Meshtastic Android app, ATAK-CIV, and the Meshtastic ATAK plugin.",
+        "Every radio uses the same region, channel, and encryption key.",
+        "Each phone can connect to its radio."
+      ],
+      "stages": [
+        {
+          "id": "configure-mesh-tak",
+          "title": "Set up the radios",
+          "resourceUrl": "https://github.com/meshtastic/firmware",
+          "purpose": "In the Meshtastic app, turn on the TAK module (Settings, Module Config, TAK) and give each radio a TAK role.",
+          "inputs": [
+            "Meshtastic radios",
+            "Region, channel, role, and position settings"
+          ],
+          "outputs": [
+            "Radios sending TAK traffic",
+            "Positions and messages on the mesh"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "meshtastic-tak"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Pick a role for each radio. TAK sends and receives positions and chat. TAK Tracker only sends its position and doesn't pass chat, so it suits vehicles and unattended beacons.",
+              "evidence": [
+                "meshtastic-tak"
+              ]
+            },
+            {
+              "text": "Put every radio on the same channel with the same encryption. A mismatch is the usual reason nothing shows up.",
+              "evidence": [
+                "meshtastic-tak"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bridge-into-atak",
+          "title": "Bridge into ATAK",
+          "resourceUrl": "https://github.com/meshtastic/ATAK-Plugin",
+          "purpose": "The plugin talks to the Meshtastic app and converts between ATAK's Cursor on Target events and Meshtastic packets.",
+          "inputs": [
+            "Mesh traffic from the Meshtastic app",
+            "ATAK positions and GeoChat"
+          ],
+          "outputs": [
+            "Meshtastic radios on the ATAK map",
+            "Positions and GeoChat in ATAK"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "meshtastic-tak",
+            "meshtastic-atak-plugin"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Install the plugin version that matches the ATAK version on every phone. A red plugin icon means it couldn't connect to the Meshtastic app.",
+              "evidence": [
+                "meshtastic-atak-guide"
+              ]
+            },
+            {
+              "text": "Test with a radio you know. The plugin sends positions every 5 minutes by default, so a new radio can take that long to appear.",
+              "evidence": [
+                "meshtastic-atak-plugin"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "configure-mesh-tak",
+          "to": "bridge-into-atak",
+          "label": "Mesh traffic into ATAK",
+          "method": "The official plugin, through the Meshtastic app",
+          "artifact": "Positions and GeoChat as Cursor on Target events",
+          "mapLabel": "CoT events",
+          "relationshipType": "documented-plugin",
+          "evidenceType": "direct",
+          "explanation": "Meshtastic's guide names the plugin as the bridge, and the plugin's README describes how it turns ATAK events into Meshtastic packets and back.",
+          "evidence": [
+            "meshtastic-tak",
+            "meshtastic-atak-plugin"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "mesh-config-matches",
+          "label": "Radios match",
+          "detail": "TAK module on, roles set, and the same channel and encryption on every test radio.",
+          "evidence": [
+            "meshtastic-tak"
+          ]
+        },
+        {
+          "id": "known-node-pli",
+          "label": "Position shows",
+          "detail": "A radio you know appears in the right place on the ATAK map.",
+          "evidence": [
+            "meshtastic-tak",
+            "meshtastic-atak-plugin"
+          ]
+        },
+        {
+          "id": "round-trip-chat",
+          "label": "Chat works both ways",
+          "detail": "A GeoChat message goes from ATAK to the mesh, and a reply comes back.",
+          "evidence": [
+            "meshtastic-atak-plugin"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "On stable firmware (2.7.x) only positions and GeoChat get through. Shapes, markers, and routes need firmware 2.8.0, which is still a pre-release as of 28 September 2026.",
+          "evidence": [
+            "meshtastic-tak",
+            "meshtastic-firmware-releases"
+          ]
+        },
+        {
+          "text": "The mesh is slow and small: hop limit 3 and a position every 5 minutes by default. File transfer only works on the Short_Turbo preset, up to 56 KB.",
+          "evidence": [
+            "meshtastic-atak-plugin"
+          ]
+        },
+        {
+          "text": "The plugin doesn't pass mesh traffic to a TAK Server unless you turn on Relay to Server.",
+          "evidence": [
+            "meshtastic-atak-plugin"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "text": "Without the plugin: the Meshtastic Android app can run a TAK server on the phone itself (127.0.0.1:8089, mutual TLS) and export a data package for ATAK to import. Only apps on the same phone can reach it. The app's guide now calls the plugin the legacy plugin.",
+          "evidence": [
+            "meshtastic-tak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adsb-decoder-to-tak-server",
+      "title": "Local ADS-B aircraft on TAK Server",
+      "category": "Airspace",
+      "summary": "Decode aircraft broadcasts with readsb, turn them into Cursor on Target events with ADSBCOT, and send them to TAK Server over TLS.",
+      "outcome": "Aircraft from your own receiver arriving at TAK Server as CoT events.",
+      "evidenceType": "direct",
+      "reviewed": "2026-09-28",
+      "assumptions": [
+        "Receiving and using ADS-B is legal where you are.",
+        "readsb has a working receiver or network feed.",
+        "TAK Server is installed and you have a client certificate for the gateway."
+      ],
+      "stages": [
+        {
+          "id": "decode-adsb",
+          "title": "Decode ADS-B",
+          "resourceUrl": "https://github.com/wiedehopf/readsb",
+          "purpose": "readsb decodes the receiver's signal and rewrites aircraft.json in the folder given by --write-json, every second by default.",
+          "inputs": [
+            "Receiver or network feed",
+            "Receiver location and decoder settings"
+          ],
+          "outputs": [
+            "aircraft.json"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "readsb"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Before starting the gateway, check aircraft.json exists, keeps changing, and lists aircraft.",
+              "evidence": [
+                "readsb",
+                "aryaos-adsb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "convert-to-cot",
+          "title": "Convert to CoT",
+          "resourceUrl": "https://github.com/snstac/adsbcot",
+          "purpose": "ADSBCOT reads aircraft.json and turns each aircraft into a Cursor on Target event.",
+          "inputs": [
+            "aircraft.json from readsb"
+          ],
+          "outputs": [
+            "Aircraft as CoT events"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "adsbcot-readme",
+            "adsbcot-config",
+            "aryaos-adsb"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Set FEED_URL to the file readsb writes. ADSBCOT's default is dump1090-fa's path (file:///run/dump1090-fa/aircraft.json).",
+              "evidence": [
+                "adsbcot-config",
+                "readsb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "route-through-tak-server",
+          "title": "Send to TAK Server",
+          "resourceUrl": "https://github.com/TAK-Product-Center/Server",
+          "purpose": "ADSBCOT sends through PyTAK, which connects to the server's TLS input with a client certificate.",
+          "inputs": [
+            "CoT events",
+            "Server address and client certificate"
+          ],
+          "outputs": [
+            "Aircraft events on TAK Server"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "adsbcot-config",
+            "pytak-config",
+            "takserver-guide"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Set COT_URL to the server's TLS input, for example tls://takserver.example.com:8089, and set PYTAK_TLS_CLIENT_CERT and the related settings. Without COT_URL, events go to the ATAK multicast group (239.2.3.1:6969) instead of the server.",
+              "evidence": [
+                "pytak-config"
+              ]
+            },
+            {
+              "text": "In TAK Server, open Monitoring, then Metrics, and check the connection and network traffic when the gateway starts.",
+              "evidence": [
+                "takserver-guide"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "decode-adsb",
+          "to": "convert-to-cot",
+          "label": "aircraft.json",
+          "method": "ADSBCOT reads the file readsb writes",
+          "artifact": "aircraft.json",
+          "mapLabel": "aircraft.json",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "readsb writes aircraft.json to its --write-json folder, and ADSBCOT reads it from a file:// or http:// FEED_URL. AryaOS sets this up with both pointed at /run/adsb.",
+          "evidence": [
+            "readsb",
+            "adsbcot-config",
+            "aryaos-adsb"
+          ]
+        },
+        {
+          "from": "convert-to-cot",
+          "to": "route-through-tak-server",
+          "label": "CoT over TLS",
+          "method": "Streaming TLS connection",
+          "artifact": "Cursor on Target events",
+          "mapLabel": "CoT over TLS",
+          "relationshipType": "documented-protocol",
+          "evidenceType": "direct",
+          "explanation": "PyTAK documents sending to TAK Server with a tls:// COT_URL on port 8089, and TAK Server's guide describes its tls input as the encrypted streaming connection for clients. The stream carries one XML CoT event after another.",
+          "evidence": [
+            "pytak-config",
+            "takserver-guide",
+            "tak-protocol"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "decoder-output-current",
+          "label": "Decoder output is fresh",
+          "detail": "aircraft.json keeps changing and lists aircraft from your receiver.",
+          "evidence": [
+            "aryaos-adsb",
+            "readsb"
+          ]
+        },
+        {
+          "id": "cot-conversion-active",
+          "label": "Gateway reads the right file",
+          "detail": "FEED_URL points at readsb's aircraft.json, not the dump1090-fa default.",
+          "evidence": [
+            "adsbcot-config"
+          ]
+        },
+        {
+          "id": "server-ingest-confirmed",
+          "label": "Server receives events",
+          "detail": "COT_URL points at the server's TLS input, and the Metrics page shows the connection.",
+          "evidence": [
+            "pytak-config",
+            "takserver-guide"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "readsb's author says it is always in development and to expect bugs. Keep an eye on the service and on how fresh the file is.",
+          "evidence": [
+            "readsb"
+          ]
+        },
+        {
+          "text": "TAK Server filters by group. A client only sees these aircraft if it shares a group with the gateway's connection, so check on a real client too.",
+          "evidence": [
+            "takserver-guide"
+          ]
+        },
+        {
+          "text": "The stcp input is unencrypted and meant for testing. Use tls.",
+          "evidence": [
+            "takserver-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odm-point-cloud-to-qgis",
+      "title": "Drone point cloud into QGIS",
+      "category": "Mapping and imagery",
+      "summary": "Clean up OpenDroneMap's point cloud with a PDAL pipeline, save it as COPC, and inspect it in QGIS.",
+      "outcome": "A cleaned COPC point cloud open in QGIS, with the original kept for comparison.",
+      "evidenceType": "cross-source",
+      "reviewed": "2026-09-28",
+      "assumptions": [
+        "OpenDroneMap has finished and produced a georeferenced LAZ point cloud.",
+        "The computer has enough memory for the filter and the size of the cloud.",
+        "You know what counts as noise in this dataset and can explain the filter settings."
+      ],
+      "stages": [
+        {
+          "id": "retain-odm-laz",
+          "title": "Take the point cloud from OpenDroneMap",
+          "resourceUrl": "https://github.com/OpenDroneMap/ODM",
+          "purpose": "Use the LAZ in odm_georeferencing/ and keep the rest of the project folder with it.",
+          "inputs": [
+            "Processed OpenDroneMap project"
+          ],
+          "outputs": [
+            "Georeferenced point cloud (LAZ)",
+            "Processing outputs and logs"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "odm-readme",
+            "odm-outputs"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Make sure the LAZ comes from the right project, and keep its logs before you filter anything.",
+              "evidence": [
+                "odm-outputs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prepare-copc",
+          "title": "Filter with PDAL",
+          "resourceUrl": "https://github.com/PDAL/PDAL",
+          "purpose": "Run a PDAL pipeline that reads the LAZ, removes outliers, and writes a COPC file.",
+          "inputs": [
+            "OpenDroneMap LAZ",
+            "PDAL pipeline with your filter settings"
+          ],
+          "outputs": [
+            "Filtered COPC point cloud",
+            "The pipeline file you ran"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "pdal-las-reader",
+            "pdal-denoising"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Run pdal info on the input and the output and compare point count, extent, and coordinate system.",
+              "evidence": [
+                "pdal-info"
+              ]
+            },
+            {
+              "text": "If the LAZ has no coordinate system, set one with default_srs in the reader.",
+              "evidence": [
+                "pdal-las-reader"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspect-copc",
+          "title": "Inspect in QGIS",
+          "resourceUrl": "https://github.com/qgis/QGIS",
+          "purpose": "Open the COPC in QGIS and compare it with the original.",
+          "inputs": [
+            "Filtered COPC point cloud"
+          ],
+          "outputs": [
+            "Point cloud layer in QGIS",
+            "Notes on what the filter removed"
+          ],
+          "evidenceType": "direct",
+          "evidence": [
+            "pdal-denoising",
+            "qgis-point-clouds"
+          ],
+          "operatorChecks": [
+            {
+              "text": "Check the cloud sits in the right place, then look for real features the filter took out.",
+              "evidence": [
+                "pdal-denoising",
+                "odm-accuracy"
+              ]
+            }
+          ]
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "retain-odm-laz",
+          "to": "prepare-copc",
+          "label": "The LAZ",
+          "method": "Same file format",
+          "artifact": "Georeferenced point cloud (LAZ)",
+          "mapLabel": "LAZ",
+          "relationshipType": "format-compatible",
+          "evidenceType": "cross-source",
+          "explanation": "OpenDroneMap writes LAZ, and PDAL's LAS reader reads LAS and LAZ. Neither project mentions the other.",
+          "evidence": [
+            "odm-outputs",
+            "pdal-las-reader"
+          ]
+        },
+        {
+          "from": "prepare-copc",
+          "to": "inspect-copc",
+          "label": "The COPC",
+          "method": "Shown in PDAL's workshop",
+          "artifact": "COPC point cloud (.copc.laz)",
+          "mapLabel": "COPC",
+          "relationshipType": "documented-file",
+          "evidenceType": "direct",
+          "explanation": "PDAL's noise-removal workshop writes clean.copc.laz and opens it in QGIS.",
+          "evidence": [
+            "pdal-denoising"
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "id": "source-metadata-retained",
+          "label": "Original kept",
+          "detail": "The original LAZ and the processing logs are still next to the COPC.",
+          "evidence": [
+            "odm-outputs"
+          ]
+        },
+        {
+          "id": "filter-delta-reviewed",
+          "label": "Filter checked",
+          "detail": "Point count, extent, and removed points are compared before the result is accepted.",
+          "evidence": [
+            "pdal-info",
+            "pdal-denoising"
+          ]
+        },
+        {
+          "id": "copc-opens-in-qgis",
+          "label": "Opens in QGIS",
+          "detail": "The COPC loads in the right place in QGIS.",
+          "evidence": [
+            "pdal-denoising"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "PDAL's outlier filter loads the whole cloud into memory. Split large clouds first.",
+          "evidence": [
+            "pdal-denoising"
+          ]
+        },
+        {
+          "text": "How much the filter removes depends on its settings (mean_k in the workshop). A clean-looking cloud says nothing about survey accuracy.",
+          "evidence": [
+            "pdal-denoising",
+            "odm-accuracy"
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "text": "Don't need filtering? OpenDroneMap writes COPC itself with --pc-copc, and QGIS opens the LAZ directly, building an index the first time it loads.",
+          "evidence": [
+            "odm-pc-copc",
+            "qgis-point-clouds"
+          ]
+        }
+      ],
+      "sampleData": [
+        {
+          "title": "aukerman",
+          "format": "77 photos, 543 MB",
+          "url": "https://github.com/OpenDroneMap/odm_data_aukerman",
+          "note": "Marked as known to process in the ODMdata index. Process it first to get a LAZ to practise on.",
+          "evidence": [
+            "odmdata",
+            "odm-readme"
+          ]
+        }
+      ]
+    }
+  ]
+}

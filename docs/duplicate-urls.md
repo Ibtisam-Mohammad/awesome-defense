@@ -8,17 +8,17 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ## Summary
 
-- Resource entries: 626
-- Unique literal resource URLs: 494
-- Unique canonical resource URLs: 494
-- Duplicate URL groups: 97
+- Resource entries: 623
+- Unique literal resource URLs: 492
+- Unique canonical resource URLs: 492
+- Duplicate URL groups: 96
 - Duplicate display-name groups with different URLs: 0
 
 ## Duplicate URLs
 
 ### `https://github.com/USNavalResearchLaboratory/TrackerComponentLibrary`
 
-- `ADS-B And Air Tracking` line 753: Tracker Component Library
+- `ADS-B And Air Tracking` line 751: Tracker Component Library
 - `AI-Assisted Drone Detection And Sensor Fusion` line 470: Tracker Component Library
 - `Air Picture, C2, And Sensor Analysis` line 497: Tracker Component Library
 - `Autonomous Perception, Tracking, And Guidance` line 309: Tracker Component Library
@@ -28,7 +28,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `Air Picture, C2, And Sensor Analysis` line 492: OpenUxAS
 - `Autonomy, Robotics, And Simulation` line 256: OpenUxAS
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 571: OpenUxAS
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 569: OpenUxAS
 - `Defence Engagement Simulation And C2` line 358: OpenUxAS
 - `Drone Coordination, Deconfliction, And Detect-And-Avoid` line 333: OpenUxAS
 
@@ -38,33 +38,33 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 - `Air Picture, C2, And Sensor Analysis` line 496: Stone Soup
 - `Autonomous Perception, Tracking, And Guidance` line 308: Stone Soup
 - `Counter-UAS Detection Infrastructure` line 464: Stone Soup
-- `Training And Simulation Interoperability` line 763: Stone Soup
+- `Training And Simulation Interoperability` line 761: Stone Soup
 
 ### `https://github.com/ArduPilot/ardupilot`
 
 - `Drone And UxV Autopilots` line 133: ArduPilot
-- `Ground, Surface, And Underwater Robotics` line 790: ArduPilot Rover And Sub
-- `Maritime USVs And Naval Drone Operations` line 820: ArduPilot Rover And Sub
+- `Ground, Surface, And Underwater Robotics` line 788: ArduPilot Rover And Sub
+- `Maritime USVs And Naval Drone Operations` line 818: ArduPilot Rover And Sub
 - `Start Here` line 81: ArduPilot
 
 ### `https://github.com/OpenHD/OpenHD`
 
 - `Drone Hardware And FPV` line 149: OpenHD
 - `Drone Payloads And Payload Integration` line 193: OpenHD
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 592: OpenHD
-- `Video, Telemetry Links, And Payload Streaming` line 645: OpenHD
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 590: OpenHD
+- `Video, Telemetry Links, And Payload Streaming` line 643: OpenHD
 
 ### `https://github.com/afrl-rq/OpenAMASE`
 
 - `Air Picture, C2, And Sensor Analysis` line 491: OpenAMASE
 - `Autonomy, Robotics, And Simulation` line 255: OpenAMASE
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 570: OpenAMASE
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 568: OpenAMASE
 - `Defence Engagement Simulation And C2` line 357: OpenAMASE
 
 ### `https://github.com/mavlink/qgroundcontrol`
 
 - `Ground Control And MAVLink` line 202: QGroundControl
-- `Maritime USVs And Naval Drone Operations` line 821: QGroundControl
+- `Maritime USVs And Naval Drone Operations` line 819: QGroundControl
 - `Mission Planning, Survey, And Photogrammetry Workflows` line 231: QGroundControl
 - `Start Here` line 83: QGroundControl
 
@@ -73,19 +73,19 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 - `Air Picture, C2, And Sensor Analysis` line 488: Open-DIS
 - `Defence Engagement Simulation And C2` line 355: Open-DIS
 - `Start Here` line 86: Open-DIS
-- `Training And Simulation Interoperability` line 757: Open-DIS
+- `Training And Simulation Interoperability` line 755: Open-DIS
 
 ### `https://github.com/DroneDetectionThesis/Drone-detection-dataset`
 
 - `Counter-UAS Detection And Tracking` line 446: Drone Detection Dataset
 - `Counter-UAS Detection Infrastructure` line 457: Drone Detection Dataset
-- `Research Datasets` line 851: Drone-detection-dataset
+- `Research Datasets` line 848: Drone-detection-dataset
 
 ### `https://github.com/ExpressLRS/ExpressLRS`
 
 - `Drone Hardware And FPV` line 147: ExpressLRS
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 597: ExpressLRS
-- `Video, Telemetry Links, And Payload Streaming` line 650: ExpressLRS
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 595: ExpressLRS
+- `Video, Telemetry Links, And Payload Streaming` line 648: ExpressLRS
 
 ### `https://github.com/FreeTAKTeam/FreeTakServer`
 
@@ -97,11 +97,11 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `Air Picture, C2, And Sensor Analysis` line 489: OpenC2SIM
 - `Defence Engagement Simulation And C2` line 356: OpenC2SIM
-- `Training And Simulation Interoperability` line 758: OpenC2SIM
+- `Training And Simulation Interoperability` line 756: OpenC2SIM
 
 ### `https://github.com/OpenDroneMap/ODM`
 
-- `Geospatial Intelligence, Mapping, And Imagery` line 663: OpenDroneMap
+- `Geospatial Intelligence, Mapping, And Imagery` line 661: OpenDroneMap
 - `Mission Planning, Survey, And Photogrammetry Workflows` line 239: OpenDroneMap
 - `Start Here` line 84: OpenDroneMap
 
@@ -121,48 +121,48 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 - `AI-Assisted Drone Detection And Sensor Fusion` line 471: SAPIENT Proto Files
 - `Counter-UAS Detection Infrastructure` line 461: SAPIENT Proto Files
-- `Training And Simulation Interoperability` line 764: SAPIENT Proto Files
+- `Training And Simulation Interoperability` line 762: SAPIENT Proto Files
 
 ### `https://github.com/hmakelin/gisnav`
 
 - `Autonomous Perception, Tracking, And Guidance` line 311: GISNav
 - `GPS-Denied Navigation, SLAM, And Terrain Mapping` line 276: GISNav
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 617: GISNav
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 615: GISNav
 
 ### `https://github.com/manudelu/ws_uspace_control_room`
 
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 572: ws_uspace_control_room
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 570: ws_uspace_control_room
 - `Drone Coordination, Deconfliction, And Detect-And-Avoid` line 338: ws_uspace_control_room
-- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 780: ws_uspace_control_room
+- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 778: ws_uspace_control_room
 
 ### `https://github.com/mavlink/mavlink`
 
 - `Drone Payloads And Payload Integration` line 190: MAVLink
-- `Maritime USVs And Naval Drone Operations` line 822: MAVLink
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 598: MAVLink
+- `Maritime USVs And Naval Drone Operations` line 820: MAVLink
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 596: MAVLink
 
 ### `https://github.com/mavlink/mavros`
 
 - `Ground Control And MAVLink` line 205: MAVROS
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 601: MAVROS
-- `Video, Telemetry Links, And Payload Streaming` line 655: MAVROS
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 599: MAVROS
+- `Video, Telemetry Links, And Payload Streaming` line 653: MAVROS
 
 ### `https://github.com/meshtastic/firmware`
 
-- `Field Communications And Mesh` line 580: Meshtastic Firmware
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 603: Meshtastic Firmware
+- `Field Communications And Mesh` line 578: Meshtastic Firmware
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 601: Meshtastic Firmware
 - `Start Here` line 85: Meshtastic Firmware
 
 ### `https://github.com/ntu-aris/MMAUD`
 
 - `Counter-UAS Detection And Tracking` line 442: MMAUD
 - `Counter-UAS Detection Infrastructure` line 460: MMAUD
-- `Research Datasets` line 849: MMAUD
+- `Research Datasets` line 846: MMAUD
 
 ### `https://github.com/syncpoint/ODINv2`
 
 - `Air Picture, C2, And Sensor Analysis` line 493: ODINv2
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 574: ODINv2
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 572: ODINv2
 - `TAK, C2, And Situational Awareness` line 544: ODINv2
 
 ### `https://github.com/xumeng367/DroneDetour`
@@ -179,12 +179,12 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/AF-GRILL/DISPluginForUnity`
 
 - `Defence Engagement Simulation And C2` line 360: DISPluginForUnity
-- `Training And Simulation Interoperability` line 760: DISPluginForUnity
+- `Training And Simulation Interoperability` line 758: DISPluginForUnity
 
-### `https://github.com/AF-GRILL/DISPluginForUnreal`
+### `https://github.com/AF-GRILL/GRILLSimBridge`
 
-- `Defence Engagement Simulation And C2` line 359: DISPluginForUnreal
-- `Training And Simulation Interoperability` line 759: DISPluginForUnreal
+- `Defence Engagement Simulation And C2` line 359: GRILLSimBridge
+- `Training And Simulation Interoperability` line 757: GRILLSimBridge
 
 ### `https://github.com/Airspace-Encounter-Models`
 
@@ -198,8 +198,8 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/ArduPilot/MAVProxy`
 
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 600: MAVProxy
-- `Video, Telemetry Links, And Payload Streaming` line 654: MAVProxy
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 598: MAVProxy
+- `Video, Telemetry Links, And Payload Streaming` line 652: MAVProxy
 
 ### `https://github.com/ArduPilot/MissionPlanner`
 
@@ -208,13 +208,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/Ben93kie/SeaDronesSee`
 
-- `Emergency Response, Search And Rescue, And Disaster Mapping` line 717: SeaDronesSee
-- `Maritime USVs And Naval Drone Operations` line 831: SeaDronesSee
+- `Emergency Response, Search And Rescue, And Disaster Mapping` line 715: SeaDronesSee
+- `Maritime USVs And Naval Drone Operations` line 829: SeaDronesSee
 
 ### `https://github.com/DIUx-xView/xView2_baseline`
 
 - `Camouflage Detection And Remote-Sensing Tooling` line 524: xView2 Baseline
-- `Critical Infrastructure Protection And Damage Assessment` line 698: xView2 Baseline
+- `Critical Infrastructure Protection And Damage Assessment` line 696: xView2 Baseline
 
 ### `https://github.com/Fields2Cover/Fields2Cover`
 
@@ -224,7 +224,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/HwangBo94/Anti-UAV410`
 
 - `Counter-UAS Detection Infrastructure` line 459: Anti-UAV410
-- `Research Datasets` line 848: Anti-UAV410
+- `Research Datasets` line 845: Anti-UAV410
 
 ### `https://github.com/JacopoPan/aerial-autonomy-stack`
 
@@ -233,18 +233,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/LoRaMesher/LoRaMesher`
 
-- `Field Communications And Mesh` line 585: LoRaMesher
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 606: LoRaMesher
-
-### `https://github.com/OpenDroneMap/WebODM`
-
-- `Geospatial Intelligence, Mapping, And Imagery` line 664: WebODM
-- `Mission Planning, Survey, And Photogrammetry Workflows` line 240: WebODM
+- `Field Communications And Mesh` line 583: LoRaMesher
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 604: LoRaMesher
 
 ### `https://github.com/OpenHD/wifibroadcast`
 
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 593: OpenHD wifibroadcast
-- `Video, Telemetry Links, And Payload Streaming` line 646: OpenHD wifibroadcast
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 591: OpenHD wifibroadcast
+- `Video, Telemetry Links, And Payload Streaming` line 644: OpenHD wifibroadcast
 
 ### `https://github.com/PX4/PX4-Autopilot`
 
@@ -253,8 +248,8 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/RubyFPV/RubyFPV`
 
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 596: RubyFPV
-- `Video, Telemetry Links, And Payload Streaming` line 649: RubyFPV
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 594: RubyFPV
+- `Video, Telemetry Links, And Payload Streaming` line 647: RubyFPV
 
 ### `https://github.com/SizingLab/FAST-UAV`
 
@@ -263,7 +258,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/StarlingUAS/ProjectStarling`
 
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 573: Project Starling
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 571: Project Starling
 - `Drone Coordination, Deconfliction, And Detect-And-Avoid` line 339: Project Starling
 
 ### `https://github.com/TAK-Product-Center/Server`
@@ -274,7 +269,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/TIERS/wildnav`
 
 - `GPS-Denied Navigation, SLAM, And Terrain Mapping` line 275: WildNav
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 616: WildNav
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 614: WildNav
 
 ### `https://github.com/TRIDENT-2025/TRIDENT`
 
@@ -284,12 +279,17 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/VisDrone/VisDrone-Dataset`
 
 - `Autonomous Perception, Tracking, And Guidance` line 304: VisDrone Dataset
-- `Research Datasets` line 850: VisDrone Dataset
+- `Research Datasets` line 847: VisDrone Dataset
+
+### `https://github.com/WebODM/WebODM`
+
+- `Geospatial Intelligence, Mapping, And Imagery` line 662: WebODM
+- `Mission Planning, Survey, And Photogrammetry Workflows` line 240: WebODM
 
 ### `https://github.com/aau-cns/Ardupilot_Multiagent_Simulation`
 
 - `Drone Coordination, Deconfliction, And Detect-And-Avoid` line 336: Ardupilot Multiagent Simulation
-- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 779: ArduPilot Multiagent Simulation
+- `High-Fidelity Simulation, Digital Twins, And Synthetic Data` line 777: ArduPilot Multiagent Simulation
 
 ### `https://github.com/arall/sigint`
 
@@ -298,8 +298,8 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/azavea/raster-vision`
 
-- `Critical Infrastructure Protection And Damage Assessment` line 703: Raster Vision
-- `Geospatial Intelligence, Mapping, And Imagery` line 679: Raster Vision
+- `Critical Infrastructure Protection And Damage Assessment` line 701: Raster Vision
+- `Geospatial Intelligence, Mapping, And Imagery` line 677: Raster Vision
 
 ### `https://github.com/batear-io/batear`
 
@@ -309,17 +309,22 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/bluenviron/gomavlib`
 
 - `Ground Control And MAVLink` line 206: gomavlib
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 602: gomavlib
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 600: gomavlib
 
 ### `https://github.com/bluenviron/mavp2p`
 
 - `Ground Control And MAVLink` line 207: mavp2p
-- `Video, Telemetry Links, And Payload Streaming` line 653: mavp2p
+- `Video, Telemetry Links, And Payload Streaming` line 651: mavp2p
 
 ### `https://github.com/brian7704/OpenTAKServer`
 
 - `Battlefield C2, Drone Tasking, And Shared Air Picture` line 555: OpenTAKServer
 - `TAK, C2, And Situational Awareness` line 534: OpenTAKServer
+
+### `https://github.com/capstone-insper/drone-swarm-search`
+
+- `Emergency Response, Search And Rescue, And Disaster Mapping` line 717: Drone Swarm Search Environment
+- `Maritime USVs And Naval Drone Operations` line 830: Drone Swarm Search Environment
 
 ### `https://github.com/cyber-defence-campus/RemoteIDReceiver`
 
@@ -338,7 +343,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/dfpc-coe/node-CoT`
 
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 566: node-CoT
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 564: node-CoT
 - `TAK, C2, And Situational Awareness` line 542: node-CoT
 
 ### `https://github.com/dstl/Apex-SAPIENT-Middleware`
@@ -349,12 +354,12 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/dstl/SAPIENT-Middleware-and-Test-Harness`
 
 - `Counter-UAS Detection Infrastructure` line 463: SAPIENT Middleware And Test Harness
-- `Training And Simulation Interoperability` line 765: SAPIENT Middleware And Test Harness
+- `Training And Simulation Interoperability` line 763: SAPIENT Middleware And Test Harness
 
 ### `https://github.com/gnss-sdr/gnss-sdr`
 
 - `Jamming Detection And RF Interference Monitoring` line 366: GNSS-SDR
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 614: GNSS-SDR
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 612: GNSS-SDR
 
 ### `https://github.com/hku-mars/Swarm-LIO2`
 
@@ -363,7 +368,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/hotosm/openaerialmap`
 
-- `Emergency Response, Search And Rescue, And Disaster Mapping` line 723: OpenAerialMap
+- `Emergency Response, Search And Rescue, And Disaster Mapping` line 721: OpenAerialMap
 - `Mission Planning, Survey, And Photogrammetry Workflows` line 246: OpenAerialMap
 
 ### `https://github.com/interuss/dss`
@@ -378,28 +383,23 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/markqvist/RNode_Firmware`
 
-- `Field Communications And Mesh` line 584: RNode Firmware
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 605: RNode Firmware
+- `Field Communications And Mesh` line 582: RNode Firmware
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 603: RNode Firmware
 
 ### `https://github.com/markqvist/Reticulum`
 
-- `Field Communications And Mesh` line 583: Reticulum
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 604: Reticulum
+- `Field Communications And Mesh` line 581: Reticulum
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 602: Reticulum
 
 ### `https://github.com/mavlink-router/mavlink-router`
 
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 599: MAVLink Router
-- `Video, Telemetry Links, And Payload Streaming` line 652: MAVLink Router
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 597: MAVLink Router
+- `Video, Telemetry Links, And Payload Streaming` line 650: MAVLink Router
 
 ### `https://github.com/meshtastic/ATAK-Plugin`
 
 - `Battlefield C2, Drone Tasking, And Shared Air Picture` line 559: Meshtastic ATAK Plugin
 - `TAK, C2, And Situational Awareness` line 538: Meshtastic ATAK Plugin
-
-### `https://github.com/microsoft/torchgeo`
-
-- `Critical Infrastructure Protection And Damage Assessment` line 702: TorchGeo
-- `Geospatial Intelligence, Mapping, And Imagery` line 678: TorchGeo
 
 ### `https://github.com/missioncommand/mil-sym-ts`
 
@@ -413,13 +413,13 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 
 ### `https://github.com/nasa-jpl/open-source-rover`
 
-- `Ground, Surface, And Underwater Robotics` line 789: NASA Open Source Rover
-- `UGV Logistics, CASEVAC, And Ground Robotics` line 795: Open Source Rover
+- `Ground, Surface, And Underwater Robotics` line 787: NASA Open Source Rover
+- `UGV Logistics, CASEVAC, And Ground Robotics` line 793: Open Source Rover
 
 ### `https://github.com/ngageoint/mage-server`
 
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 575: MAGE Server
-- `Geospatial Intelligence, Mapping, And Imagery` line 674: MAGE Server
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 573: MAGE Server
+- `Geospatial Intelligence, Mapping, And Imagery` line 672: MAGE Server
 
 ### `https://github.com/opendroneid/opendroneid-core-c`
 
@@ -449,17 +449,12 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/oscimp/gnss-sdr-1pps`
 
 - `Jamming Detection And RF Interference Monitoring` line 367: gnss-sdr-1pps
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 615: gnss-sdr-1pps
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 613: gnss-sdr-1pps
 
 ### `https://github.com/peterdsharpe/AeroSandbox`
 
 - `Open Hardware, Airframes, And Vehicle Design` line 161: AeroSandbox
 - `Power, Propulsion, And Endurance Modeling` line 176: AeroSandbox
-
-### `https://github.com/pfeinsper/drone-swarm-search`
-
-- `Emergency Response, Search And Rescue, And Disaster Mapping` line 719: Drone Swarm Search Environment
-- `Maritime USVs And Naval Drone Operations` line 832: Drone Swarm Search Environment
 
 ### `https://github.com/pixhawk/Pixhawk-Standards`
 
@@ -479,22 +474,17 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/ros-navigation/navigation2`
 
 - `Guidance, Navigation, And Path Planning` line 264: Navigation2
-- `UGV Logistics, CASEVAC, And Ground Robotics` line 798: Navigation2
+- `UGV Logistics, CASEVAC, And Ground Robotics` line 796: Navigation2
 
 ### `https://github.com/rpng/MINS`
 
 - `GPS-Denied Navigation, SLAM, And Terrain Mapping` line 292: MINS
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 619: MINS
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 617: MINS
 
 ### `https://github.com/rpng/open_vins`
 
 - `GPS-Denied Navigation, SLAM, And Terrain Mapping` line 291: OpenVINS
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 618: OpenVINS
-
-### `https://github.com/snstac/aiscot`
-
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 563: aiscot
-- `Maritime USVs And Naval Drone Operations` line 833: aiscot
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 616: OpenVINS
 
 ### `https://github.com/snstac/pytak`
 
@@ -509,17 +499,22 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/spatialillusions/milsymbol`
 
 - `Air Picture, C2, And Sensor Analysis` line 494: milsymbol
-- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 576: milsymbol
+- `Battlefield C2, Drone Tasking, And Shared Air Picture` line 574: milsymbol
 
 ### `https://github.com/svpcom/wfb-ng`
 
-- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 594: WFB-NG
-- `Video, Telemetry Links, And Payload Streaming` line 648: WFB-NG
+- `Resilient Links, Mesh, And GNSS-Denied Navigation` line 592: WFB-NG
+- `Video, Telemetry Links, And Payload Streaming` line 646: WFB-NG
 
 ### `https://github.com/tbs-trappy/source_one`
 
 - `Drone Hardware And FPV` line 150: TBS Source One
 - `Open Hardware, Airframes, And Vehicle Design` line 166: TBS Source One
+
+### `https://github.com/torchgeo/torchgeo`
+
+- `Critical Infrastructure Protection And Damage Assessment` line 700: TorchGeo
+- `Geospatial Intelligence, Mapping, And Imagery` line 676: TorchGeo
 
 ### `https://github.com/uzh-rpg/agilicious`
 
@@ -534,7 +529,7 @@ GitHub repository-root URLs are normalized without network calls for scheme, hos
 ### `https://github.com/xwmaxwma/rschange`
 
 - `Camouflage Detection And Remote-Sensing Tooling` line 526: rschange
-- `Critical Infrastructure Protection And Damage Assessment` line 700: rschange
+- `Critical Infrastructure Protection And Damage Assessment` line 698: rschange
 
 ## Duplicate Display Names
 
