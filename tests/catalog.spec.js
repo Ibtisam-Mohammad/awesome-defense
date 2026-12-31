@@ -573,6 +573,14 @@ test("comparison changes inside details survive close and browser Back", async (
   }
 });
 
+test("long configuration names fit a narrow workflow view", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/?mode=workflows&workflow=adsb-decoder-to-tak-server");
+  await expect(page.locator(".workflow-record")).toContainText("PYTAK_TLS_CLIENT_CERT");
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("usage reports have bounded claims and link back to their stages", async ({ page }) => {
   await page.goto("/?mode=evidence&class=usage-report");
   const reports = page.locator(".evidence-source-record");

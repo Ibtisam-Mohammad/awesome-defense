@@ -2163,7 +2163,7 @@ select {
 .workflow-feedback a { text-decoration: underline; }
 .workflow-report .icon,
 .workflow-feedback .icon { width: 14px; height: 14px; }
-.workflow-stage-purpose { overflow-wrap: anywhere; }
+.workflow-record { overflow-wrap: anywhere; }
 
 /* Operational views */
 
