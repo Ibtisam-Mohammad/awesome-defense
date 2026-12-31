@@ -47,6 +47,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: comparison
+    attributes:
+      label: What does it add over earlier projects?
+      description: Link the closest alternatives and any upstream project. Describe what is original or substantially more useful and how to verify that difference.
+    validations:
+      required: true
+  - type: textarea
     id: entry
     attributes:
       label: Proposed README entry

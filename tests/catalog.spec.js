@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const W1_SOURCES = 10;
+const W1_SOURCES = 12;
 
 test("loads the catalogue and exposes the curated source", async ({ page }) => {
   await page.goto("/");
@@ -80,9 +80,9 @@ test("workflow data resolves only known resources and evidence sources", async (
     danglingEvidence: [],
     danglingResources: [],
     handoffsSequential: true,
-    sourceCount: 30,
+    sourceCount: 40,
     unknownEvidenceTypes: [],
-    workflowCount: 5,
+    workflowCount: 8,
   });
 });
 
@@ -93,7 +93,7 @@ test("workflows expose boundaries, handoffs, validation, and catalogue provenanc
   if (testInfo.project.name.includes("mobile")) {
     await expect(mobileMode).toHaveValue("workflows");
   } else {
-    await expect(page.getByRole("link", { name: /Workflows 5/ })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("link", { name: /Workflows 8/ })).toHaveAttribute("aria-current", "page");
   }
   await expect(page.getByRole("heading", { name: "Drone survey to orthophoto" })).toBeVisible();
   await expect(page.getByText(/An orthophoto open in QGIS in the right place/)).toBeVisible();
@@ -226,8 +226,8 @@ test("compatibility mode exposes only validated workflow handoffs", async ({ pag
   await page.goto("/?mode=compatibility");
 
   await expect(page.getByRole("heading", { name: "Compatibility" })).toBeVisible();
-  await expect(page.locator(".compatibility-record")).toHaveCount(8);
-  await expect(page.getByText("8 of 8 handoffs")).toBeVisible();
+  await expect(page.locator(".compatibility-record")).toHaveCount(11);
+  await expect(page.getByText("11 of 11 handoffs")).toBeVisible();
   await expect(page.locator('.compatibility-record .evidence-badge[data-evidence-type="cross-source"]').first()).toBeVisible();
 
   await page.getByRole("searchbox", { name: "Search handoffs" }).fill("COPC");
@@ -242,21 +242,21 @@ test("the compatibility map shows every handoff and filters the list by tool", a
   await page.goto("/?mode=compatibility");
 
   const map = page.locator("#compatibility-map");
-  await expect(map.locator("svg")).toHaveCount(4);
-  await expect(map.locator(".flow-node")).toHaveCount(11);
-  await expect(map.locator(".flow-edge")).toHaveCount(8);
+  await expect(map.locator("svg")).toHaveCount(5);
+  await expect(map.locator(".flow-node")).toHaveCount(15);
+  await expect(map.locator(".flow-edge")).toHaveCount(11);
   await expect(map.locator(".flow-edge.is-dashed")).toHaveCount(2);
 
   await map.getByRole("link", { name: "Show the 3 handoffs for OpenDroneMap" }).click();
   await expect(page).toHaveURL(/mode=compatibility.*ct=opendronemap-/);
   await expect(page.getByRole("combobox", { name: "Tool", exact: true })).toHaveValue(/^opendronemap-/);
   await expect(page.locator(".compatibility-record")).toHaveCount(3);
-  await expect(page.getByText("3 of 8 handoffs")).toBeVisible();
-  await expect(map.locator(".flow-node.is-dim")).toHaveCount(7);
+  await expect(page.getByText("3 of 11 handoffs")).toBeVisible();
+  await expect(map.locator(".flow-node.is-dim")).toHaveCount(11);
   await expect(map.locator(".flow-node.is-selected")).toHaveCount(1);
 
   await page.getByRole("button", { name: "Show all" }).click();
-  await expect(page.locator(".compatibility-record")).toHaveCount(8);
+  await expect(page.locator(".compatibility-record")).toHaveCount(11);
   await expect(map.locator(".flow-node.is-dim")).toHaveCount(0);
   await expect(page).not.toHaveURL(/ct=/);
 
@@ -269,15 +269,15 @@ test("evidence mode separates documentation, worked examples, and usage reports"
   await page.goto("/?mode=evidence");
 
   await expect(page.getByRole("heading", { name: "Evidence", exact: true })).toBeVisible();
-  await expect(page.locator("#evidence-metrics > div").first()).toContainText("30");
+  await expect(page.locator("#evidence-metrics > div").first()).toContainText("40");
   await expect(page.locator("#evidence-metrics > div").first()).toContainText("sources checked");
-  await expect(page.locator("#evidence-metrics > div").last()).toContainText("0");
+  await expect(page.locator("#evidence-metrics > div").last()).toContainText("2");
   await expect(page.locator("#evidence-metrics > div").last()).toContainText("real-world use reports");
-  await expect(page.locator(".evidence-source-record")).toHaveCount(30);
+  await expect(page.locator(".evidence-source-record")).toHaveCount(40);
   await expect(page.getByRole("heading", { name: "Reported in use" })).toBeVisible();
 
   await page.getByRole("combobox", { name: "Strength" }).selectOption("worked-example");
-  await expect(page.locator(".evidence-source-record")).toHaveCount(4);
+  await expect(page.locator(".evidence-source-record")).toHaveCount(8);
   await expect(page).toHaveURL(/mode=evidence&class=worked-example/);
   await expect(page.getByRole("link", { name: "ODMdata example datasets" })).toHaveAttribute("href", /OpenDroneMap\/ODMdata/);
 });
@@ -573,7 +573,47 @@ test("comparison changes inside details survive close and browser Back", async (
   }
 });
 
+test("long configuration names fit a narrow workflow view", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/?mode=workflows&workflow=adsb-decoder-to-tak-server");
+  await expect(page.locator(".workflow-record")).toContainText("PYTAK_TLS_CLIENT_CERT");
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("usage reports have bounded claims and link back to their stages", async ({ page }) => {
+  await page.goto("/?mode=evidence&class=usage-report");
+  const reports = page.locator(".evidence-source-record");
+  await expect(reports).toHaveCount(2);
+  await expect(reports.first()).toContainText("Training exercise");
+  const incident = reports.filter({ hasText: "Almaty" });
+  await expect(incident).toContainText("QGIS only");
+  await incident.getByRole("button", { name: "OpenAerialMap basemap in QGIS" }).click();
+  await expect(page.locator(".workflow-stage .workflow-report").last()).toContainText("Almaty");
+  await expect(page.getByRole("link", { name: /Report a result/ })).toHaveAttribute("href", /workflow=oam-qgis-basemap/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("sample run results stay attached to the tested recipes", async ({ page }) => {
+  for (const [id, result] of [["px4-battery-csv", "2,480 rows"], ["wntr-net1-pressure", "25 hourly rows"]]) {
+    await page.goto("/?mode=workflows&workflow=" + id);
+    await expect(page.getByLabel("System requirements")).toBeVisible();
+    await expect(page.locator(".workflow-sample-section .workflow-report")).toContainText(result);
+    await expect(page.getByRole("link", { name: "Repeat the sample checks" })).toHaveAttribute("href", /docs\/reproduction.md/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.goto("/?mode=workflows&workflow=px4-log-to-flight-review");
+  await expect(page.getByRole("heading", { name: "PX4 flight log review" })).toBeVisible();
+  await expect(page.locator(".workflow-sample-section .workflow-report")).toHaveCount(0);
+});
+
 test("empty evidence results explain the category and provide a reset", async ({ page }) => {
+  await page.route("**/catalog.json*", async (route) => {
+    const response = await route.fetch();
+    const json = await response.json();
+    json.workflowSources = json.workflowSources.filter((source) => source.evidenceClass !== "usage-report");
+    await route.fulfill({ response, json });
+  });
   await page.goto("/?mode=evidence&class=usage-report");
   await expect(page.locator("#evidence-source-list")).toContainText("named organisation");
   await page.getByRole("button", { name: "Show all sources" }).click();

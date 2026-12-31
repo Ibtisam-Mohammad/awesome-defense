@@ -22,6 +22,14 @@ Everything else is judged on its merits when it arrives. If you are unsure wheth
 
 ## Quality Bar
 
+An addition must offer an original contribution or substantial practical value beyond the closest existing options. Speed of development, AI assistance, project age and star counts do not decide inclusion.
+
+For a new resource, identify its closest predecessors, including relevant projects outside this list. Link the upstream project for forks or adaptations. Explain what someone can now do, what was reused and how to verify the difference. A working example, reproducible comparison, original dataset or specific practitioner report can demonstrate value. A new interface, renamed fork or small feature on its own rarely qualifies. A small change can qualify if it removes a major barrier and the submission demonstrates that outcome.
+
+Maintainers compare the implementation, history, attribution and licence with earlier work. Record the comparison and a reproducible observation in the review. Describe unexplained overlap as an open question unless there is evidence of copying. Hold submissions with unresolved provenance or unsupported claims. Keep the catalogue description limited to demonstrated capabilities.
+
+If you tried a recipe, [report a result or correction](https://github.com/Ibtisam-Mohammad/awesome-defense/issues/new?template=workflow-feedback.yml). Include failures and version differences. Never upload private logs or sensitive details.
+
 These are about whether an entry earns its place, not whether it is allowed:
 
 - No spam, SEO pages, affiliate links, or link farms.

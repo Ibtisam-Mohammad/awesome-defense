@@ -406,6 +406,11 @@ function matchingWorkflows() {
   return state.catalogue.workflows.filter((workflow) => {
     const text = normalize([
       workflow.title, workflow.summary, workflow.outcome, workflow.category,
+      ...workflow.requirements.map((item) => item.text),
+      ...workflow.stages.flatMap((stage) => (stage.usageReports || []).map((id) => {
+        const report = indexes.workflowSources.get(id);
+        return [report.organisation, report.context, ...report.supports].join(" ");
+      })),
       ...workflow.stages.flatMap((stage) => [stage.title, ...stage.inputs, ...stage.outputs]),
       ...workflow.handoffs.flatMap((edge) => [edge.artifact, edge.mapLabel, edge.label]),
     ].join(" "));
@@ -524,6 +529,11 @@ function evidenceClassBadge(classId) {
   return `<span class="evidence-class-badge" data-evidence-class="${escapeHtml(classId)}" title="${escapeHtml(definition.description)}">
     ${escapeHtml(definition.label)}
   </span>`;
+}
+
+function reportContext(source) {
+  if (source.evidenceClass !== "usage-report") return "";
+  return `<p><strong>${escapeHtml(source.organisation)}</strong> · ${escapeHtml(formatReviewDate(source.published))}<br>${escapeHtml(source.context)}</p>`;
 }
 
 function sourceTypeLabel(typeId) {
@@ -682,6 +692,15 @@ function renderWorkflowStage(stage, handoff, stageIndex) {
           <ul>${checks}</ul>
         </div>
         ${evidenceLinks(otherSources, "Also see")}
+        ${(stage.usageReports || []).map((id) => {
+          const source = indexes.workflowSources.get(id);
+          return `<aside class="workflow-report">
+            <h6>Reported use of ${escapeHtml(resource.name)}</h6>
+            ${reportContext(source)}
+            <p>${escapeHtml(source.supports.join(" "))}</p>
+            ${evidenceLinks([id])}
+          </aside>`;
+        }).join("")}
       </div>
     </section>
     ${handoffMarkup}
@@ -715,6 +734,12 @@ function renderWorkflow() {
     ${evidenceLinks(item.evidence)}
   </li>`).join("");
   const limitations = noteList(workflow.limitations);
+  const run = workflow.reproduction;
+  const feedback = new URLSearchParams({
+    template: "workflow-feedback.yml",
+    title: "Workflow feedback – " + workflow.title,
+    workflow: workflow.id,
+  });
   const alternatives = noteList(workflow.alternatives || []);
   const sampleData = (workflow.sampleData || []).map((sample) => `<li>
     <div>
@@ -743,6 +768,7 @@ function renderWorkflow() {
           <p>${escapeHtml(source.publisher)} · checked ${escapeHtml(formatReviewDate(source.accessed))}</p>
           ${evidenceClassBadge(source.evidenceClass)}
         </div>
+        ${reportContext(source)}
         <ul>${source.supports.map((claim) => `<li>${escapeHtml(claim)}</li>`).join("")}</ul>
       </div>
     </li>`;
@@ -779,6 +805,7 @@ function renderWorkflow() {
           <h4 id="workflow-assumptions-title">Before you start</h4>
         </div>
       </div>
+      <ul class="workflow-limitations" aria-label="System requirements">${noteList(workflow.requirements)}</ul>
       <ul class="workflow-assumptions">
         ${workflow.assumptions.map((assumption) => `<li>${escapeHtml(assumption)}</li>`).join("")}
       </ul>
@@ -829,7 +856,16 @@ function renderWorkflow() {
         </div>
       </div>
       <ul class="workflow-sample-list">${sampleData}</ul>
+      ${run ? `<aside class="workflow-report">
+        <h5>Sample run · ${escapeHtml(formatReviewDate(run.date))}</h5>
+        <p>${escapeHtml(run.environment)}</p>
+        <p><strong>${escapeHtml(run.result)}</strong></p>
+        <p>${escapeHtml(run.scope)}</p>
+        <a href="${REPOSITORY_URL}/blob/main/docs/reproduction.md" target="_blank" rel="noreferrer">Repeat the sample checks ${icon("external")}</a>
+      </aside>` : ""}
     </section>` : ""}
+
+    <p class="workflow-feedback"><a href="${REPOSITORY_URL}/issues/new?${escapeHtml(feedback.toString())}" target="_blank" rel="noreferrer">Report a result or correction ${icon("external")}</a> Share only public, non-sensitive details.</p>
 
     <section class="workflow-record-section source-ledger-section" aria-labelledby="workflow-sources-title">
       <div class="workflow-section-heading">
@@ -852,7 +888,7 @@ function collectEvidenceIds(value) {
   if (Array.isArray(value)) return value.flatMap(collectEvidenceIds);
   if (!value || typeof value !== "object") return [];
   return Object.entries(value).flatMap(([key, child]) => (
-    key === "evidence" && Array.isArray(child) ? child : collectEvidenceIds(child)
+    (key === "evidence" || key === "usageReports") && Array.isArray(child) ? child : collectEvidenceIds(child)
   ));
 }
 
@@ -1281,7 +1317,7 @@ function renderEvidence() {
       </header>
       <div class="evidence-source-body">
         <div>
-          ${source.evidenceClass === "usage-report" ? `<p>${escapeHtml(source.organisation)} · ${escapeHtml(formatReviewDate(source.published))}<br>${escapeHtml(source.context)}</p>` : ""}
+          ${reportContext(source)}
           <strong>What it supports</strong>
           <ul>${source.supports.map((claim) => `<li>${escapeHtml(claim)}</li>`).join("")}</ul>
         </div>

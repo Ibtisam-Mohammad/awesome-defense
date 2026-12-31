@@ -1,0 +1,54 @@
+name: Catalogue maintenance
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 7 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Check evidence links, samples and review dates
+        id: evidence
+        run: python scripts/check_evidence.py --report evidence.md
+      - name: Check repository changes and refresh the candidate snapshot
+        id: metadata
+        if: ${{ !cancelled() && steps.evidence.outcome != 'skipped' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_github_facts.py --report metadata.md
+      - name: Build a reviewable patch
+        if: ${{ !cancelled() && steps.metadata.outcome == 'success' }}
+        run: |
+          python scripts/build_site_data.py
+          python scripts/build_site_data.py --check
+          git diff --check -- data/github.json public/catalog.json
+          git diff -- data/github.json public/catalog.json > refresh.patch
+      - name: Publish review summary
+        if: always()
+        run: |
+          echo "Base commit $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          for file in evidence.md metadata.md; do
+            if [ -f "$file" ]; then cat "$file" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: catalogue-review-${{ github.run_id }}
+          path: |
+            evidence.md
+            metadata.md
+            refresh.patch
+          retention-days: 30
+          if-no-files-found: error

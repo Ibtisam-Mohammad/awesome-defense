@@ -1,6 +1,6 @@
 # Catalogue Website
 
-The website is a static catalogue and workflow interface generated from `README.md` and `data/workflows.json`. Resource curation stays in the README; task recipes and their primary-source evidence stay in the workflow data file. `public/catalog.json` is a build artifact committed only so drift can be detected during review.
+The website is a static catalogue and workflow interface generated from `README.md` and `data/workflows.json`. Resource curation stays in the README. The workflow data includes requirements, stage-specific usage reports and bounded [sample runs](reproduction.md). The [weekly maintenance job](maintenance.md#weekly-review) checks the sources and prepares a metadata patch. Commit the generated `public/catalog.json` to detect drift during review.
 
 The generated index groups the catalogue's 49 domains into capability families, preserves every README appearance for provenance, and exposes stable resource deep links. The capability taxonomy lives in `scripts/build_site_data.py`; generation fails when a domain is missing from it or mapped more than once.
 
