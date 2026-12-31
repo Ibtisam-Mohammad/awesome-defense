@@ -1565,7 +1565,7 @@ function syncSavedButtons() {
     button.setAttribute("aria-label", `${saved ? "Remove" : "Save"} ${resource.name} ${saved ? "from" : "to"} shortlist`);
     button.title = saved ? "Remove from shortlist" : "Save to shortlist";
     const label = button.querySelector("[data-save-label]");
-    if (label) label.textContent = saved ? "Saved" : "Save";
+    if (label) label.textContent = saved ? "Remove" : "Save";
   });
 }
 
@@ -1578,8 +1578,8 @@ function toggleSaved(resourceId) {
   const persisted = persistSavedIds();
   updateShortlistSummary();
 
+  syncSavedButtons();
   if (state.savedOnly) render();
-  else syncSavedButtons();
   if (elements.shortlistDialog.open) renderShortlist();
   showToast(persisted
     ? `${resource.name} ${removing ? "removed from" : "saved to"} shortlist`
@@ -1679,7 +1679,7 @@ function renderResourceDialog(resource) {
           Open project ${icon("external")}
         </a>
         <button class="secondary-action save-resource-button" type="button" data-save-resource="${escapeHtml(resource.id)}" aria-pressed="${saved}">
-          ${icon("bookmark")} <span data-save-label>${saved ? "Saved" : "Save"}</span>
+          ${icon("bookmark")} <span data-save-label>${saved ? "Remove" : "Save"}</span>
         </button>
         <button class="secondary-action compare-resource-button" type="button" data-compare-resource="${escapeHtml(resource.id)}" aria-pressed="${compared}" ${compareFull ? "disabled" : ""}>
           ${icon("columns")} <span>${compared ? "Compared" : compareFull ? "Compare full" : "Compare"}</span>
