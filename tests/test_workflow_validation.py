@@ -69,6 +69,13 @@ class WorkflowValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "absolute HTTPS URL"):
             self.build_with(document)
 
+    def test_long_map_label_is_rejected(self):
+        document = copy.deepcopy(self.document)
+        document["workflows"][0]["handoffs"][0]["mapLabel"] = "Photos with GPS positions in JPG"
+
+        with self.assertRaisesRegex(ValueError, "fits on a diagram arrow"):
+            self.build_with(document)
+
     def test_compatibility_edges_resolve_adjacent_resources(self):
         catalog = self.build_with(copy.deepcopy(self.document))
 
@@ -84,6 +91,7 @@ class WorkflowValidationTests(unittest.TestCase):
                 and item["toResourceId"] == edge["toResourceId"]
             )
             self.assertEqual(handoff["artifact"], edge["artifact"])
+            self.assertEqual(handoff["mapLabel"], edge["mapLabel"])
 
 
 if __name__ == "__main__":

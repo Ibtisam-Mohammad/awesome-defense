@@ -2476,6 +2476,196 @@ select {
   color: var(--ruby);
 }
 
+/* Flow diagrams: tools and the handoffs between them */
+
+.flow-map {
+  --flow-bg: var(--canvas);
+  margin: 0;
+}
+
+.flow-canvas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 40px;
+}
+
+.flow-canvas[data-orientation="vertical"] {
+  gap: 20px 24px;
+}
+
+.flow-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.flow-node rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke var(--transition), fill var(--transition);
+}
+
+.flow-node-label {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flow-node-badge {
+  fill: var(--ruby);
+}
+
+.flow-node-badge-text {
+  fill: var(--on-ruby);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+a.flow-node,
+a.flow-edge {
+  cursor: pointer;
+  outline: none;
+}
+
+a.flow-node:hover rect,
+a.flow-node:focus-visible rect {
+  stroke: var(--ruby);
+  stroke-width: 1.5;
+}
+
+a.flow-node:focus-visible rect {
+  stroke-width: 2.5;
+}
+
+.flow-node.is-selected rect {
+  fill: var(--ruby-tint);
+  stroke: var(--ruby);
+  stroke-width: 1.5;
+}
+
+.flow-edge-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.flow-edge.is-dashed .flow-edge-line {
+  stroke-dasharray: 5 4;
+}
+
+.flow-edge-arrow {
+  fill: var(--muted);
+}
+
+.flow-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+}
+
+.flow-edge-label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--flow-bg);
+  stroke-linejoin: round;
+  stroke-width: 6px;
+}
+
+a.flow-edge:hover .flow-edge-line,
+a.flow-edge:focus-visible .flow-edge-line {
+  stroke: var(--ruby);
+}
+
+a.flow-edge:hover .flow-edge-arrow,
+a.flow-edge:focus-visible .flow-edge-arrow {
+  fill: var(--ruby);
+}
+
+a.flow-edge:hover .flow-edge-label,
+a.flow-edge:focus-visible .flow-edge-label {
+  fill: var(--ruby);
+}
+
+.flow-node.is-dim,
+.flow-edge.is-dim {
+  opacity: 0.25;
+}
+
+.flow-node,
+.flow-edge {
+  transition: opacity var(--transition);
+}
+
+.flow-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.flow-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-legend-line path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.flow-legend-line.is-dashed path {
+  stroke-dasharray: 5 4;
+}
+
+.flow-caption-hint {
+  color: var(--faint);
+}
+
+.flow-caption-hint button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.flow-caption-hint button:hover {
+  color: var(--ruby);
+}
+
+.workflow-map {
+  margin-top: 20px;
+}
+
+.compatibility-map {
+  margin: 16px 0 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.workflow-stage-item,
+.workflow-handoff {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.workflow-stage-item:focus,
+.workflow-handoff:focus {
+  outline: none;
+}
+
 .evidence-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3645,6 +3835,10 @@ body:has(dialog[open]) {
 
   .compatibility-record {
     display: block;
+  }
+
+  .compatibility-map {
+    padding: 12px;
   }
 
   .compatibility-record-index {

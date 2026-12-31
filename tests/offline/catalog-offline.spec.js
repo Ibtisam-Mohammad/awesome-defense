@@ -46,6 +46,15 @@ test("the production catalogue remains searchable offline", async ({ context, pa
     await page.goto("./?mode=compatibility", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Compatibility", exact: true })).toBeVisible();
     await expect(page.locator(".compatibility-record")).toHaveCount(8);
+    const map = page.locator("#compatibility-map");
+    await expect(map.locator(".flow-node")).toHaveCount(11);
+    const toolLinkPath = await map.locator("a.flow-node").first().evaluate(
+      (link) => new URL(link.getAttribute("href"), window.location.href).pathname,
+    );
+    expect(toolLinkPath).toBe("/awesome-defense/");
+    await map.getByRole("link", { name: "Show the 3 handoffs for OpenDroneMap" }).click();
+    await expect(page.locator(".compatibility-record")).toHaveCount(3);
+    await expect(page).toHaveURL(/\/awesome-defense\/\?mode=compatibility&ct=opendronemap-/);
 
     await page.getByRole("link", { name: "Catalogue", exact: true }).click();
     const search = page.getByRole("searchbox", { name: "Search the catalogue" });

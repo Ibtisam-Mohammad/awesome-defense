@@ -1,6 +1,7 @@
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/source-code-pro/wght.css";
 import { registerSW } from "virtual:pwa-register";
+import { drawFlow } from "./flow.js";
 import "./styles.css";
 
 const PAGE_SIZE = 48;
@@ -25,8 +26,11 @@ const elements = {
   compareStatus: document.querySelector("#compare-status"),
   compatibilityEvidenceFilter: document.querySelector("#compatibility-evidence-filter"),
   compatibilityList: document.querySelector("#compatibility-list"),
+  compatibilityMap: document.querySelector("#compatibility-map"),
+  compatibilityMapCaption: document.querySelector("#compatibility-map-caption"),
   compatibilitySearch: document.querySelector("#compatibility-search"),
   compatibilityStatus: document.querySelector("#compatibility-status"),
+  compatibilityToolFilter: document.querySelector("#compatibility-tool-filter"),
   domainCountLabel: document.querySelector("#domain-count-label"),
   domainNav: document.querySelector("#domain-nav"),
   domainTotal: document.querySelector("#domain-total"),
@@ -79,6 +83,7 @@ const state = {
   compareTouched: false,
   compatibilityEvidence: "",
   compatibilityQuery: "",
+  compatibilityTool: "",
   evidenceClass: "",
   featured: false,
   group: "",
@@ -239,6 +244,7 @@ function readUrlState() {
   if (compareIds.length) state.compareIds = compareIds;
   else if (!state.compareIds.length && !state.compareTouched) state.compareIds = defaultCompareIds();
   state.compatibilityQuery = params.get("cq") || "";
+  state.compatibilityTool = mappedTools().has(params.get("ct")) ? params.get("ct") : "";
   state.compatibilityEvidence = state.catalogue.evidenceTypes[params.get("ce")]
     ? params.get("ce")
     : "";
@@ -277,6 +283,7 @@ function writeUrlState(mode = "replace") {
     if (state.compareIds.length) params.set("compare", state.compareIds.join(","));
   } else if (state.mode === "compatibility") {
     if (state.compatibilityQuery) params.set("cq", state.compatibilityQuery);
+    if (state.compatibilityTool) params.set("ct", state.compatibilityTool);
     if (state.compatibilityEvidence) params.set("ce", state.compatibilityEvidence);
   } else if (state.mode === "evidence") {
     if (state.evidenceClass) params.set("class", state.evidenceClass);
@@ -464,6 +471,44 @@ function evidenceLinks(sourceIds, label) {
   return `<p class="evidence-links"><span>${escapeHtml(heading)}:</span> ${links}</p>`;
 }
 
+function flowLegend(evidenceTypes) {
+  const samples = { direct: "", "cross-source": " is-dashed" };
+  return [...new Set(evidenceTypes)]
+    .filter((type) => state.catalogue.evidenceTypes[type])
+    .sort((left, right) => Object.keys(samples).indexOf(left) - Object.keys(samples).indexOf(right))
+    .map((type) => `<span class="flow-legend-item" title="${escapeHtml(state.catalogue.evidenceTypes[type].description)}">
+      <svg class="flow-legend-line${samples[type] ?? ""}" viewBox="0 0 28 8" width="28" height="8" aria-hidden="true"><path d="M0 4 H28" /></svg>
+      ${escapeHtml(state.catalogue.evidenceTypes[type].label)}
+    </span>`).join("");
+}
+
+function workflowGraph(workflow) {
+  return {
+    nodes: workflow.stages.map((stage, index) => {
+      const resource = indexes.resources.get(stage.resourceId);
+      return {
+        id: stage.id,
+        label: resource?.name || stage.title,
+        badge: String(index + 1),
+        href: `#workflow-step-${stage.id}`,
+        data: { flowTarget: `workflow-step-${stage.id}` },
+        ariaLabel: `Step ${index + 1}, ${resource?.name || ""}: ${stage.title}`,
+        title: `Step ${index + 1}: ${stage.title}`,
+      };
+    }),
+    edges: workflow.handoffs.map((handoff, index) => ({
+      from: handoff.from,
+      to: handoff.to,
+      label: handoff.mapLabel,
+      dashed: handoff.evidenceType !== "direct",
+      href: `#workflow-handoff-${index + 1}`,
+      data: { flowTarget: `workflow-handoff-${index + 1}` },
+      ariaLabel: `Handoff: ${handoff.artifact}`,
+      title: `${handoff.artifact} (${state.catalogue.evidenceTypes[handoff.evidenceType]?.label || handoff.evidenceType})`,
+    })),
+  };
+}
+
 function workflowDataList(title, items) {
   return `<div class="workflow-data-list">
     <strong>${escapeHtml(title)}</strong>
@@ -504,7 +549,7 @@ function renderWorkflowStage(stage, handoff, stageIndex) {
     </div>
   </li>`).join("");
 
-  const handoffMarkup = handoff ? `<div class="workflow-handoff" data-relationship-type="${escapeHtml(handoff.relationshipType)}">
+  const handoffMarkup = handoff ? `<div class="workflow-handoff" id="workflow-handoff-${stageIndex + 1}" tabindex="-1" data-relationship-type="${escapeHtml(handoff.relationshipType)}">
     <div class="handoff-rail" aria-hidden="true">
       <span></span>
       <svg class="icon"><use href="#icon-file"></use></svg>
@@ -524,7 +569,7 @@ function renderWorkflowStage(stage, handoff, stageIndex) {
     </div>
   </div>` : "";
 
-  return `<li class="workflow-stage-item">
+  return `<li class="workflow-stage-item" id="workflow-step-${escapeHtml(stage.id)}" tabindex="-1">
     <section class="workflow-stage" aria-labelledby="workflow-stage-${escapeHtml(stage.id)}">
       <div class="workflow-stage-rail" aria-hidden="true">
         <span>${stageIndex + 1}</span>
@@ -632,6 +677,12 @@ function renderWorkflow() {
       </div>
       <h3 id="workflow-detail-title">${escapeHtml(workflow.title)}</h3>
       <p class="workflow-summary">${escapeHtml(workflow.summary)}</p>
+      <figure class="flow-map workflow-map">
+        <div class="flow-canvas" id="workflow-map"></div>
+        ${workflow.handoffs.some((handoff) => handoff.evidenceType !== "direct")
+          ? `<figcaption class="flow-caption">${flowLegend(workflow.handoffs.map((handoff) => handoff.evidenceType))}</figcaption>`
+          : ""}
+      </figure>
       <dl class="workflow-facts">
         <div><dt>Steps</dt><dd>${workflow.stages.length}</dd></div>
         <div><dt>Tools</dt><dd>${workflow.resourceIds.length}</dd></div>
@@ -711,6 +762,7 @@ function renderWorkflow() {
       <ol class="workflow-source-ledger">${sources}</ol>
     </section>
   </div>`;
+  drawFlow(elements.workflowDetail.querySelector("#workflow-map"), workflowGraph(workflow));
   attachAvatarFallbacks(elements.workflowDetail);
 }
 
@@ -949,10 +1001,17 @@ function renderCompare() {
   attachAvatarFallbacks(elements.compareOutput);
 }
 
+function mappedTools() {
+  return new Set(state.catalogue.compatibility.flatMap((edge) => [edge.fromResourceId, edge.toResourceId]));
+}
+
 function filteredCompatibility() {
   const query = normalize(state.compatibilityQuery.trim());
   return state.catalogue.compatibility.filter((edge) => {
     if (state.compatibilityEvidence && edge.evidenceType !== state.compatibilityEvidence) return false;
+    if (state.compatibilityTool
+      && edge.fromResourceId !== state.compatibilityTool
+      && edge.toResourceId !== state.compatibilityTool) return false;
     if (!query) return true;
     const producer = indexes.resources.get(edge.fromResourceId);
     const consumer = indexes.resources.get(edge.toResourceId);
@@ -968,11 +1027,77 @@ function filteredCompatibility() {
   });
 }
 
+function compatibilityGraph(shownEdges) {
+  const shown = new Set(shownEdges.map((edge) => edge.id));
+  const filtering = shown.size !== state.catalogue.compatibility.length;
+  const nodes = new Map();
+  const links = new Map();
+  for (const edge of state.catalogue.compatibility) {
+    const producer = indexes.resources.get(edge.fromResourceId);
+    const consumer = indexes.resources.get(edge.toResourceId);
+    if (!producer || !consumer) continue;
+    for (const resource of [producer, consumer]) {
+      if (!nodes.has(resource.id)) nodes.set(resource.id, { resource, shown: false, count: 0 });
+      nodes.get(resource.id).count += 1;
+      if (shown.has(edge.id)) nodes.get(resource.id).shown = true;
+    }
+    // Two workflows can document the same pair; draw it once.
+    const key = `${producer.id} ${consumer.id}`;
+    if (!links.has(key)) links.set(key, { from: producer.id, to: consumer.id, labels: [], titles: [], documented: false, shown: false });
+    const link = links.get(key);
+    if (!link.labels.includes(edge.mapLabel)) link.labels.push(edge.mapLabel);
+    link.titles.push(`${edge.artifact} (${state.catalogue.evidenceTypes[edge.evidenceType]?.label || edge.evidenceType})`);
+    link.documented ||= edge.evidenceType === "direct";
+    link.shown ||= shown.has(edge.id);
+  }
+
+  return {
+    nodes: [...nodes.values()].map(({ resource, shown: active, count }) => ({
+      id: resource.id,
+      label: resource.name,
+      href: `?mode=compatibility&ct=${encodeURIComponent(resource.id)}`,
+      data: { mapTool: resource.id },
+      ariaLabel: state.compatibilityTool === resource.id
+        ? `${resource.name}, selected. Show all handoffs`
+        : `Show the ${count} ${count === 1 ? "handoff" : "handoffs"} for ${resource.name}`,
+      title: state.compatibilityTool === resource.id ? "Show all handoffs" : `Show only ${resource.name}`,
+      selected: state.compatibilityTool === resource.id,
+      dim: filtering && !active,
+    })),
+    edges: [...links.values()].map((link) => ({
+      from: link.from,
+      to: link.to,
+      label: link.labels.join(" / "),
+      dashed: !link.documented,
+      title: `${indexes.resources.get(link.from).name} to ${indexes.resources.get(link.to).name}: ${link.titles.join("; ")}`,
+      dim: filtering && !link.shown,
+    })),
+  };
+}
+
+function renderCompatibilityToolFilter() {
+  const tools = [...mappedTools()]
+    .map((id) => indexes.resources.get(id))
+    .filter(Boolean)
+    .sort((left, right) => left.name.localeCompare(right.name));
+  elements.compatibilityToolFilter.innerHTML = [
+    '<option value="">All tools</option>',
+    ...tools.map((resource) => `<option value="${escapeHtml(resource.id)}">${escapeHtml(resource.name)}</option>`),
+  ].join("");
+  elements.compatibilityToolFilter.value = state.compatibilityTool;
+}
+
 function renderCompatibility() {
   const edges = filteredCompatibility();
   elements.compatibilitySearch.value = state.compatibilityQuery;
   elements.compatibilityEvidenceFilter.value = state.compatibilityEvidence;
+  renderCompatibilityToolFilter();
   elements.compatibilityStatus.textContent = `${edges.length} of ${state.catalogue.compatibility.length} ${edges.length === 1 ? "handoff" : "handoffs"}`;
+  drawFlow(elements.compatibilityMap, compatibilityGraph(edges));
+  elements.compatibilityMapCaption.innerHTML = `${flowLegend(state.catalogue.compatibility.map((edge) => edge.evidenceType))}
+    <span class="flow-caption-hint">${state.compatibilityTool
+      ? `Showing ${escapeHtml(indexes.resources.get(state.compatibilityTool)?.name || "")}. <button type="button" data-map-tool="">Show all</button>`
+      : "Pick a tool to see only its handoffs."}</span>`;
   if (!edges.length) {
     elements.compatibilityList.innerHTML = `<div class="empty-state">
       <span class="empty-index">00</span>
@@ -986,7 +1111,7 @@ function renderCompatibility() {
     const producer = indexes.resources.get(edge.fromResourceId);
     const consumer = indexes.resources.get(edge.toResourceId);
     if (!producer || !consumer) return "";
-    return `<article class="compatibility-record">
+    return `<article class="compatibility-record" id="handoff-${escapeHtml(edge.id)}">
       <div class="compatibility-record-index">${index + 1}</div>
       <div class="compatibility-endpoint">
         <span>From</span>
@@ -1599,7 +1724,15 @@ function bindModeEvents() {
 
   elements.workflowDetail.addEventListener("click", (event) => {
     const details = event.target.closest("button[data-open-resource]");
+    const jump = event.target.closest("[data-flow-target]");
     if (details) openResource(details.dataset.openResource);
+    else if (jump) {
+      event.preventDefault();
+      const target = document.getElementById(jump.dataset.flowTarget);
+      if (!target) return;
+      target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+      target.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -1632,6 +1765,30 @@ function bindOperationalEvents() {
     renderCompatibility();
     writeUrlState();
   });
+  elements.compatibilityToolFilter.addEventListener("change", (event) => {
+    state.compatibilityTool = event.target.value;
+    renderCompatibility();
+    writeUrlState();
+  });
+  const selectMappedTool = (event) => {
+    const tool = event.target.closest("[data-map-tool]");
+    if (!tool) return;
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const resourceId = tool.dataset.mapTool;
+    const hadFocus = tool.contains(document.activeElement) || tool === document.activeElement;
+    state.compatibilityTool = resourceId && state.compatibilityTool !== resourceId ? resourceId : "";
+    renderCompatibility();
+    writeUrlState();
+    if (hadFocus) {
+      const again = resourceId
+        ? elements.compatibilityMap.querySelector(`[data-map-tool="${CSS.escape(resourceId)}"]`)
+        : elements.compatibilityToolFilter;
+      again?.focus({ preventScroll: true });
+    }
+  };
+  elements.compatibilityMap.addEventListener("click", selectMappedTool);
+  elements.compatibilityMapCaption.addEventListener("click", selectMappedTool);
   elements.compatibilityList.addEventListener("click", (event) => {
     const details = event.target.closest("button[data-open-resource]");
     const workflow = event.target.closest("button[data-open-workflow]");

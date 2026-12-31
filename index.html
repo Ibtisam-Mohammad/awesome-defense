@@ -391,8 +391,16 @@
               <option value="cross-source">Format match</option>
             </select>
           </label>
+          <label for="compatibility-tool-filter">
+            <span>Tool</span>
+            <select id="compatibility-tool-filter"></select>
+          </label>
           <span class="toolbar-status" id="compatibility-status" aria-live="polite"></span>
         </div>
+        <figure class="flow-map compatibility-map">
+          <div class="flow-canvas" id="compatibility-map"></div>
+          <figcaption class="flow-caption" id="compatibility-map-caption"></figcaption>
+        </figure>
         <div class="compatibility-list" id="compatibility-list"></div>
       </section>
 

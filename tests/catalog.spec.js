@@ -128,6 +128,25 @@ test("workflows expose boundaries, handoffs, validation, and catalogue provenanc
   await expect(page).not.toHaveURL(/mode=workflows/);
 });
 
+test("each workflow opens with a diagram that jumps to its steps", async ({ page }) => {
+  await page.goto("/?mode=workflows");
+
+  const map = page.locator("#workflow-map");
+  await expect(map.locator(".flow-node")).toHaveCount(3);
+  await expect(map.locator(".flow-edge")).toHaveCount(2);
+  await expect(map.locator(".flow-edge.is-dashed")).toHaveCount(1);
+  await expect(map.locator(".flow-edge-label")).toHaveText(["Geotagged photos", "GeoTIFF"]);
+  await expect(page.locator(".workflow-map .flow-caption")).toContainText("Format match");
+
+  await map.getByRole("link", { name: /Step 2, OpenDroneMap/ }).click();
+  await expect(page.locator("#workflow-step-process-images")).toBeFocused();
+  await expect(page).not.toHaveURL(/#/);
+
+  await page.goto("/?mode=workflows&workflow=px4-log-to-flight-review");
+  await expect(page.locator("#workflow-map .flow-edge-label")).toHaveText(["ULog (.ulg)"]);
+  await expect(page.locator(".workflow-map .flow-caption")).toHaveCount(0);
+});
+
 test("compare mode reports documented facts without assigning scores", async ({ page }) => {
   await page.goto("/?mode=compare");
 
@@ -192,10 +211,37 @@ test("compatibility mode exposes only validated workflow handoffs", async ({ pag
 
   await page.getByRole("searchbox", { name: "Search handoffs" }).fill("COPC");
   await expect(page.locator(".compatibility-record")).toHaveCount(1);
-  await expect(page.getByText("COPC point cloud (.copc.laz)")).toBeVisible();
+  await expect(page.locator(".compatibility-list").getByText("COPC point cloud (.copc.laz)")).toBeVisible();
   await page.locator(".compatibility-record").getByRole("button", { name: "Drone point cloud into QGIS" }).click();
   await expect(page).toHaveURL(/mode=workflows.*workflow=odm-point-cloud-to-qgis/);
   await expect(page.getByRole("heading", { name: "Drone point cloud into QGIS" })).toBeVisible();
+});
+
+test("the compatibility map shows every handoff and filters the list by tool", async ({ page }) => {
+  await page.goto("/?mode=compatibility");
+
+  const map = page.locator("#compatibility-map");
+  await expect(map.locator("svg")).toHaveCount(4);
+  await expect(map.locator(".flow-node")).toHaveCount(11);
+  await expect(map.locator(".flow-edge")).toHaveCount(8);
+  await expect(map.locator(".flow-edge.is-dashed")).toHaveCount(2);
+
+  await map.getByRole("link", { name: "Show the 3 handoffs for OpenDroneMap" }).click();
+  await expect(page).toHaveURL(/mode=compatibility.*ct=opendronemap-/);
+  await expect(page.getByRole("combobox", { name: "Tool", exact: true })).toHaveValue(/^opendronemap-/);
+  await expect(page.locator(".compatibility-record")).toHaveCount(3);
+  await expect(page.getByText("3 of 8 handoffs")).toBeVisible();
+  await expect(map.locator(".flow-node.is-dim")).toHaveCount(7);
+  await expect(map.locator(".flow-node.is-selected")).toHaveCount(1);
+
+  await page.getByRole("button", { name: "Show all" }).click();
+  await expect(page.locator(".compatibility-record")).toHaveCount(8);
+  await expect(map.locator(".flow-node.is-dim")).toHaveCount(0);
+  await expect(page).not.toHaveURL(/ct=/);
+
+  await page.getByRole("combobox", { name: "Tool", exact: true }).selectOption({ label: "TAK Server" });
+  await expect(page.locator(".compatibility-record")).toHaveCount(1);
+  await expect(page).toHaveURL(/ct=tak-server-/);
 });
 
 test("evidence mode separates documentation, worked examples, and usage reports", async ({ page }) => {

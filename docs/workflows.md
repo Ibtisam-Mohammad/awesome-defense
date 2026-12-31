@@ -40,7 +40,7 @@ Examples:
 1. Define the task and its bounded outcome. Avoid broad outcomes such as "mission ready" or "operational system."
 2. Add official sources and write only the claims each source directly supports.
 3. Add stages using canonical project URLs from `README.md`.
-4. Add one handoff for every adjacent stage. Name the artifact, transfer method, relationship type, and evidence type.
+4. Add one handoff for every adjacent stage. Name the artifact, transfer method, relationship type, and evidence type, and give it a `mapLabel` of 24 characters or fewer for the diagram arrow, such as `GeoTIFF` or `CoT over TLS`.
 5. Add operator checks, validation gates, assumptions, and sourced limitations. If a source documents another way to reach the same result (a different tool, a built-in option, a manual fallback), add it under `alternatives`; it appears on the page as "Other ways to do it".
 6. Set the review date, run `npm run catalog`, and inspect the generated workflow in the website.
 7. Add public sample data only when a primary source publishes or indexes it, and state the limits of the sample.

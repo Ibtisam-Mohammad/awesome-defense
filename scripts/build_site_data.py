@@ -196,6 +196,7 @@ def clean_description(description: str) -> str:
     return re.sub(r"\s+", " ", description)
 
 
+MAP_LABEL_LIMIT = 24
 GITHUB_NON_REPOS = {"orgs", "topics", "collections", "search", "sponsors", "marketplace", "features"}
 
 
@@ -465,10 +466,15 @@ def validate_workflow_data(
                 require_string(handoff.get("to"), f"Workflow {workflow_id} handoff to"),
             )
             actual_edges.append(edge)
-            for field in ("label", "method", "artifact", "relationshipType", "explanation"):
+            for field in ("label", "method", "artifact", "mapLabel", "relationshipType", "explanation"):
                 require_string(
                     handoff.get(field),
                     f"Workflow {workflow_id} handoff {edge[0]} to {edge[1]} {field}",
+                )
+            if len(handoff["mapLabel"]) > MAP_LABEL_LIMIT:
+                raise ValueError(
+                    f"Workflow {workflow_id} handoff {edge[0]} to {edge[1]} mapLabel "
+                    f"must be {MAP_LABEL_LIMIT} characters or fewer so it fits on a diagram arrow"
                 )
             if handoff.get("evidenceType") not in evidence_types:
                 raise ValueError(
@@ -501,6 +507,7 @@ def validate_workflow_data(
                     "label": handoff["label"],
                     "method": handoff["method"],
                     "artifact": handoff["artifact"],
+                    "mapLabel": handoff["mapLabel"],
                     "relationshipType": handoff["relationshipType"],
                     "evidenceType": handoff["evidenceType"],
                     "explanation": handoff["explanation"],
