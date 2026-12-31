@@ -25,6 +25,10 @@
     }
   },
   "sourceTypes": {
+    "public-usage-report": {
+      "label": "Public usage report",
+      "description": "A named organisation describes its own use of a tool in a dated public account."
+    },
     "official-documentation": {
       "label": "Documentation",
       "description": "Documentation or a README controlled by the project maintainer."

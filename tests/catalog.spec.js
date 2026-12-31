@@ -149,12 +149,22 @@ test("each workflow opens with a diagram that jumps to its steps", async ({ page
 
 test("compare mode reports documented facts without assigning scores", async ({ page }) => {
   await page.goto("/?mode=compare");
+  await expect(page.locator("#compare-status")).toHaveText("0 of 4 selected");
+  await page.getByRole("button", { name: "Load example" }).click();
 
   await expect(page.getByRole("heading", { name: "Compare", exact: true })).toBeVisible();
   await expect(page.getByText(/Side by side catalogue placement/)).toBeVisible();
   await expect(page.locator(".comparison-table thead th")).toHaveCount(4);
+  if (page.viewportSize().width <= 820) {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+    const table = page.locator(".comparison-scroll");
+    expect(await table.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
   await expect(page.getByRole("rowheader", { name: "Works with" })).toBeVisible();
-  await expect(page.getByText("Sends to PDAL: Georeferenced point cloud (LAZ)")).toBeVisible();
+  const transfer = page.locator(".comparison-table li").filter({ hasText: "Shared format to PDAL" });
+  await expect(transfer).toContainText("Format match");
+  await expect(transfer.getByRole("link")).toHaveAttribute("href", /mode=compatibility#handoff-/);
+  await expect(page.locator(".comparison-table")).toContainText("Manual transfer from QGroundControl");
   await expect(page.getByText("Not documented", { exact: true })).toHaveCount(0);
 
   const selectedBefore = await page.locator("#compare-selection > span").count();
@@ -164,6 +174,17 @@ test("compare mode reports documented facts without assigning scores", async ({ 
 
   await page.getByRole("button", { name: /Inspect/ }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("each comparison evidence link opens the matching compatibility record", async ({ page }) => {
+  await page.goto("/?mode=compare");
+  await page.getByRole("button", { name: "Load example" }).click();
+  const link = page.locator(".comparison-table li a").first();
+  const fragment = (await link.getAttribute("href")).split("#")[1];
+  await link.click();
+  const record = page.locator(`.compatibility-record[id="${fragment}"]`);
+  await expect(record).toBeFocused();
+  await expect(record).toBeInViewport();
 });
 
 test("compare shows GitHub facts for tools outside the workflows", async ({ page }) => {
@@ -312,6 +333,7 @@ test("search, tag filters, and clear state work together", async ({ page }) => {
   await expect(page.getByTestId("result-count")).toContainText("1 resource");
 
   await page.getByRole("button", { name: "Clear search" }).click();
+  if (await page.locator("#toggle-quick").isVisible()) await page.locator("#toggle-quick").click();
   await page.getByRole("button", { name: "Filter by Dataset" }).click();
   await expect(page).toHaveURL(/tags=Dataset/);
   await expect(page.getByTestId("result-count")).toContainText("resources");
@@ -382,10 +404,12 @@ test("resource records expose provenance, related entries, and stable deep links
 test("the shortlist persists and exports a working set", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Search the catalogue" }).fill("ArduPilot");
-  await expect(page.getByTestId("result-count")).toHaveText("17 resources");
+  await expect(page).toHaveURL(/q=ArduPilot/);
+  await expect(page.getByRole("article").first().locator("h3")).toHaveText("ArduPilot");
   await page.getByRole("button", { name: "Save ArduPilot to shortlist", exact: true }).click();
   await expect(page.locator("#shortlist-count")).toHaveText("1");
 
+  if (await page.locator("#toggle-quick").isVisible()) await page.locator("#toggle-quick").click();
   const savedOnly = page.getByRole("checkbox", { name: /Saved 1/ });
   await savedOnly.focus();
   await savedOnly.press("Space");
@@ -460,4 +484,96 @@ test("mobile layout stays within the viewport", async ({ page }) => {
     viewport: document.documentElement.clientWidth,
   }));
   expect(landscape.body).toBeLessThanOrEqual(landscape.viewport);
+});
+
+test("workflow titles, formats and repository facts are searchable", async ({ page }) => {
+  await page.goto("/");
+  const search = page.locator("#catalog-search");
+  for (const q of ["orthophoto", "drone survey to orthophoto", "COPC"]) {
+    await search.fill(q);
+    await expect.poll(() => new URL(page.url()).searchParams.get("q")).toBe(q);
+    await expect(page.locator("#workflow-results a").first()).toBeVisible();
+    await expect(page.getByRole("article").first()).toBeVisible();
+  }
+  await search.fill("GPL-3.0");
+  await expect(page).toHaveURL(/q=GPL-3.0/);
+  await expect(page.getByRole("article").first()).toBeVisible();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await page.locator(".fact-filters summary").click();
+  await page.locator("#filter-license").selectOption("MIT");
+  await page.locator("#filter-language").selectOption("Python");
+  await expect(page).toHaveURL(/license=MIT&language=Python/);
+  await page.reload();
+  await expect(page.locator("#filter-language")).toHaveValue("Python");
+  await expect(page.getByRole("article").first()).toBeVisible();
+  await page.getByRole("button", { name: "Clear all filters" }).click();
+  await page.locator(".fact-filters summary").click();
+  await page.locator("#filter-maintenance").selectOption("Archived");
+  await expect(page).toHaveURL(/maintenance=Archived/);
+  await expect(page.getByRole("article").first()).toBeVisible();
+});
+
+test("blocked storage permits browsing, theme changes and in-memory saving", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Access denied", "SecurityError"); },
+    });
+  });
+  await page.goto("/");
+  await page.locator("#grid-view").click();
+  await page.locator("#theme-toggle").click();
+  await page.getByRole("button", { name: "Save ArduPilot to shortlist", exact: true }).click();
+  await expect(page.locator("#shortlist-count")).toHaveText("1");
+  await expect(page.getByRole("status")).toContainText("this tab only");
+  await page.locator("#catalog-search").fill("QGIS");
+  await expect(page).toHaveURL(/q=QGIS/);
+  await expect(page.getByRole("article").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("returning from a later record retains the loaded range and focus", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Load more" }).click();
+  const cards = page.getByRole("article");
+  const inspect = cards.nth(70).locator(".details-button");
+  await inspect.click();
+  await page.getByRole("button", { name: "Close resource details" }).click();
+  await expect(page).not.toHaveURL(/resource=/);
+  await expect(cards).toHaveCount(96);
+  await expect(inspect).toBeFocused();
+  await expect(inspect).toBeInViewport();
+  await page.goForward();
+  await expect(page.locator("#resource-dialog")).toBeVisible();
+  await page.goBack();
+  await expect(cards).toHaveCount(96);
+  await expect(inspect).toBeFocused();
+});
+
+test("comparison changes inside details survive close and browser Back", async ({ page }) => {
+  await page.goto("/?mode=compare");
+  const catalogue = await page.request.get("/catalog.json").then((r) => r.json());
+  const ids = ["ArduPilot", "Open-DIS"].map((name) => catalogue.resources.find((r) => r.name === name).id);
+  for (const id of ids) {
+    await page.locator("#compare-resource-picker").selectOption(id);
+    await page.locator("#compare-resource-add").click();
+  }
+  await expect(page.locator(".comparison-table")).toContainText("GitHub profile or organisation");
+  for (const [i, id] of ids.entries()) {
+    await page.locator(`#comparison-output [data-open-resource="${id}"]`).click();
+    await page.locator("#resource-dialog .compare-resource-button").click();
+    if (i === 0) await page.getByRole("button", { name: "Close resource details" }).click();
+    else await page.goBack();
+    await expect(page).not.toHaveURL(/resource=/);
+    await expect(page.locator("#compare-selection > span")).toHaveCount(1 - i);
+    expect(new URL(page.url()).searchParams.get("compare")).toBe(i === 0 ? ids[1] : null);
+  }
+});
+
+test("empty evidence results explain the category and provide a reset", async ({ page }) => {
+  await page.goto("/?mode=evidence&class=usage-report");
+  await expect(page.locator("#evidence-source-list")).toContainText("named organisation");
+  await page.getByRole("button", { name: "Show all sources" }).click();
+  await expect(page.locator(".evidence-source-record").first()).toBeVisible();
 });

@@ -6,7 +6,7 @@
   --panel-strong: #e3dfd8;
   --ink: #1a1917;
   --muted: #5c5955;
-  --faint: #76726b;
+  --faint: #635e58;
   --line: #e3dfd8;
   --line-strong: #c9c4bb;
   --ruby: #9b1b30;
@@ -38,7 +38,7 @@
   --panel-strong: #2b2926;
   --ink: #f1eee8;
   --muted: #b3aea6;
-  --faint: #8a857d;
+  --faint: #aaa49c;
   --line: #2f2d29;
   --line-strong: #45423c;
   --ruby: #e0687a;
@@ -1114,6 +1114,7 @@ select {
 }
 
 .resource-context button {
+  min-height: 24px;
   min-width: 0;
   max-width: 100%;
   padding: 0;
@@ -1158,6 +1159,8 @@ select {
 }
 
 .resource-heading h3 a {
+  display: inline-block;
+  min-height: 24px;
   text-decoration: none;
 }
 
@@ -1200,6 +1203,8 @@ select {
 }
 
 .resource-tags button {
+  min-width: 24px;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2167,6 +2172,8 @@ select {
 }
 
 .operational-toolbar select {
+  overflow: hidden;
+  text-overflow: ellipsis;
   max-width: 460px;
 }
 
@@ -2830,6 +2837,7 @@ a.flow-edge:focus-visible .flow-edge-label {
 
 .evidence-workflow-links button {
   display: flex;
+  color: var(--ink);
   min-height: 34px;
   align-items: center;
   justify-content: space-between;
@@ -3534,6 +3542,48 @@ body:has(dialog[open]) {
 
 /* Responsive */
 
+/* Catalogue discovery */
+#toggle-quick, .mobile-compare-name { display: none; }
+
+.fact-filters {
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.fact-filters summary {
+  width: fit-content;
+  cursor: pointer;
+  padding-block: 10px;
+  font-weight: 500;
+}
+
+.fact-filters summary:hover, .fact-filters[open] summary { color: var(--ruby); }
+
+.fact-filters > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 12px;
+}
+
+.fact-filters label { display: grid; gap: 5px; }
+.fact-filters select { width: 100%; min-width: 0; }
+.fact-filters p, #workflow-results p { margin: 8px 0 12px; color: var(--muted); font-size: 13px; }
+
+#workflow-results:not([hidden]) {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 14px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+#workflow-results h3 { margin: 0 0 4px; font-size: 15px; }
+#workflow-results a, .comparison-table li a { color: var(--ruby); font-weight: 500; }
+#workflow-results a { display: inline-flex; align-items: center; gap: 8px; }
+.comparison-table li a { display: block; text-decoration: underline; text-underline-offset: 3px; }
+.compatibility-record { scroll-margin-top: calc(var(--header-height) + 15px); }
+
 @media (min-width: 1200px) {
   .resource-grid[data-view="grid"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3579,8 +3629,57 @@ body:has(dialog[open]) {
     gap: 12px;
   }
 
+  #toggle-quick {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    padding: 0;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: 13px;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+  }
+
+  #toggle-quick::after { content: "+"; }
+  #toggle-quick[aria-expanded="true"]::after { content: "−"; }
+  #toggle-quick[aria-expanded="false"] + .quick-filters { display: none; }
+  .fact-filters summary { padding-block: 10px; }
+
+  /* Stack each field by resource so long values never require a horizontal swipe. */
+  .operational-toolbar, .operational-toolbar label {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .operational-toolbar, .operational-toolbar label, .operational-toolbar select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .comparison-table, .comparison-table :is(thead, tbody, tr, th, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .comparison-table thead th:first-child { display: none; }
+  .compare-selection > span { max-width: 100%; overflow-wrap: anywhere; }
+  .comparison-table tbody th {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--ink);
+    background: var(--panel);
+    font-weight: 600;
+  }
+
+  .comparison-table :is(th, td) { border-right: none; padding: 10px 12px; }
+  .comparison-table tbody tr:last-child td:not(:last-child) { border-bottom: 1px solid var(--line); }
+  .mobile-compare-name { display: block; color: var(--ruby); font-size: 13px; margin-bottom: 4px; }
+
   .intro {
-    padding-top: 28px;
+    padding-top: 18px;
   }
 
   .intro h1 {
@@ -3822,7 +3921,7 @@ body:has(dialog[open]) {
 
   .operational-toolbar select {
     width: 100%;
-    max-width: none;
+    max-width: 100%;
   }
 
   .operational-toolbar .primary-action {

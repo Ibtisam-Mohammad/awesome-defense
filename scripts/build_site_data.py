@@ -338,6 +338,12 @@ def validate_workflow_data(
             raise ValueError(f"Workflow source {source_id} uses an unknown source type")
         if source.get("evidenceClass") not in evidence_classes:
             raise ValueError(f"Workflow source {source_id} uses an unknown evidence class")
+        if source["evidenceClass"] == "usage-report":
+            if source["type"] != "public-usage-report":
+                raise ValueError(f"Workflow source {source_id} requires a public usage report")
+            for field in ("organisation", "context", "published"):
+                require_string(source.get(field), f"Workflow source {source_id} {field}")
+            datetime.date.fromisoformat(source["published"])
         source_url = require_string(source.get("url"), f"Workflow source {source_id} url")
         parsed_url = urllib.parse.urlsplit(source_url)
         if parsed_url.scheme != "https" or not parsed_url.netloc:
@@ -354,6 +360,7 @@ def validate_workflow_data(
             ) from error
         require_string_list(source.get("supports"), f"Workflow source {source_id} supports")
 
+    source_urls = {item["id"]: item["url"].split("#", 1)[0].rstrip("/") for item in sources}
     workflows = document.get("workflows")
     if not isinstance(workflows, list) or not workflows:
         raise ValueError("Workflow data must contain at least one workflow")
@@ -486,6 +493,10 @@ def validate_workflow_data(
                 source_ids,
                 f"Workflow {workflow_id} handoff {edge[0]} to {edge[1]} evidence",
             )
+            if handoff["evidenceType"] == "cross-source":
+                distinct_sources = {source_urls[ref] for ref in handoff["evidence"]}
+                if len(distinct_sources) < 2:
+                    raise ValueError(f"Workflow {workflow_id} format match requires two distinct sources")
         if actual_edges != expected_edges:
             raise ValueError(
                 f"Workflow {workflow_id} handoffs must follow the declared stage order"

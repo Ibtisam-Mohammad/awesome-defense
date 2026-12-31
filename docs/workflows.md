@@ -21,13 +21,13 @@ The generated catalogue also derives a compatibility index from adjacent workflo
 
 `worked-example` requires concrete sample data, commands, or an exercised sequence published by a maintainer. It is stronger reproducibility evidence, but it is not evidence of field use.
 
-`usage-report` is reserved for a named organization's public account of using a resource in a real activity. No source should receive this class from repository popularity, a feature list, or an anonymous comment.
+`usage-report` is reserved for a named organization's public account of using a resource in a real activity. Use the `public-usage-report` source type with `organisation`, `context` and an ISO `published` date. No source should receive this class from repository popularity, a feature list, or an anonymous comment.
 
 ## Evidence Types
 
 `direct` means the cited primary source explicitly supports the capability, output, or handoff shown.
 
-`cross-source` means separate primary sources document the producer and consumer sides of a shared artifact. The website labels this as a format-backed inference and does not claim native integration.
+`cross-source` means separate primary sources document the producer and consumer sides of a shared artifact. The build requires two distinct source URLs. Reviewers must verify that each side is covered. The website labels this as a format-backed inference and does not claim native integration.
 
 Examples:
 

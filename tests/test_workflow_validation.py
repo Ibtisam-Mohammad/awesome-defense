@@ -62,6 +62,23 @@ class WorkflowValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown evidence class"):
             self.build_with(document)
 
+    def test_one_source_cannot_establish_a_format_match(self):
+        document = copy.deepcopy(self.document)
+        handoff = document["workflows"][0]["handoffs"][0]
+        handoff["evidence"] = handoff["evidence"][:1]
+        with self.assertRaisesRegex(ValueError, "two distinct sources"):
+            self.build_with(document)
+
+    def test_usage_reports_require_a_named_user_and_context(self):
+        document = copy.deepcopy(self.document)
+        source = document["sources"][0]
+        source["evidenceClass"] = "usage-report"
+        with self.assertRaisesRegex(ValueError, "public usage report"):
+            self.build_with(document)
+        source["type"] = "public-usage-report"
+        with self.assertRaisesRegex(ValueError, "organisation"):
+            self.build_with(document)
+
     def test_sample_data_requires_absolute_https_url(self):
         document = copy.deepcopy(self.document)
         document["workflows"][0]["sampleData"][0]["url"] = "./sample.zip"

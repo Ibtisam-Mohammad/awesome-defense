@@ -847,7 +847,7 @@
 - [VisDrone Dataset](https://github.com/VisDrone/VisDrone-Dataset) - Aerial image and video object detection and tracking benchmark resources. `Dataset`
 - [Drone-detection-dataset](https://github.com/DroneDetectionThesis/Drone-detection-dataset) - IR, visible, and audio drone-detection data. `Dataset`
 - [EuRoC MAV Dataset](https://projects.asl.ethz.ch/datasets/euroc-mav/) - Visual-inertial MAV datasets for SLAM and state-estimation research. `Dataset`
-- [UZH FPV Drone Racing Dataset](https://fpv.ifi.uzh.ch/datasets/) - Visual-inertial, event-camera, ground-truth, and FPV data for aggressive drone-racing state-estimation research. `Dataset`
+- [UZH FPV Drone Racing Dataset](https://github.com/uzh-rpg/uzh_fpv_open) - University of Zurich companion code and dataset reference for drone-racing state-estimation research with visual, inertial and ground-truth measurements. `Dataset` `OSS`
 
 ## Related Topics To Watch
 

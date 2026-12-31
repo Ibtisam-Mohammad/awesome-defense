@@ -1453,7 +1453,7 @@
     },
     "espressif/esp-idf": {
       "name": "espressif/esp-idf",
-      "stars": 19897,
+      "stars": 19898,
       "pushed": "2026-12-30",
       "created": "2016-08-17",
       "archived": false,
@@ -1826,7 +1826,7 @@
     },
     "gqrx-sdr/gqrx": {
       "name": "gqrx-sdr/gqrx",
-      "stars": 3743,
+      "stars": 3744,
       "pushed": "2026-11-23",
       "created": "2010-10-28",
       "archived": false,
@@ -5519,6 +5519,17 @@
       "fork": false,
       "license": null,
       "language": "TeX",
+      "release": null
+    },
+    "uzh-rpg/uzh_fpv_open": {
+      "name": "uzh-rpg/uzh_fpv_open",
+      "stars": 63,
+      "pushed": "2020-11-13",
+      "created": "2020-05-04",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "Python",
       "release": null
     },
     "valentinomario/lidar-visual-inertial-slam": {

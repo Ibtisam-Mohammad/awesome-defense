@@ -13,7 +13,12 @@
     <link rel="apple-touch-icon" href="./pwa-192x192.png" />
     <script>
       (() => {
-        const saved = localStorage.getItem("awesome-defence-theme");
+        let saved;
+        try {
+          saved = localStorage.getItem("awesome-defence-theme");
+        } catch {
+          // The system theme also works when browser storage is unavailable.
+        }
         const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
       })();
@@ -235,7 +240,7 @@
               type="search"
               inputmode="search"
               autocomplete="off"
-              placeholder="Search tools, workflows, standards, datasets"
+              placeholder="Search tools or workflows"
             />
             <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
               <svg class="icon"><use href="#icon-x"></use></svg>
@@ -293,7 +298,8 @@
             </div>
           </div>
 
-          <div class="quick-filters" aria-label="Quick filters">
+          <button type="button" id="toggle-quick" class="text-button" aria-expanded="false" aria-controls="quick-filters">Tags and shortlist</button>
+          <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
             <div class="binary-filters">
               <label class="featured-toggle">
                 <input id="featured-only" type="checkbox" />
@@ -309,11 +315,21 @@
             <div class="tag-filters" id="tag-filters"></div>
           </div>
 
+          <details class="fact-filters">
+            <summary>Licence, language and maintenance</summary>
+            <div>
+              <label>Licence<select id="filter-license" data-fact="license"></select></label>
+              <label>Language<select id="filter-language" data-fact="language"></select></label>
+              <label>Maintenance<select id="filter-maintenance" data-fact="maintenance"></select></label>
+            </div>
+            <p id="fact-note"></p>
+          </details>
           <div class="active-filter-row" id="active-filter-row" hidden>
             <div id="active-filters" class="active-filters"></div>
             <button class="text-button" id="clear-filters" type="button">Clear all filters</button>
           </div>
 
+          <section id="workflow-results" aria-label="Matching workflows" hidden></section>
           <div class="resource-grid" id="resource-grid" aria-busy="true">
             <div class="loading-state" role="status">Loading</div>
           </div>
@@ -533,7 +549,7 @@
     <div class="status-toast" id="status-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <noscript>
-      <div class="noscript">Search needs JavaScript. The full list is in the project README.</div>
+      <div class="noscript">Search needs JavaScript. <a href="https://github.com/Ibtisam-Mohammad/awesome-defense">Read the full list on GitHub</a>.</div>
     </noscript>
     <script type="module" src="/src/main.js"></script>
   </body>

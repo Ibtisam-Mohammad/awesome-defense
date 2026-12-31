@@ -13,7 +13,7 @@
     "compatibilityCount": 8,
     "directCompatibilityCount": 6,
     "githubFetched": "2026-12-31",
-    "githubResourceCount": 459,
+    "githubResourceCount": 460,
     "evidencedResourceCount": 11
   },
   "groups": [
@@ -456,7 +456,7 @@
       "id": "oss",
       "name": "OSS",
       "description": "Open-source software with a visible open-source license.",
-      "count": 344
+      "count": 345
     },
     {
       "id": "source-available",
@@ -2003,7 +2003,7 @@
       "githubOwner": "espressif",
       "order": 36,
       "github": {
-        "stars": 19897,
+        "stars": 19898,
         "pushed": "2026-12-30",
         "archived": false,
         "fork": false,
@@ -9296,7 +9296,7 @@
       "githubOwner": "gqrx-sdr",
       "order": 210,
       "github": {
-        "stars": 3743,
+        "stars": 3744,
         "pushed": "2026-11-23",
         "archived": false,
         "fork": false,
@@ -20725,11 +20725,12 @@
     {
       "id": "uzh-fpv-drone-racing-dataset-500181c",
       "name": "UZH FPV Drone Racing Dataset",
-      "url": "https://fpv.ifi.uzh.ch/datasets/",
-      "canonicalUrl": "https://fpv.ifi.uzh.ch/datasets/",
-      "description": "Visual-inertial, event-camera, ground-truth, and FPV data for aggressive drone-racing state-estimation research.",
+      "url": "https://github.com/uzh-rpg/uzh_fpv_open",
+      "canonicalUrl": "https://github.com/uzh-rpg/uzh_fpv_open",
+      "description": "University of Zurich companion code and dataset reference for drone-racing state-estimation research with visual, inertial and ground-truth measurements.",
       "tags": [
-        "Dataset"
+        "Dataset",
+        "OSS"
       ],
       "sections": [
         "Research Datasets"
@@ -20737,14 +20738,23 @@
       "appearances": [
         {
           "section": "Research Datasets",
-          "description": "Visual-inertial, event-camera, ground-truth, and FPV data for aggressive drone-racing state-estimation research.",
+          "description": "University of Zurich companion code and dataset reference for drone-racing state-estimation research with visual, inertial and ground-truth measurements.",
           "sourceLine": 850
         }
       ],
       "featured": false,
-      "host": "fpv.ifi.uzh.ch",
-      "githubOwner": null,
+      "host": "github.com",
+      "githubOwner": "uzh-rpg",
       "order": 491,
+      "github": {
+        "stars": 63,
+        "pushed": "2020-11-13",
+        "archived": false,
+        "fork": false,
+        "license": "GPL-3.0",
+        "language": "Python",
+        "release": null
+      },
       "primarySection": "Research Datasets",
       "groups": [
         "foundations"
@@ -20777,6 +20787,10 @@
     }
   },
   "sourceTypes": {
+    "public-usage-report": {
+      "label": "Public usage report",
+      "description": "A named organisation describes its own use of a tool in a dated public account."
+    },
     "official-documentation": {
       "label": "Documentation",
       "description": "Documentation or a README controlled by the project maintainer."

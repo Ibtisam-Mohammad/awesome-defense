@@ -77,10 +77,30 @@ const elements = {
   workflowNavCount: document.querySelector("#workflow-nav-count"),
 };
 
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    // Keep the in-memory selection even if the browser denies access or is full.
+    return false;
+  }
+}
+
+const factFilters = [...document.querySelectorAll("select[data-fact]")];
+const workflowResults = document.querySelector("#workflow-results");
 const state = {
   catalogue: null,
   compareIds: [],
-  compareTouched: false,
+  facts: {},
   compatibilityEvidence: "",
   compatibilityQuery: "",
   compatibilityTool: "",
@@ -95,7 +115,7 @@ const state = {
   section: "",
   sort: "curated",
   tags: new Set(),
-  view: localStorage.getItem("awesome-defence-view") === "grid" ? "grid" : "list",
+  view: readPreference("awesome-defence-view") === "grid" ? "grid" : "list",
   visible: PAGE_SIZE,
   workflowId: "",
 };
@@ -126,6 +146,10 @@ function updateWithTransition(update, type) {
 
   document.documentElement.dataset.viewTransition = type;
   const transition = document.startViewTransition(update);
+  // Starting a new transition interrupts the previous animation but still applies its update.
+  transition.ready.catch((error) => {
+    if (error.name !== "AbortError") console.warn("View transition unavailable", error);
+  });
   transition.finished.finally(() => {
     if (document.documentElement.dataset.viewTransition === type) {
       delete document.documentElement.dataset.viewTransition;
@@ -184,7 +208,7 @@ function resourceMark(resource, modifier = "") {
 
 function loadSavedIds() {
   try {
-    const stored = JSON.parse(localStorage.getItem(SHORTLIST_KEY) || "[]");
+    const stored = JSON.parse(readPreference(SHORTLIST_KEY) || "[]");
     return Array.isArray(stored) ? stored.filter((value) => typeof value === "string") : [];
   } catch {
     return [];
@@ -192,7 +216,7 @@ function loadSavedIds() {
 }
 
 function persistSavedIds() {
-  localStorage.setItem(SHORTLIST_KEY, JSON.stringify([...state.saved]));
+  return storePreference(SHORTLIST_KEY, JSON.stringify([...state.saved]));
 }
 
 function buildIndexes() {
@@ -210,7 +234,6 @@ function buildIndexes() {
   );
 
   state.saved = new Set(loadSavedIds().filter((id) => indexes.resources.has(id)));
-  persistSavedIds();
 }
 
 function defaultCompareIds() {
@@ -221,7 +244,7 @@ function defaultCompareIds() {
     .slice(0, 3);
 }
 
-function readUrlState() {
+function readUrlState({ keepComparison = false } = {}) {
   const params = new URLSearchParams(window.location.search);
   const availableTags = new Set(state.catalogue.tags.map((tag) => tag.name));
   const section = params.get("section") || "";
@@ -239,10 +262,13 @@ function readUrlState() {
     .map((id) => id.trim())
     .filter((id, index, values) => indexes.resources.has(id) && values.indexOf(id) === index)
     .slice(0, MAX_COMPARE_RESOURCES);
-  // Only catalogue URLs without a compare list reach this branch on back/forward;
-  // they must not wipe a selection made in this session.
-  if (compareIds.length) state.compareIds = compareIds;
-  else if (!state.compareIds.length && !state.compareTouched) state.compareIds = defaultCompareIds();
+  // Closing a dialog must keep edits made inside it, even when the list is now empty.
+  if (!keepComparison && (state.mode === "compare" || params.has("compare"))) state.compareIds = compareIds;
+  for (const select of factFilters) {
+    const key = select.dataset.fact;
+    const value = params.get(key);
+    state.facts[key] = [...select.options].some((option) => option.value === value) ? value : "";
+  }
   state.compatibilityQuery = params.get("cq") || "";
   state.compatibilityTool = mappedTools().has(params.get("ct")) ? params.get("ct") : "";
   state.compatibilityEvidence = state.catalogue.evidenceTypes[params.get("ce")]
@@ -269,7 +295,7 @@ function readUrlState() {
   state.resourceId = indexes.resources.has(resourceId) ? resourceId : "";
   state.sort = params.get("sort") === "az" ? "az" : "curated";
   if (["grid", "list"].includes(params.get("view"))) state.view = params.get("view");
-  state.visible = PAGE_SIZE;
+  state.visible = history.state?.visible || PAGE_SIZE;
 }
 
 function writeUrlState(mode = "replace") {
@@ -289,6 +315,9 @@ function writeUrlState(mode = "replace") {
     if (state.evidenceClass) params.set("class", state.evidenceClass);
   } else {
     if (state.query) params.set("q", state.query);
+    for (const [key, value] of Object.entries(state.facts)) {
+      if (value) params.set(key, value);
+    }
     if (state.group) params.set("group", state.group);
     if (state.section) params.set("section", state.section);
     if (state.tags.size) params.set("tags", [...state.tags].join(","));
@@ -299,12 +328,14 @@ function writeUrlState(mode = "replace") {
   }
   if (state.resourceId) params.set("resource", state.resourceId);
   const query = params.toString();
-  const url = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+  const hash = location.hash.startsWith("#handoff-") && state.mode !== "compatibility" ? "" : location.hash;
+  const url = `${window.location.pathname}${query ? `?${query}` : ""}${hash}`;
   const historyState = mode === "push" && state.resourceId
     ? { resourceDialog: true }
     : state.resourceId && history.state?.resourceDialog
       ? { resourceDialog: true }
       : {};
+  historyState.visible = state.visible;
   history[`${mode}State`](historyState, "", url);
 }
 
@@ -317,12 +348,13 @@ function searchScore(resource, query) {
   if (!terms.length) return 0;
 
   const name = normalize(resource.name);
-  const description = normalize(resource.description);
+  const description = normalize(resource.appearances.map((entry) => entry.description).join(" "));
   const sections = normalize(resource.sections.join(" "));
   const tags = normalize(resource.tags.join(" "));
   const groups = normalize(resource.groups.map((id) => indexes.groups.get(id)?.title || "").join(" "));
   const host = normalize(resource.host);
-  const fullText = `${name} ${description} ${sections} ${tags} ${groups} ${host}`;
+  const metadata = normalize([resource.github?.license, resource.github?.language].join(" "));
+  const fullText = `${name} ${description} ${sections} ${tags} ${groups} ${host} ${metadata}`;
 
   if (!terms.every((term) => fullText.includes(term))) return -1;
 
@@ -339,16 +371,61 @@ function searchScore(resource, query) {
   }, 0);
 }
 
-function filteredResources() {
+function factValue(resource, key) {
+  const facts = resource.github;
+  if (!facts) return "Unknown";
+  if (key === "maintenance") {
+    if (facts.archived) return "Archived";
+    if (!facts.pushed) return "Unknown";
+    const days = (Date.parse(state.catalogue.meta.githubFetched) - Date.parse(facts.pushed)) / 86400000;
+    if (!Number.isFinite(days)) return "Unknown";
+    return days <= 365 ? "Pushed within a year" : "Last push over a year ago";
+  }
+  return facts[key] && facts[key] !== "NOASSERTION" ? facts[key] : "Unknown";
+}
+
+function setupFactFilters() {
+  for (const select of factFilters) {
+    const key = select.dataset.fact;
+    const values = uniqueValues(state.catalogue.resources.map((resource) => factValue(resource, key)));
+    select.add(new Option("All", ""));
+    for (const value of values.sort((a, b) => a.localeCompare(b))) select.add(new Option(value, value));
+    select.addEventListener("change", () => {
+      state.facts[key] = select.value;
+      resetVisible();
+      render();
+    });
+  }
+  document.querySelector("#fact-note").textContent =
+    `GitHub snapshot from ${formatReviewDate(state.catalogue.meta.githubFetched)}. Unknown includes entries without repository data.`;
+}
+
+function matchingWorkflows() {
+  if (!state.query) return [];
+  const terms = normalize(state.query).split(/\s+/).filter(Boolean);
+  return state.catalogue.workflows.filter((workflow) => {
+    const text = normalize([
+      workflow.title, workflow.summary, workflow.outcome, workflow.category,
+      ...workflow.stages.flatMap((stage) => [stage.title, ...stage.inputs, ...stage.outputs]),
+      ...workflow.handoffs.flatMap((edge) => [edge.artifact, edge.mapLabel, edge.label]),
+    ].join(" "));
+    return terms.every((term) => text.includes(term));
+  });
+}
+
+function filteredResources(workflows) {
   const matches = [];
+  const related = new Set(workflows.flatMap((workflow) => workflow.resourceIds));
+  const facts = Object.entries(state.facts).filter(([, value]) => value);
   for (const resource of state.catalogue.resources) {
+    if (facts.some(([key, value]) => factValue(resource, key) !== value)) continue;
     if (state.group && !resource.groups.includes(state.group)) continue;
     if (state.section && !resource.sections.includes(state.section)) continue;
     if (state.featured && !resource.featured) continue;
     if (state.savedOnly && !state.saved.has(resource.id)) continue;
     if ([...state.tags].some((tag) => !resource.tags.includes(tag))) continue;
     const score = searchScore(resource, state.query);
-    if (score < 0) continue;
+    if (score < 0 && !related.has(resource.id)) continue;
     matches.push({ resource, score });
   }
 
@@ -357,7 +434,9 @@ function filteredResources() {
     if (state.sort === "az") return left.resource.name.localeCompare(right.resource.name);
     return left.resource.order - right.resource.order;
   });
-  return matches.map((match) => match.resource);
+  // Prioritise direct catalogue hits. Fall back to the recipe's tools for a task-only query.
+  const direct = matches.filter((match) => match.score >= 0);
+  return (direct.length ? direct : matches).map((match) => match.resource);
 }
 
 function renderDomainNavigation() {
@@ -392,14 +471,14 @@ function renderDomainNavigation() {
   </button>${groups}`;
 
   elements.mobileGroup.innerHTML = [
-    `<option value="">All capabilities (${allCount.toLocaleString()})</option>`,
+    `<option value="">All capabilities</option>`,
     ...state.catalogue.groups.map(
       (group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(displayTitle(group.shortTitle))} (${group.count})</option>`,
     ),
   ].join("");
 
   elements.mobileDomain.innerHTML = [
-    `<option value="">All domains (${allCount.toLocaleString()})</option>`,
+    `<option value="">All domains</option>`,
     ...state.catalogue.groups.map((group) => `<optgroup label="${escapeHtml(displayTitle(group.shortTitle))}">
       ${group.sections.map((title) => {
         const section = indexes.sections.get(title);
@@ -417,10 +496,9 @@ function renderTagFilters() {
         type="button"
         class="tag-filter"
         data-tag="${escapeHtml(tag.name)}"
-        aria-label="Filter by ${escapeHtml(tag.name)}"
         aria-pressed="${state.tags.has(tag.name)}"
         title="${escapeHtml(tag.description)}"
-      ><span>${escapeHtml(tag.name)}</span><small>${tag.count}</small></button>`,
+      ><span><span class="sr-only">Filter by </span>${escapeHtml(tag.name)}</span> <small>${tag.count}</small></button>`,
     )
     .join("");
 }
@@ -503,7 +581,7 @@ function workflowGraph(workflow) {
       dashed: handoff.evidenceType !== "direct",
       href: `#workflow-handoff-${index + 1}`,
       data: { flowTarget: `workflow-handoff-${index + 1}` },
-      ariaLabel: `Handoff: ${handoff.artifact}`,
+      ariaLabel: `${handoff.mapLabel} · Handoff of ${handoff.artifact}`,
       title: `${handoff.artifact} (${state.catalogue.evidenceTypes[handoff.evidenceType]?.label || handoff.evidenceType})`,
     })),
   };
@@ -829,7 +907,8 @@ function renderCompare() {
     elements.compareOutput.innerHTML = `<div class="empty-state">
       <span class="empty-index">00</span>
       <h3>Nothing selected</h3>
-      <p>Add up to ${MAX_COMPARE_RESOURCES} entries to compare them.</p>
+      <p>Pick up to ${MAX_COMPARE_RESOURCES} resources above, or try an example from a workflow.</p>
+      <button type="button" data-load-example>Load example</button>
     </div>`;
     return;
   }
@@ -856,7 +935,11 @@ function renderCompare() {
   });
 
   const none = (text = "Not documented") => `<span class="undocumented-value">${escapeHtml(text)}</span>`;
-  const onGithub = (fn) => ({ resource }) => (resource.github ? fn(resource.github) : none("Not on GitHub"));
+  const onGithub = (fn) => ({ resource }) => {
+    if (resource.github) return fn(resource.github);
+    if (resource.host !== "github.com") return none("Outside GitHub");
+    return none(resource.githubOwner ? "Repository data unavailable" : "GitHub profile or organisation");
+  };
   const date = (value) => (value ? escapeHtml(formatReviewDate(value)) : none("None"));
   const rows = [
     {
@@ -879,7 +962,7 @@ function renderCompare() {
       has: ({ resource }) => resource.github,
       render: onGithub((github) => (github.license && github.license !== "NOASSERTION"
         ? escapeHtml(github.license)
-        : none(github.license ? "Custom, see repository" : "None detected"))),
+        : none(github.license ? "Unclassified, see repository" : "None detected"))),
     },
     {
       label: "Language",
@@ -935,13 +1018,15 @@ function renderCompare() {
       label: "Works with",
       workflow: true,
       has: ({ edges }) => edges.length,
-      render: ({ resource, edges }) => compareList(edges.map((edge) => {
+      render: ({ resource, edges }) => edges.length ? `<ul>${edges.map((edge) => {
         const outgoing = edge.fromResourceId === resource.id;
         const peer = indexes.resources.get(outgoing ? edge.toResourceId : edge.fromResourceId);
-        return outgoing
-          ? `Sends to ${peer?.name || "an unknown tool"}: ${edge.artifact}`
-          : `Gets from ${peer?.name || "an unknown tool"}: ${edge.artifact}`;
-      })),
+        const manual = edge.relationshipType === "operator-mediated";
+        const direction = manual ? "Manual transfer" : edge.evidenceType === "cross-source" ? "Shared format" : "Documented handoff";
+        const summary = `${direction} ${outgoing ? "to" : "from"} ${peer.name} · ${edge.artifact}`;
+        return `<li>${evidenceBadge(edge.evidenceType)} ${escapeHtml(summary)}
+          <a href="?mode=compatibility#handoff-${escapeHtml(edge.id)}">${escapeHtml(edge.workflowTitle)}</a></li>`;
+      }).join("")}</ul>` : none(),
     },
     {
       label: "Workflow sources",
@@ -992,7 +1077,7 @@ function renderCompare() {
       <tbody>
         ${shown.map((row) => `<tr${row.workflow ? ' class="comparison-workflow-row"' : ""}>
           <th scope="row">${escapeHtml(row.label)}</th>
-          ${facts.map((fact) => `<td>${row.render(fact)}</td>`).join("")}
+          ${facts.map((fact) => `<td><strong class="mobile-compare-name" aria-hidden="true">${escapeHtml(fact.resource.name)}</strong>${row.render(fact)}</td>`).join("")}
         </tr>`).join("")}
       </tbody>
     </table>
@@ -1111,7 +1196,7 @@ function renderCompatibility() {
     const producer = indexes.resources.get(edge.fromResourceId);
     const consumer = indexes.resources.get(edge.toResourceId);
     if (!producer || !consumer) return "";
-    return `<article class="compatibility-record" id="handoff-${escapeHtml(edge.id)}">
+    return `<article class="compatibility-record" tabindex="-1" id="handoff-${escapeHtml(edge.id)}">
       <div class="compatibility-record-index">${index + 1}</div>
       <div class="compatibility-endpoint">
         <span>From</span>
@@ -1173,6 +1258,14 @@ function renderEvidence() {
 
   const filtered = sources.filter((source) => !state.evidenceClass || source.evidenceClass === state.evidenceClass);
   elements.evidenceStatus.textContent = `${filtered.length} of ${sources.length} sources`;
+  if (!filtered.length) {
+    elements.evidenceSourceList.innerHTML = `<div class="empty-state">
+      <h3>No sources in this category yet</h3>
+      <p>${escapeHtml(state.catalogue.evidenceClasses[state.evidenceClass]?.description || "Try another category.")}</p>
+      <button type="button" data-reset-evidence>Show all sources</button>
+    </div>`;
+    return;
+  }
   elements.evidenceSourceList.innerHTML = filtered.map((source, index) => {
     const workflows = workflowsForSource(source.id);
     return `<article class="evidence-source-record">
@@ -1188,6 +1281,7 @@ function renderEvidence() {
       </header>
       <div class="evidence-source-body">
         <div>
+          ${source.evidenceClass === "usage-report" ? `<p>${escapeHtml(source.organisation)} · ${escapeHtml(formatReviewDate(source.published))}<br>${escapeHtml(source.context)}</p>` : ""}
           <strong>What it supports</strong>
           <ul>${source.supports.map((claim) => `<li>${escapeHtml(claim)}</li>`).join("")}</ul>
         </div>
@@ -1276,7 +1370,7 @@ function resourceCard(resource, index = 0, animate = true) {
         title="${saved ? "Remove from shortlist" : "Save to shortlist"}"
       >${icon("bookmark")}</button>
       <button class="details-button" type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}">
-        Details ${icon("arrow-right")}
+        Inspect ${icon("arrow-right")}
       </button>
     </div>
   </article>`;
@@ -1300,6 +1394,9 @@ function renderActiveFilters() {
   if (state.featured) filters.push({ type: "featured", label: "Start here" });
   if (state.savedOnly) filters.push({ type: "saved", label: "Saved" });
 
+  for (const [type, label] of Object.entries(state.facts)) {
+    if (label) filters.push({ type, label: `${type === "license" ? "Licence" : type.charAt(0).toUpperCase() + type.slice(1)} · ${label}` });
+  }
   elements.activeFilterRow.hidden = filters.length === 0;
   elements.activeFilters.innerHTML = filters
     .map(
@@ -1340,7 +1437,15 @@ function updateShortlistSummary() {
 }
 
 function renderResults({ animateCards = true } = {}) {
-  const resources = filteredResources();
+  const workflows = matchingWorkflows();
+  const resources = filteredResources(workflows);
+  const ids = new Set(resources.map((resource) => resource.id));
+  const shownWorkflows = workflows.filter((workflow) => workflow.resourceIds.some((id) => ids.has(id)));
+  workflowResults.hidden = !shownWorkflows.length;
+  workflowResults.innerHTML = shownWorkflows.length ? `<h3>Matching workflows</h3>
+    ${shownWorkflows.map((workflow) => `<a href="?mode=workflows&amp;workflow=${encodeURIComponent(workflow.id)}">${escapeHtml(workflow.title)} ${icon("arrow-right")}</a>`).join("")}
+    <p>Open a workflow for its steps, inputs and sources.</p>` : "";
+  for (const select of factFilters) select.value = state.facts[select.dataset.fact] || "";
   const shown = resources.slice(0, state.visible);
   const remaining = resources.length - shown.length;
 
@@ -1410,6 +1515,7 @@ function clearFilters() {
   state.group = "";
   state.section = "";
   state.tags.clear();
+  state.facts = {};
   state.featured = false;
   state.savedOnly = false;
   resetVisible();
@@ -1469,19 +1575,20 @@ function toggleSaved(resourceId) {
   const removing = state.saved.has(resourceId);
   if (removing) state.saved.delete(resourceId);
   else state.saved.add(resourceId);
-  persistSavedIds();
+  const persisted = persistSavedIds();
   updateShortlistSummary();
 
   if (state.savedOnly) render();
   else syncSavedButtons();
   if (elements.shortlistDialog.open) renderShortlist();
-  showToast(removing ? `${resource.name} removed from shortlist` : `${resource.name} saved to shortlist`);
+  showToast(persisted
+    ? `${resource.name} ${removing ? "removed from" : "saved to"} shortlist`
+    : "Shortlist changed for this tab only. Download a copy before leaving.");
 }
 
 function toggleCompared(resourceId) {
   const resource = indexes.resources.get(resourceId);
   if (!resource) return;
-  state.compareTouched = true;
   const existingIndex = state.compareIds.indexOf(resourceId);
   if (existingIndex >= 0) {
     state.compareIds.splice(existingIndex, 1);
@@ -1497,7 +1604,10 @@ function toggleCompared(resourceId) {
     renderCompare();
     writeUrlState();
   }
-  if (elements.resourceDialog.open) renderResourceDialog(resource);
+  if (elements.resourceDialog.open) {
+    renderResourceDialog(resource);
+    elements.resourceDialog.querySelector(".compare-resource-button")?.focus({ preventScroll: true });
+  }
 }
 
 function relatedResources(resource) {
@@ -1630,10 +1740,15 @@ function renderResourceDialog(resource) {
   syncSavedButtons();
 }
 
+let dialogOrigin;
+
 function openResource(resourceId) {
   const resource = indexes.resources.get(resourceId);
   if (!resource) return;
   const replacing = Boolean(state.resourceId);
+  if (!replacing) {
+    dialogOrigin = { id: resourceId, mode: state.mode, scroll: window.scrollY };
+  }
   if (elements.shortlistDialog.open) elements.shortlistDialog.close();
   if (elements.aboutDialog.open) elements.aboutDialog.close();
   state.resourceId = resourceId;
@@ -1648,11 +1763,17 @@ function closeResource(useHistory = true) {
   state.resourceId = "";
   if (elements.resourceDialog.open) elements.resourceDialog.close();
   if (returnThroughHistory) history.back();
-  else writeUrlState();
+  else {
+    dialogOrigin = null;
+    writeUrlState();
+  }
 }
 
 function syncResourceDialog() {
   if (state.resourceId) {
+    if (history.state?.resourceDialog && !dialogOrigin) {
+      dialogOrigin = { id: state.resourceId, mode: state.mode, scroll: window.scrollY };
+    }
     const resource = indexes.resources.get(state.resourceId);
     if (!resource) return;
     renderResourceDialog(resource);
@@ -1663,6 +1784,7 @@ function syncResourceDialog() {
 }
 
 function leaveResourceForFilter(updateFilter) {
+  dialogOrigin = null;
   state.resourceId = "";
   state.mode = "catalogue";
   if (elements.resourceDialog.open) elements.resourceDialog.close();
@@ -1679,6 +1801,7 @@ function modeTarget(mode) {
 function setAppMode(mode, { historyMode = "push", scroll = true } = {}) {
   if (!APP_MODES.has(mode)) return;
   state.mode = mode;
+  dialogOrigin = null;
   state.resourceId = "";
   if (elements.resourceDialog.open) elements.resourceDialog.close();
   render({ historyMode, transitionType: "mode" });
@@ -1743,6 +1866,13 @@ function bindOperationalEvents() {
   });
 
   const handleCompareClick = (event) => {
+    if (event.target.closest("[data-load-example]")) {
+      state.compareIds = defaultCompareIds();
+      renderCompare();
+      writeUrlState();
+      elements.comparePicker.focus();
+      return;
+    }
     const remove = event.target.closest("button[data-remove-compare]");
     const details = event.target.closest("button[data-open-resource]");
     if (remove) toggleCompared(remove.dataset.removeCompare);
@@ -1802,6 +1932,13 @@ function bindOperationalEvents() {
     writeUrlState();
   });
   elements.evidenceSourceList.addEventListener("click", (event) => {
+    if (event.target.closest("[data-reset-evidence]")) {
+      state.evidenceClass = "";
+      renderEvidence();
+      writeUrlState();
+      elements.evidenceClassFilter.focus();
+      return;
+    }
     const workflow = event.target.closest("button[data-open-workflow]");
     if (workflow) openWorkflowRecord(workflow.dataset.openWorkflow);
   });
@@ -1882,6 +2019,10 @@ function downloadShortlist() {
 }
 
 function bindCatalogueEvents() {
+  const toggle = document.querySelector("#toggle-quick");
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
   let searchTimer;
   elements.search.addEventListener("input", (event) => {
     clearTimeout(searchTimer);
@@ -1933,6 +2074,7 @@ function bindCatalogueEvents() {
     if (button.dataset.remove === "query") state.query = "";
     if (button.dataset.remove === "group") state.group = "";
     if (button.dataset.remove === "section") state.section = "";
+    if (Object.hasOwn(state.facts, button.dataset.remove)) delete state.facts[button.dataset.remove];
     if (button.dataset.remove === "tag") state.tags.delete(button.dataset.value);
     if (button.dataset.remove === "featured") state.featured = false;
     if (button.dataset.remove === "saved") state.savedOnly = false;
@@ -1959,13 +2101,13 @@ function bindCatalogueEvents() {
 
   elements.gridView.addEventListener("click", () => {
     state.view = "grid";
-    localStorage.setItem("awesome-defence-view", state.view);
+    storePreference("awesome-defence-view", state.view);
     render();
   });
 
   elements.listView.addEventListener("click", () => {
     state.view = "list";
-    localStorage.setItem("awesome-defence-view", state.view);
+    storePreference("awesome-defence-view", state.view);
     render();
   });
 
@@ -1973,6 +2115,7 @@ function bindCatalogueEvents() {
   elements.loadMore.addEventListener("click", () => {
     state.visible += PAGE_SIZE;
     renderResults();
+    writeUrlState();
   });
 }
 
@@ -2049,15 +2192,23 @@ function bindDialogEvents() {
   });
 
   window.addEventListener("popstate", () => {
-    readUrlState();
+    const previous = dialogOrigin;
+    const returning = previous && !new URLSearchParams(location.search).has("resource");
+    readUrlState({ keepComparison: returning && previous.mode === "compare" });
     render({ animate: false, animateCards: false });
     syncResourceDialog();
+    if (returning && state.mode === previous.mode) {
+      const opener = modeTarget(state.mode)?.querySelector(`[data-open-resource="${CSS.escape(previous.id)}"]`);
+      (opener || (state.mode === "compare" ? elements.comparePicker : elements.search)).focus({ preventScroll: true });
+      window.scrollTo(0, previous.scroll);
+    }
+    if (returning) dialogOrigin = null;
   });
 }
 
 function setTheme(theme, persist = true) {
   document.documentElement.dataset.theme = theme;
-  if (persist) localStorage.setItem("awesome-defence-theme", theme);
+  if (persist) storePreference("awesome-defence-theme", theme);
   const dark = theme === "dark";
   elements.themeToggle.innerHTML = icon(dark ? "sun" : "moon");
   elements.themeToggle.setAttribute("aria-label", dark ? "Use light theme" : "Use dark theme");
@@ -2080,6 +2231,7 @@ async function initialize() {
     if (!response.ok) throw new Error(`Catalogue request failed with ${response.status}`);
     state.catalogue = await response.json();
     buildIndexes();
+    setupFactFilters();
     readUrlState();
 
     elements.resourceTotal.textContent = state.catalogue.meta.resourceCount.toLocaleString();
@@ -2100,6 +2252,11 @@ async function initialize() {
     bindDialogEvents();
     render({ animate: false });
     syncResourceDialog();
+    if (state.mode === "compatibility" && location.hash.startsWith("#handoff-")) {
+      const destination = document.getElementById(location.hash.slice(1));
+      destination?.focus({ preventScroll: true });
+      destination?.scrollIntoView({ block: "start" });
+    }
   } catch (error) {
     console.error(error);
     elements.resultCount.textContent = "Could not load the catalogue";
