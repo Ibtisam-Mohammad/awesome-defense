@@ -167,7 +167,7 @@ test("compare mode reports documented facts without assigning scores", async ({ 
   await page.getByRole("button", { name: "Load example" }).click();
 
   await expect(page.getByRole("heading", { name: "Compare", exact: true })).toBeVisible();
-  await expect(page.getByText(/Side by side catalogue placement/)).toBeVisible();
+  await expect(page.getByText(/Compare up to four resources by licence/)).toBeVisible();
   await expect(page.locator(".comparison-table thead th")).toHaveCount(4);
   if (page.viewportSize().width <= 820) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
@@ -225,7 +225,7 @@ test("compare shows GitHub facts for tools outside the workflows", async ({ page
 test("a tool added to Compare from its record stays after the record closes", async ({ page }, testInfo) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Search the catalogue" }).fill("PX4 Autopilot");
-  await page.getByRole("button", { name: /Inspect PX4 Autopilot/ }).first().click();
+  await page.getByRole("button", { name: /Details for PX4 Autopilot/ }).first().click();
   await page.locator("#resource-dialog .compare-resource-button").click();
   await page.getByRole("button", { name: "Close resource details" }).click();
   if (testInfo.project.name.includes("mobile")) {
@@ -351,7 +351,7 @@ test("search, tag filters, and clear state work together", async ({ page }) => {
   await expect(page.getByTestId("result-count")).toContainText("1 resource");
 
   await page.getByRole("button", { name: "Clear search" }).click();
-  if (await page.locator("#toggle-quick").isVisible()) await page.locator("#toggle-quick").click();
+  await page.getByRole("button", { name: /More filters/ }).click();
   await page.getByRole("button", { name: "Filter by Dataset" }).click();
   await expect(page).toHaveURL(/tags=Dataset/);
   await expect(page.getByTestId("result-count")).toContainText("resources");
@@ -392,7 +392,7 @@ test("resource records expose provenance, related entries, and stable deep links
   await search.fill("OpenDroneMap");
   await expect(page.getByTestId("result-count")).toHaveText("1 resource");
 
-  await page.getByRole("button", { name: "Inspect OpenDroneMap" }).click();
+  await page.getByRole("button", { name: "Details for OpenDroneMap" }).click();
   const dialog = page.getByRole("dialog", { name: "OpenDroneMap" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "In the README" })).toBeVisible();
@@ -413,7 +413,7 @@ test("resource records expose provenance, related entries, and stable deep links
   await expect(relatedDialog).toBeHidden();
   await expect(page).not.toHaveURL(/resource=/);
 
-  await page.getByRole("button", { name: "Inspect OpenDroneMap" }).click();
+  await page.getByRole("button", { name: "Details for OpenDroneMap" }).click();
   await dialog.getByRole("button", { name: /Drone survey to orthophoto/ }).click();
   await expect(page.getByRole("heading", { name: "Drone survey to orthophoto" })).toBeVisible();
   await expect(page).toHaveURL(/mode=workflows/);
@@ -427,7 +427,6 @@ test("the shortlist persists and exports a working set", async ({ page }) => {
   await page.getByRole("button", { name: "Save ArduPilot to shortlist", exact: true }).click();
   await expect(page.locator("#shortlist-count")).toHaveText("1");
 
-  if (await page.locator("#toggle-quick").isVisible()) await page.locator("#toggle-quick").click();
   const savedOnly = page.getByRole("checkbox", { name: /Saved 1/ });
   await savedOnly.focus();
   await savedOnly.press("Space");
@@ -462,7 +461,7 @@ test("mobile layout stays within the viewport", async ({ page }) => {
   }));
   expect(portrait.body).toBeLessThanOrEqual(portrait.viewport);
 
-  await page.getByRole("button", { name: /Inspect ArduPilot/ }).click();
+  await page.getByRole("button", { name: /Details for ArduPilot/ }).click();
   const drawer = await page.locator("#resource-dialog").evaluate((dialog) => ({
     width: dialog.getBoundingClientRect().width,
     viewport: document.documentElement.clientWidth,
@@ -518,7 +517,7 @@ test("workflow titles, formats and repository facts are searchable", async ({ pa
   await expect(page).toHaveURL(/q=GPL-3.0/);
   await expect(page.getByRole("article").first()).toBeVisible();
   await page.getByRole("button", { name: "Clear search" }).click();
-  await page.locator(".fact-filters summary").click();
+  await page.locator("#toggle-quick").click();
   await page.locator("#filter-license").selectOption("MIT");
   await page.locator("#filter-language").selectOption("Python");
   await expect(page).toHaveURL(/license=MIT&language=Python/);
@@ -526,7 +525,7 @@ test("workflow titles, formats and repository facts are searchable", async ({ pa
   await expect(page.locator("#filter-language")).toHaveValue("Python");
   await expect(page.getByRole("article").first()).toBeVisible();
   await page.getByRole("button", { name: "Clear all filters" }).click();
-  await page.locator(".fact-filters summary").click();
+  await page.locator("#toggle-quick").click();
   await page.locator("#filter-maintenance").selectOption("Archived");
   await expect(page).toHaveURL(/maintenance=Archived/);
   await expect(page.getByRole("article").first()).toBeVisible();
@@ -652,4 +651,77 @@ test("a saved record offers the same visible and accessible action in the saved 
   await action.click();
   await expect(action).toHaveText("Remove");
   await expect(action).toHaveAttribute("aria-pressed", "true");
+});
+
+test("search keeps word boundaries and Enter moves past the sidebar", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: "Search the catalogue" });
+  await search.fill("fusim ");
+  await expect(page).toHaveURL(/q=fusim/);
+  await expect(search).toHaveValue("fusim ");
+  await search.pressSequentially("digital");
+  await expect(page.getByTestId("result-count")).toHaveText("1 resource");
+  await search.press("Enter");
+  await expect(page.getByRole("link", { name: "Open FüSim Digital project" })).toBeFocused();
+  await search.fill("drone survey");
+  await search.press("Enter");
+  await expect(page.locator("#workflow-results a").first()).toBeFocused();
+});
+
+test("guide, filter disclosure and plain-language tags work at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  const help = page.getByRole("button", { name: "How to use" });
+  await help.click();
+  await expect(page.getByRole("dialog")).toContainText("Shortlist");
+  await page.keyboard.press("Escape");
+  await expect(help).toBeFocused();
+  const toggle = page.getByRole("button", { name: /More filters/ });
+  await expect(page.getByRole("article").first().locator("h3")).toBeInViewport();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: "Filter by Hardware" })).toBeVisible();
+  await page.getByRole("button", { name: "Filter by Open source", exact: true }).click();
+  await expect(page).toHaveURL(/tags=OSS/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await toggle.click();
+  await expect(page.locator("#more-filters")).toBeHidden();
+  await page.locator("#active-filters").getByRole("button", { name: "Open source" }).click();
+  await expect(page).not.toHaveURL(/tags=/);
+});
+
+test("phone domain options follow the selected capability", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?group=air-systems");
+  const domain = page.locator("#mobile-domain");
+  const capability = page.locator("#mobile-group");
+  await expect(capability).toHaveValue("air-systems");
+  await expect(domain.locator("optgroup")).toHaveCount(1);
+  await domain.selectOption("Drone Hardware And FPV");
+  await expect(page).toHaveURL(/section=Drone/);
+  await expect(capability).toHaveValue("air-systems");
+  await domain.selectOption("");
+  await expect(page).toHaveURL(/group=air-systems/);
+  await capability.selectOption("");
+  await expect(domain.locator("option[value='Radar']")).toHaveCount(1);
+});
+
+test("comparison search narrows the picker and resets after adding", async ({ page }) => {
+  await page.goto("/?mode=compare");
+  const search = page.getByRole("searchbox", { name: "Find by name" });
+  await expect(page.locator("#compare-status")).toHaveText("0 of 4 selected");
+  await search.fill("no-such-tool-123456");
+  await expect(page.locator("#compare-resource-add")).toBeDisabled();
+  await search.fill("opendronemap");
+  await expect(page.locator("#compare-resource-picker option")).toHaveCount(1);
+  await page.locator("#compare-resource-add").click();
+  await expect(page.locator("#compare-selection")).toContainText("OpenDroneMap");
+  await expect(search).toHaveValue("");
+});
+
+test("selecting a workflow brings its steps into reach", async ({ page }) => {
+  await page.goto("/?mode=workflows");
+  await page.locator("#workflow-index button").nth(1).click();
+  await expect(page.locator("#workflow-detail")).toBeFocused();
+  await expect(page.locator("#workflow-detail-title")).toBeInViewport();
 });

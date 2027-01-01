@@ -14,7 +14,6 @@ const elements = {
   aboutClose: document.querySelector("#about-close"),
   aboutDialog: document.querySelector("#about-dialog"),
   aboutOpeners: document.querySelectorAll("[data-open-about]"),
-  activeDomainLabel: document.querySelector("#active-domain-label"),
   activeFilterRow: document.querySelector("#active-filter-row"),
   activeFilters: document.querySelector("#active-filters"),
   appModeLinks: document.querySelectorAll("[data-app-mode]"),
@@ -22,6 +21,7 @@ const elements = {
   compareAdd: document.querySelector("#compare-resource-add"),
   compareOutput: document.querySelector("#comparison-output"),
   comparePicker: document.querySelector("#compare-resource-picker"),
+  compareSearch: document.querySelector("#compare-search"),
   compareSelection: document.querySelector("#compare-selection"),
   compareStatus: document.querySelector("#compare-status"),
   compatibilityEvidenceFilter: document.querySelector("#compatibility-evidence-filter"),
@@ -33,7 +33,6 @@ const elements = {
   compatibilityToolFilter: document.querySelector("#compatibility-tool-filter"),
   domainCountLabel: document.querySelector("#domain-count-label"),
   domainNav: document.querySelector("#domain-nav"),
-  domainTotal: document.querySelector("#domain-total"),
   evidenceClassFilter: document.querySelector("#evidence-class-filter"),
   evidenceClassIndex: document.querySelector("#evidence-class-index"),
   evidenceMetrics: document.querySelector("#evidence-metrics"),
@@ -52,7 +51,6 @@ const elements = {
   resourceDialog: document.querySelector("#resource-dialog"),
   resourceDialogClose: document.querySelector("#resource-dialog-close"),
   resourceDialogContent: document.querySelector("#resource-dialog-content"),
-  resourceTotal: document.querySelector("#resource-total"),
   resultCount: document.querySelector("#catalogue-title"),
   savedFilterCount: document.querySelector("#saved-filter-count"),
   savedOnly: document.querySelector("#saved-only"),
@@ -69,7 +67,6 @@ const elements = {
   sortOrder: document.querySelector("#sort-order"),
   statusToast: document.querySelector("#status-toast"),
   tagFilters: document.querySelector("#tag-filters"),
-  tagTotal: document.querySelector("#tag-total"),
   themeToggle: document.querySelector("#theme-toggle"),
   workflowCountLabel: document.querySelector("#workflow-count-label"),
   workflowDetail: document.querySelector("#workflow-detail"),
@@ -340,7 +337,13 @@ function writeUrlState(mode = "replace") {
 }
 
 function normalize(value) {
-  return value.toLocaleLowerCase().normalize("NFKD");
+  return value.toLocaleLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/\bopen-source\b/g, "open source");
+}
+
+function tagLabel(tag) {
+  if (tag === "OSS") return "Open source";
+  if (tag === "HW") return "Hardware";
+  return tag;
 }
 
 function searchScore(resource, query) {
@@ -350,7 +353,7 @@ function searchScore(resource, query) {
   const name = normalize(resource.name);
   const description = normalize(resource.appearances.map((entry) => entry.description).join(" "));
   const sections = normalize(resource.sections.join(" "));
-  const tags = normalize(resource.tags.join(" "));
+  const tags = normalize([...resource.tags, ...resource.tags.map(tagLabel)].join(" "));
   const groups = normalize(resource.groups.map((id) => indexes.groups.get(id)?.title || "").join(" "));
   const host = normalize(resource.host);
   const metadata = normalize([resource.github?.license, resource.github?.language].join(" "));
@@ -406,6 +409,7 @@ function matchingWorkflows() {
   return state.catalogue.workflows.filter((workflow) => {
     const text = normalize([
       workflow.title, workflow.summary, workflow.outcome, workflow.category,
+      ...workflow.resourceIds.map((id) => indexes.resources.get(id)?.name),
       ...workflow.requirements.map((item) => item.text),
       ...workflow.stages.flatMap((stage) => (stage.usageReports || []).map((id) => {
         const report = indexes.workflowSources.get(id);
@@ -435,8 +439,8 @@ function filteredResources(workflows) {
   }
 
   matches.sort((left, right) => {
-    if (state.query && left.score !== right.score) return right.score - left.score;
     if (state.sort === "az") return left.resource.name.localeCompare(right.resource.name);
+    if (state.query && left.score !== right.score) return right.score - left.score;
     return left.resource.order - right.resource.order;
   });
   // Prioritise direct catalogue hits. Fall back to the recipe's tools for a task-only query.
@@ -481,10 +485,15 @@ function renderDomainNavigation() {
       (group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(displayTitle(group.shortTitle))} (${group.count})</option>`,
     ),
   ].join("");
+}
 
+function renderMobileDomains(groupId) {
+  if (elements.mobileDomain.dataset.group === groupId) return;
+  elements.mobileDomain.dataset.group = groupId;
+  const groups = groupId ? [indexes.groups.get(groupId)] : state.catalogue.groups;
   elements.mobileDomain.innerHTML = [
     `<option value="">All domains</option>`,
-    ...state.catalogue.groups.map((group) => `<optgroup label="${escapeHtml(displayTitle(group.shortTitle))}">
+    ...groups.map((group) => `<optgroup label="${escapeHtml(displayTitle(group.shortTitle))}">
       ${group.sections.map((title) => {
         const section = indexes.sections.get(title);
         return `<option value="${escapeHtml(title)}">${escapeHtml(displayTitle(title))} (${section.count})</option>`;
@@ -503,7 +512,7 @@ function renderTagFilters() {
         data-tag="${escapeHtml(tag.name)}"
         aria-pressed="${state.tags.has(tag.name)}"
         title="${escapeHtml(tag.description)}"
-      ><span><span class="sr-only">Filter by </span>${escapeHtml(tag.name)}</span> <small>${tag.count}</small></button>`,
+      ><span><span class="sr-only">Filter by </span>${escapeHtml(tagLabel(tag.name))}</span></button>`,
     )
     .join("");
 }
@@ -917,19 +926,26 @@ function compareList(items, emptyText = "Not documented") {
   return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
 
-function renderCompare() {
-  state.compareIds = state.compareIds.filter((id) => indexes.resources.has(id)).slice(0, MAX_COMPARE_RESOURCES);
-  const resources = state.compareIds.map((id) => indexes.resources.get(id));
+function updateComparePicker() {
+  const query = normalize(elements.compareSearch.value.trim());
   const available = state.catalogue.resources
-    .filter((resource) => !state.compareIds.includes(resource.id))
+    .filter((resource) => !state.compareIds.includes(resource.id) && normalize(resource.name).includes(query))
     .sort((left, right) => left.name.localeCompare(right.name));
-  const atLimit = resources.length >= MAX_COMPARE_RESOURCES;
+  const atLimit = state.compareIds.length >= MAX_COMPARE_RESOURCES;
 
   elements.comparePicker.innerHTML = available.length
     ? available.map((resource) => `<option value="${escapeHtml(resource.id)}">${escapeHtml(resource.name)}, ${escapeHtml(displayTitle(resource.primarySection))}</option>`).join("")
-    : '<option value="">No more resources available</option>';
+    : '<option value="">No matching resources</option>';
+  elements.compareSearch.disabled = atLimit;
   elements.comparePicker.disabled = atLimit || !available.length;
   elements.compareAdd.disabled = atLimit || !available.length;
+}
+
+function renderCompare() {
+  state.compareIds = state.compareIds.filter((id) => indexes.resources.has(id)).slice(0, MAX_COMPARE_RESOURCES);
+  const resources = state.compareIds.map((id) => indexes.resources.get(id));
+  elements.compareSearch.value = "";
+  updateComparePicker();
   elements.compareStatus.textContent = `${resources.length} of ${MAX_COMPARE_RESOURCES} selected`;
 
   elements.compareSelection.innerHTML = resources.map((resource) => `<span>
@@ -991,7 +1007,7 @@ function renderCompare() {
     {
       label: "Tags",
       always: true,
-      render: ({ resource }) => compareList(resource.tags, "No tags"),
+      render: ({ resource }) => compareList(resource.tags.map(tagLabel), "No tags"),
     },
     {
       label: "Licence",
@@ -1210,7 +1226,9 @@ function renderCompatibilityToolFilter() {
 
 function renderCompatibility() {
   const edges = filteredCompatibility();
-  elements.compatibilitySearch.value = state.compatibilityQuery;
+  if (elements.compatibilitySearch.value.trim() !== state.compatibilityQuery) {
+    elements.compatibilitySearch.value = state.compatibilityQuery;
+  }
   elements.compatibilityEvidenceFilter.value = state.compatibilityEvidence;
   renderCompatibilityToolFilter();
   elements.compatibilityStatus.textContent = `${edges.length} of ${state.catalogue.compatibility.length} ${edges.length === 1 ? "handoff" : "handoffs"}`;
@@ -1390,7 +1408,7 @@ function resourceCard(resource, index = 0, animate = true) {
       <div class="resource-meta">
         <div class="resource-tags">
           ${resource.tags.map(
-            (tag) => `<button type="button" data-filter-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`,
+            (tag) => `<button type="button" data-filter-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tagLabel(tag))}</button>`,
           ).join("")}
         </div>
         ${featured}
@@ -1404,21 +1422,12 @@ function resourceCard(resource, index = 0, animate = true) {
         aria-label="${saved ? "Remove" : "Save"} ${escapeHtml(resource.name)} ${saved ? "from" : "to"} shortlist"
         aria-pressed="${saved}"
         title="${saved ? "Remove from shortlist" : "Save to shortlist"}"
-      >${icon("bookmark")}</button>
-      <button class="details-button" type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Inspect ${escapeHtml(resource.name)}">
-        Inspect ${icon("arrow-right")}
+      >${icon("bookmark")} <span data-save-label>${saved ? "Remove" : "Save"}</span></button>
+      <button class="details-button" type="button" data-open-resource="${escapeHtml(resource.id)}" aria-label="Details for ${escapeHtml(resource.name)}">
+        Details ${icon("arrow-right")}
       </button>
     </div>
   </article>`;
-}
-
-function activeContextLabel() {
-  if (state.section) {
-    const group = indexes.groups.get(indexes.sections.get(state.section).groupId);
-    return `${displayTitle(group.shortTitle)} / ${displayTitle(state.section)}`;
-  }
-  if (state.group) return indexes.groups.get(state.group).title;
-  return "All domains";
 }
 
 function renderActiveFilters() {
@@ -1426,7 +1435,7 @@ function renderActiveFilters() {
   if (state.query) filters.push({ type: "query", label: `Search: ${state.query}` });
   if (state.group) filters.push({ type: "group", label: displayTitle(indexes.groups.get(state.group).shortTitle) });
   if (state.section) filters.push({ type: "section", label: displayTitle(state.section) });
-  for (const tag of state.tags) filters.push({ type: "tag", value: tag, label: tag });
+  for (const tag of state.tags) filters.push({ type: "tag", value: tag, label: tagLabel(tag) });
   if (state.featured) filters.push({ type: "featured", label: "Start here" });
   if (state.savedOnly) filters.push({ type: "saved", label: "Saved" });
 
@@ -1451,7 +1460,7 @@ function attachAvatarFallbacks(root = document) {
 
 function updateNavigationState() {
   elements.domainNav.querySelectorAll("[data-section]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.section === state.section));
+    button.setAttribute("aria-pressed", String(!state.group && button.dataset.section === state.section));
   });
   elements.domainNav.querySelectorAll("[data-filter-group]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.filterGroup === state.group));
@@ -1486,12 +1495,15 @@ function renderResults({ animateCards = true } = {}) {
   const remaining = resources.length - shown.length;
 
   elements.resultCount.textContent = resultLabel(resources.length);
-  elements.activeDomainLabel.textContent = activeContextLabel();
-  elements.search.value = state.query;
+  // Preserve spaces and the caret while someone pauses mid-query.
+  if (!state.query || elements.search.value.trim() !== state.query) elements.search.value = state.query;
   elements.searchClear.hidden = !state.query;
-  elements.mobileGroup.value = state.group;
+  const selectedGroup = indexes.sections.get(state.section)?.groupId || state.group;
+  elements.mobileGroup.value = selectedGroup;
+  renderMobileDomains(selectedGroup);
   elements.mobileDomain.value = state.section;
   elements.featuredOnly.checked = state.featured;
+  elements.sortOrder.options[0].textContent = state.query ? "Relevance" : "Curated";
   elements.sortOrder.value = state.sort;
   elements.grid.dataset.view = state.view;
   elements.gridView.setAttribute("aria-pressed", String(state.view === "grid"));
@@ -1529,7 +1541,7 @@ function renderResults({ animateCards = true } = {}) {
   renderActiveFilters();
 }
 
-function render({ animate = true, animateCards, historyMode = "replace", transitionType = "catalogue" } = {}) {
+function render({ animate = true, animateCards, historyMode = "replace", transitionType = "catalogue", afterRender } = {}) {
   const useViewTransition = animate && canUseViewTransition();
   const shouldAnimateCards = animateCards ?? !useViewTransition;
   const update = () => {
@@ -1537,6 +1549,7 @@ function render({ animate = true, animateCards, historyMode = "replace", transit
     if (state.mode === "catalogue") renderResults({ animateCards: shouldAnimateCards });
     else updateShortlistSummary();
     writeUrlState(historyMode);
+    afterRender?.();
   };
   if (useViewTransition) updateWithTransition(update, transitionType);
   else update();
@@ -1544,6 +1557,11 @@ function render({ animate = true, animateCards, historyMode = "replace", transit
 
 function resetVisible() {
   state.visible = PAGE_SIZE;
+  const results = document.querySelector("#catalogue");
+  const band = document.querySelector(".search-band");
+  if (!results.hidden && results.getBoundingClientRect().top < band.getBoundingClientRect().bottom - 1) {
+    results.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 }
 
 function clearFilters() {
@@ -1749,7 +1767,7 @@ function renderResourceDialog(resource) {
           : `<span>${escapeHtml(displayTitle(section))}</span>`).join("")}
       </div>
       <div class="record-tags">
-        ${resource.tags.map((tag) => `<button type="button" data-detail-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join("")}
+        ${resource.tags.map((tag) => `<button type="button" data-detail-tag="${escapeHtml(tag)}" data-tag-style="${escapeHtml(tag)}">${escapeHtml(tagLabel(tag))}</button>`).join("")}
       </div>
     </section>
 
@@ -1839,20 +1857,29 @@ function modeTarget(mode) {
   return document.querySelector(mode === "catalogue" ? "#catalogue" : `#${mode}`);
 }
 
-function setAppMode(mode, { historyMode = "push", scroll = true } = {}) {
+function scrollToMode(mode) {
+  if (mode === "catalogue") window.scrollTo({ top: 0 });
+  else modeTarget(mode)?.scrollIntoView({ block: "start" });
+}
+
+function focusWorkflow() {
+  elements.workflowDetail.focus({ preventScroll: true });
+  elements.workflowDetail.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function setAppMode(mode, { historyMode = "push", afterRender = () => scrollToMode(mode) } = {}) {
   if (!APP_MODES.has(mode)) return;
   state.mode = mode;
   dialogOrigin = null;
   state.resourceId = "";
   if (elements.resourceDialog.open) elements.resourceDialog.close();
-  render({ historyMode, transitionType: "mode" });
-  if (scroll) requestAnimationFrame(() => modeTarget(mode)?.scrollIntoView({ block: "start" }));
+  render({ historyMode, transitionType: "mode", afterRender });
 }
 
 function openWorkflowRecord(workflowId, historyMode = "push") {
   if (!indexes.workflows.has(workflowId)) return;
   state.workflowId = workflowId;
-  setAppMode("workflows", { historyMode });
+  setAppMode("workflows", { historyMode, afterRender: focusWorkflow });
 }
 
 function bindModeEvents() {
@@ -1862,7 +1889,7 @@ function bindModeEvents() {
       event.preventDefault();
       const mode = link.dataset.appMode;
       if (mode === state.mode) {
-        modeTarget(mode)?.scrollIntoView({ block: "start" });
+        scrollToMode(mode);
         return;
       }
       setAppMode(mode);
@@ -1882,8 +1909,8 @@ function bindModeEvents() {
       renderWorkflowIndex();
       renderWorkflow();
       writeUrlState("push");
+      focusWorkflow();
     }, "mode");
-    elements.workflowDetail.focus({ preventScroll: true });
   });
 
   elements.workflowDetail.addEventListener("click", (event) => {
@@ -1901,6 +1928,7 @@ function bindModeEvents() {
 }
 
 function bindOperationalEvents() {
+  elements.compareSearch.addEventListener("input", updateComparePicker);
   elements.compareAdd.addEventListener("click", () => {
     const resourceId = elements.comparePicker.value;
     if (resourceId && !state.compareIds.includes(resourceId)) toggleCompared(resourceId);
@@ -2061,17 +2089,25 @@ function downloadShortlist() {
 
 function bindCatalogueEvents() {
   const toggle = document.querySelector("#toggle-quick");
+  const filters = document.querySelector("#more-filters");
   toggle.addEventListener("click", () => {
-    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+    filters.hidden = !filters.hidden;
+    toggle.setAttribute("aria-expanded", String(!filters.hidden));
   });
-  let searchTimer;
   elements.search.addEventListener("input", (event) => {
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => {
-      state.query = event.target.value.trim();
-      resetVisible();
-      render({ animate: false, animateCards: false });
-    }, 80);
+    const query = event.target.value.trim();
+    if (query === state.query) return;
+    state.query = query;
+    resetVisible();
+    render({ animate: false, animateCards: false });
+  });
+
+  elements.search.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    // Skip the domain sidebar without opening an external project.
+    const first = workflowResults.querySelector("a")
+      || elements.grid.querySelector("h3 a, [data-clear-empty]");
+    first?.focus();
   });
 
   elements.searchClear.addEventListener("click", () => {
@@ -2089,7 +2125,10 @@ function bindCatalogueEvents() {
   });
 
   elements.mobileGroup.addEventListener("change", (event) => setGroup(event.target.value));
-  elements.mobileDomain.addEventListener("change", (event) => setSection(event.target.value));
+  elements.mobileDomain.addEventListener("change", (event) => {
+    if (event.target.value) setSection(event.target.value);
+    else setGroup(elements.mobileGroup.value);
+  });
 
   elements.tagFilters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-tag]");
@@ -2216,8 +2255,7 @@ function bindDialogEvents() {
     else if (compare) toggleCompared(compare.dataset.compareResource);
     else if (details) openResource(details.dataset.openResource);
     else if (workflow && indexes.workflows.has(workflow.dataset.openWorkflow)) {
-      state.workflowId = workflow.dataset.openWorkflow;
-      setAppMode("workflows", { historyMode: "replace" });
+      openWorkflowRecord(workflow.dataset.openWorkflow, "replace");
     }
     else if (section) leaveResourceForFilter(() => {
       state.section = section.dataset.detailSection;
@@ -2275,9 +2313,6 @@ async function initialize() {
     setupFactFilters();
     readUrlState();
 
-    elements.resourceTotal.textContent = state.catalogue.meta.resourceCount.toLocaleString();
-    elements.domainTotal.textContent = state.catalogue.meta.sectionCount.toLocaleString();
-    elements.tagTotal.textContent = state.catalogue.meta.tagCount.toLocaleString();
     elements.workflowNavCount.textContent = state.catalogue.meta.workflowCount.toLocaleString();
     elements.workflowNavCount.setAttribute(
       "aria-label",
@@ -2291,8 +2326,10 @@ async function initialize() {
     bindModeEvents();
     bindOperationalEvents();
     bindDialogEvents();
+    const requestedWorkflow = new URLSearchParams(location.search).get("workflow");
     render({ animate: false });
     syncResourceDialog();
+    if (state.mode === "workflows" && !state.resourceId && requestedWorkflow === state.workflowId) focusWorkflow();
     if (state.mode === "compatibility" && location.hash.startsWith("#handoff-")) {
       const destination = document.getElementById(location.hash.slice(1));
       destination?.focus({ preventScroll: true });

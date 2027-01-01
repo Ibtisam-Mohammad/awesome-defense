@@ -209,25 +209,11 @@
 
     <main id="main-content">
       <section class="intro" aria-labelledby="page-title" data-mode-section="catalogue">
-        <h1 id="page-title">Awesome Defence</h1>
-        <p class="intro-copy">
-          Open-source and public tools for unmanned systems, sensing, communications, geospatial intelligence,
-          simulation, infrastructure, and emergency response.
-        </p>
-        <dl class="intro-stats" aria-label="Catalogue summary">
-          <div>
-            <dt id="resource-total">...</dt>
-            <dd>resources</dd>
-          </div>
-          <div>
-            <dt id="domain-total">...</dt>
-            <dd>domains</dd>
-          </div>
-          <div>
-            <dt id="tag-total">...</dt>
-            <dd>tags</dd>
-          </div>
-        </dl>
+        <div class="intro-heading">
+          <h1 id="page-title">Awesome Defence</h1>
+          <button class="text-button" type="button" data-open-about>How to use</button>
+        </div>
+        <p class="intro-copy">Find defence tools, datasets and standards, or follow a <a href="?mode=workflows" data-app-mode="workflows">step-by-step workflow</a>.</p>
       </section>
 
       <section class="search-band" aria-label="Catalogue search" data-mode-section="catalogue">
@@ -240,7 +226,7 @@
               type="search"
               inputmode="search"
               autocomplete="off"
-              placeholder="Search tools or workflows"
+              placeholder="Search the catalogue"
             />
             <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
               <svg class="icon"><use href="#icon-x"></use></svg>
@@ -276,14 +262,13 @@
         <div class="results-panel">
           <div class="results-heading">
             <div>
-              <p class="section-index">Catalogue / <span id="active-domain-label">All domains</span></p>
               <h2 id="catalogue-title" data-testid="result-count" aria-live="polite">Loading catalogue</h2>
             </div>
             <div class="view-options">
               <label class="sort-control" for="sort-order">
                 <span>Sort</span>
                 <select id="sort-order">
-                  <option value="curated">Curated order</option>
+                  <option value="curated">Curated</option>
                   <option value="az">A to Z</option>
                 </select>
               </label>
@@ -298,7 +283,6 @@
             </div>
           </div>
 
-          <button type="button" id="toggle-quick" class="text-button" aria-expanded="false" aria-controls="quick-filters">Tags and shortlist</button>
           <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
             <div class="binary-filters">
               <label class="featured-toggle">
@@ -312,18 +296,18 @@
                 <span>Saved <small id="saved-filter-count">0</small></span>
               </label>
             </div>
-            <div class="tag-filters" id="tag-filters"></div>
+            <button type="button" id="toggle-quick" class="text-button" aria-expanded="false" aria-controls="more-filters">More filters</button>
           </div>
-
-          <details class="fact-filters">
-            <summary>Licence, language and maintenance</summary>
-            <div>
+          <div class="fact-filters" id="more-filters" hidden>
+            <p id="tag-hint">Results must match all selected tags.</p>
+            <div class="tag-filters" id="tag-filters" role="group" aria-label="Tags" aria-describedby="tag-hint"></div>
+            <div class="fact-fields">
               <label>Licence<select id="filter-license" data-fact="license"></select></label>
               <label>Language<select id="filter-language" data-fact="language"></select></label>
               <label>Maintenance<select id="filter-maintenance" data-fact="maintenance"></select></label>
             </div>
             <p id="fact-note"></p>
-          </details>
+          </div>
           <div class="active-filter-row" id="active-filter-row" hidden>
             <div id="active-filters" class="active-filters"></div>
             <button class="text-button" id="clear-filters" type="button">Clear all filters</button>
@@ -345,8 +329,7 @@
         <header class="view-heading">
           <h2 id="workflow-library-title">Workflows</h2>
           <p>
-            How to get a job done with these tools, step by step. Each one shows what passes between the
-            tools, what to check along the way, and the source behind every claim.
+            Choose a task to see the tools, steps, checks and sources.
           </p>
         </header>
 
@@ -368,12 +351,16 @@
         <header class="view-heading">
           <h2 id="compare-title">Compare</h2>
           <p>
-            Side by side catalogue placement and documented workflow roles for up to four resources.
+            Compare up to four resources by licence, maintenance and how they fit into workflows.
           </p>
         </header>
         <div class="operational-toolbar compare-toolbar">
+          <label for="compare-search">
+            <span>Find by name</span>
+            <input id="compare-search" type="search" autocomplete="off" placeholder="e.g. QGIS" />
+          </label>
           <label for="compare-resource-picker">
-            <span>Add</span>
+            <span>Resource</span>
             <select id="compare-resource-picker"></select>
           </label>
           <button type="button" class="primary-action" id="compare-resource-add">
@@ -390,8 +377,7 @@
         <header class="view-heading">
           <h2 id="compatibility-title">Compatibility</h2>
           <p>
-            Which tool hands what to which other tool, taken from the workflows. Every handoff links the
-            source that documents it.
+            See which tools can exchange files or data in these workflows. Each connection links to its source.
           </p>
         </header>
         <div class="operational-toolbar">
@@ -424,8 +410,7 @@
         <header class="view-heading">
           <h2 id="evidence-title">Evidence</h2>
           <p>
-            What each source backs up and where it is used. Documentation, worked examples, and reports of
-            real-world use are kept apart, weakest first.
+            Check what each source supports. Filter by documentation, worked examples or reports of real-world use.
           </p>
         </header>
         <div class="evidence-metrics" id="evidence-metrics"></div>
@@ -519,29 +504,25 @@
           </button>
         </header>
         <div class="dialog-content about-content">
-          <h2 id="about-title">About this catalogue</h2>
-          <p>
-            Awesome Defence is a hand-picked index of open-source software, source-available repositories, open
-            hardware, datasets, standards, and research for defence work: unmanned systems, sensing, field
-            communications, geospatial intelligence, simulation, command and control, and emergency response.
-          </p>
-          <p>
-            Every entry comes from the project README and links back to the line it was added on. This site adds
-            search, filters, and a handful of worked-out workflows on top of that list. If you want to add
-            something, the rules are in
-            <a href="https://github.com/Ibtisam-Mohammad/awesome-defense/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">CONTRIBUTING.md</a>.
-          </p>
-
-          <h3>Where the facts come from</h3>
+          <h2 id="about-title">How to use the catalogue</h2>
           <ul>
-            <li><strong>Workflows</strong> link a source for every step, handoff, check, and limitation.</li>
-            <li><strong>Compatibility</strong> lists the handoffs those workflows document, and nothing else.</li>
-            <li><strong>Compare</strong> shows what the catalogue and the workflows already say about a tool.</li>
-            <li><strong>Evidence</strong> keeps documentation, worked examples, and reports of real use apart.</li>
+            <li>Try a search like <strong>drone survey</strong> or choose <strong>Start here</strong> for a smaller selection of recommended resources.</li>
+            <li>Choose a resource name to visit its website. Open <strong>Details</strong> for sources, related tools and the option to compare up to four resources.</li>
+            <li>Use the bookmark to save items to your <strong>Shortlist</strong>. Download the list to keep a copy outside this browser.</li>
+            <li>Open <strong>More filters</strong> to narrow results by tag, licence, programming language or maintenance.</li>
           </ul>
-
-          <h3>Licence</h3>
-          <p>Catalogue content is released under CC0 1.0. Shortlists are stored only in your browser.</p>
+          <h3>What the labels mean</h3>
+          <p>Open source means the project has an open-source licence. For source-available projects, the code is public but we haven&#39;t verified an open-source licence.</p>
+          <h3>What works together</h3>
+          <ul>
+            <li><strong>Workflows</strong> walk through a task with steps, checks and limitations.</li>
+            <li><strong>Compatibility</strong> shows data exchanges documented in those workflows.</li>
+            <li><strong>Evidence</strong> separates documentation, worked examples and reports of real use.</li>
+          </ul>
+          <h3>Sources and licence</h3>
+          <p>Each entry links to the catalogue README. Catalogue text is released under CC0 1.0. Individual projects have their own terms.
+            <a href="https://github.com/Ibtisam-Mohammad/awesome-defense/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">How to contribute</a>
+          </p>
         </div>
       </div>
     </dialog>
