@@ -318,23 +318,26 @@ test("reduced motion removes staged animations and view transitions", async ({ p
     await page.getByRole("combobox", { name: "Capability" }).selectOption("air-systems");
   } else {
     await page.getByRole("navigation", { name: "Catalogue domains" })
-      .getByRole("button", { name: /Air Systems 82$/ })
+      .getByRole("button", { name: /Air Systems \d+$/ })
       .click();
   }
   await expect(page.locator("html")).not.toHaveAttribute("data-view-transition", /.+/);
 });
 
 test("capability families provide a higher-level catalogue filter", async ({ page }, testInfo) => {
+  const { resources } = await (await page.request.get("./catalog.json")).json();
+  const count = resources.filter((resource) => resource.groups.includes("air-systems")).length;
+  expect(count).toBeGreaterThan(0);
   await page.goto("/");
 
   if (testInfo.project.name.includes("mobile")) {
     await page.getByRole("combobox", { name: "Capability" }).selectOption("air-systems");
   } else {
     const domains = page.getByRole("navigation", { name: "Catalogue domains" });
-    await domains.getByRole("button", { name: /Air Systems 82$/ }).click();
+    await domains.getByRole("button", { name: new RegExp(`Air Systems ${count}$`) }).click();
   }
 
-  await expect(page.getByTestId("result-count")).toHaveText("82 resources");
+  await expect(page.getByTestId("result-count")).toHaveText(`${count} resources`);
   await expect(page).toHaveURL(/group=air-systems/);
   await expect(page.locator("#active-filters").getByRole("button", { name: "Air Systems" })).toBeVisible();
 });
