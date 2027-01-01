@@ -689,6 +689,20 @@
         "date": "2026-11-04"
       }
     },
+    "boschresearch/pylife": {
+      "name": "boschresearch/pylife",
+      "stars": 211,
+      "pushed": "2026-11-23",
+      "created": "2019-11-21",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "2.3.1",
+        "date": "2026-04-28"
+      }
+    },
     "brandon-rhodes/python-sgp4": {
       "name": "brandon-rhodes/python-sgp4",
       "stars": 490,
@@ -799,6 +813,20 @@
       "license": "MIT",
       "language": "Python",
       "release": null
+    },
+    "capytaine/capytaine": {
+      "name": "capytaine/capytaine",
+      "stars": 242,
+      "pushed": "2026-12-29",
+      "created": "2017-09-16",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "v3.1.0",
+        "date": "2026-11-30"
+      }
     },
     "castacks/cvar-energy-risk-deep-model": {
       "name": "castacks/cvar-energy-risk-deep-model",
@@ -1423,6 +1451,20 @@
         "date": "2026-10-07"
       }
     },
+    "eclipse-capella/capella": {
+      "name": "eclipse-capella/capella",
+      "stars": 359,
+      "pushed": "2026-12-21",
+      "created": "2020-01-08",
+      "archived": false,
+      "fork": false,
+      "license": "EPL-2.0",
+      "language": "Java",
+      "release": {
+        "tag": "v7.1.1",
+        "date": "2026-11-16"
+      }
+    },
     "ekurtgl/fmcw-mimo-radar-simulation": {
       "name": "ekurtgl/FMCW-MIMO-Radar-Simulation",
       "stars": 368,
@@ -1517,6 +1559,17 @@
         "tag": "v5.7.0",
         "date": "2026-11-24"
       }
+    },
+    "ethz-asl/kalibr": {
+      "name": "ethz-asl/kalibr",
+      "stars": 5886,
+      "pushed": "2024-03-30",
+      "created": "2014-05-29",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
     },
     "ethz-asl/terrain-navigation": {
       "name": "ethz-asl/terrain-navigation",
@@ -1652,6 +1705,20 @@
       "release": {
         "tag": "v2.1.0",
         "date": "2026-09-03"
+      }
+    },
+    "firemodels/fds": {
+      "name": "firemodels/fds",
+      "stars": 935,
+      "pushed": "2026-12-31",
+      "created": "2015-06-09",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Fortran",
+      "release": {
+        "tag": "FDS-6.11.2",
+        "date": "2026-11-17"
       }
     },
     "forefireapi/forefire": {
@@ -2093,6 +2160,20 @@
       "language": "Python",
       "release": null
     },
+    "hpi-sam/fuesim-digital": {
+      "name": "hpi-sam/fuesim-digital",
+      "stars": 27,
+      "pushed": "2027-01-01",
+      "created": "2021-11-08",
+      "archived": false,
+      "fork": false,
+      "license": "AGPL-3.0",
+      "language": "TypeScript",
+      "release": {
+        "tag": "v1.0.0-rc.3",
+        "date": "2026-10-04"
+      }
+    },
     "husky/husky": {
       "name": "husky/husky",
       "stars": 511,
@@ -2317,6 +2398,20 @@
       "license": "Apache-2.0",
       "language": "Python",
       "release": null
+    },
+    "jsbsim-team/jsbsim": {
+      "name": "JSBSim-Team/jsbsim",
+      "stars": 2439,
+      "pushed": "2027-01-01",
+      "created": "2017-12-17",
+      "archived": false,
+      "fork": false,
+      "license": "LGPL-2.1",
+      "language": "C++",
+      "release": {
+        "tag": "v1.3.3",
+        "date": "2026-10-16"
+      }
     },
     "junzis/pymodes": {
       "name": "junzis/pyModeS",
@@ -3546,6 +3641,20 @@
       "language": "C",
       "release": null
     },
+    "openboxes/openboxes": {
+      "name": "openboxes/openboxes",
+      "stars": 955,
+      "pushed": "2026-12-23",
+      "created": "2012-09-28",
+      "archived": false,
+      "fork": false,
+      "license": "EPL-1.0",
+      "language": "Groovy",
+      "release": {
+        "tag": "v0.9.9-hotfix1",
+        "date": "2026-11-21"
+      }
+    },
     "opencourant/opencourant": {
       "name": "OpenCourant/OpenCourant",
       "stars": 506,
@@ -3856,6 +3965,20 @@
         "date": "2026-12-16"
       }
     },
+    "openmdao/pycycle": {
+      "name": "OpenMDAO/pyCycle",
+      "stars": 224,
+      "pushed": "2026-12-22",
+      "created": "2019-08-12",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Python",
+      "release": {
+        "tag": "4.4.1",
+        "date": "2026-12-22"
+      }
+    },
     "openmodelica/openmodelica": {
       "name": "OpenModelica/OpenModelica",
       "stars": 1543,
@@ -3921,6 +4044,20 @@
       "release": {
         "tag": "openscad-2021.01",
         "date": "2021-02-07"
+      }
+    },
+    "opensim-org/opensim-core": {
+      "name": "opensim-org/opensim-core",
+      "stars": 1203,
+      "pushed": "2026-12-30",
+      "created": "2014-06-12",
+      "archived": false,
+      "fork": false,
+      "license": "Apache-2.0",
+      "language": "C++",
+      "release": {
+        "tag": "4.6",
+        "date": "2026-07-09"
       }
     },
     "openspace/openspace": {
@@ -4274,6 +4411,20 @@
       "language": "Jupyter Notebook",
       "release": null
     },
+    "projectchrono/chrono": {
+      "name": "projectchrono/chrono",
+      "stars": 3259,
+      "pushed": "2027-01-01",
+      "created": "2013-09-03",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "C++",
+      "release": {
+        "tag": "10.0.0",
+        "date": "2026-04-07"
+      }
+    },
     "prs-eth/ukraine-damage-mapping-tool": {
       "name": "prs-eth/ukraine-damage-mapping-tool",
       "stars": 51,
@@ -4375,6 +4526,20 @@
       "release": {
         "tag": "v1.1.0",
         "date": "2026-11-26"
+      }
+    },
+    "pybamm-team/pybamm": {
+      "name": "pybamm-team/PyBaMM",
+      "stars": 1777,
+      "pushed": "2026-12-31",
+      "created": "2018-10-31",
+      "archived": false,
+      "fork": false,
+      "license": "BSD-3-Clause",
+      "language": "Python",
+      "release": {
+        "tag": "pybamm-v26.12.1.0",
+        "date": "2026-12-18"
       }
     },
     "pypsa/pypsa": {
@@ -5813,6 +5978,20 @@
       "release": {
         "tag": "ckpt4",
         "date": "2025-06-04"
+      }
+    },
+    "xyce/xyce": {
+      "name": "Xyce/Xyce",
+      "stars": 213,
+      "pushed": "2026-12-07",
+      "created": "2019-05-09",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "C",
+      "release": {
+        "tag": "Release-7.10.0",
+        "date": "2025-07-21"
       }
     },
     "yamcs/yamcs": {

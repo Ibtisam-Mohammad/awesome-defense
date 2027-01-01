@@ -108,6 +108,10 @@
 
 ## Defence Industrial Base, Manufacturing, And Field Repair
 
+- [pyLife](https://github.com/boschresearch/pylife) - Bosch Python library for analysing mechanical fatigue, load histories and component life. `OSS`
+- [Xyce](https://github.com/Xyce/Xyce) - Sandia SPICE-compatible circuit simulator with parallel analysis and device-interface examples. `OSS`
+- [Eclipse Capella](https://github.com/eclipse-capella/capella) - Model-based systems engineering workbench for tracing functions, components and interfaces through Arcadia architecture views. `OSS`
+- [MIL-STD-810H](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=35978) - US military reference for tailoring environmental engineering and laboratory testing to equipment service conditions. `Standard`
 - [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Open-source parametric 3D CAD modeler for mechanical design, fixtures, parts, and engineering documentation. `OSS`
 - [OpenSCAD](https://github.com/openscad/openscad) - Script-based solid modeling CAD tool useful for reproducible parametric parts and fixtures. `Source-available`
 - [KiCad](https://gitlab.com/kicad/code/kicad) - Open-source electronics design automation suite for schematics, PCB layout, and manufacturing outputs. `OSS`
@@ -171,6 +175,8 @@
 
 ## Power, Propulsion, And Endurance Modeling
 
+- [pyCycle](https://github.com/OpenMDAO/pyCycle) - OpenMDAO library for modelling aircraft gas-turbine cycles and individual thermodynamic components. `OSS`
+- [PyBaMM](https://github.com/pybamm-team/PyBaMM) - Python library for electrochemical battery models, cell ageing and simulated operating cycles. `OSS`
 - [FAST-UAV](https://github.com/SizingLab/FAST-UAV) - Multidisciplinary drone sizing framework with analytical models for multirotor, fixed-wing, and quad-plane UAVs. `Source-available`
 - [FAST-OAD](https://github.com/fast-aircraft-design/FAST-OAD) - Open framework for rapid overall aircraft design and multidisciplinary analysis using OpenMDAO. `OSS`
 - [AeroSandbox](https://github.com/peterdsharpe/AeroSandbox) - Aircraft design optimization toolkit covering aerodynamics, propulsion, structures, and trajectory studies. `OSS` `Active`
@@ -274,6 +280,7 @@
 
 ## GPS-Denied Navigation, SLAM, And Terrain Mapping
 
+- [Kalibr](https://github.com/ethz-asl/kalibr) - Offline spatial and timing calibration tools for multi-camera and camera–IMU systems, documented in the OpenVINS workflow. `Source-available`
 - [WildNav](https://github.com/TIERS/wildnav) - GNSS-free drone localization by matching onboard imagery against georeferenced satellite maps. `OSS`
 - [GISNav](https://github.com/hmakelin/gisnav) - ROS2 map-based visual navigation for estimating drone position from camera imagery and onboard GIS maps. `OSS` `Archive`
 - [OpenREALM](https://github.com/laxnpander/OpenREALM) - Real-time aerial mapping pipeline using visual SLAM and 3D reconstruction for multirotor platforms. `OSS`
@@ -716,6 +723,8 @@
 
 ## Emergency Response, Search And Rescue, And Disaster Mapping
 
+- [FüSim Digital](https://github.com/hpi-sam/fuesim-digital) - Collaborative major-incident training simulator with exercise replay for emergency service leadership teams. `OSS`
+- [NIST Fire Dynamics Simulator](https://github.com/firemodels/fds) - NIST fire research software for studying heat and smoke transport with published verification and experimental comparison cases. `Source-available`
 - [SAREnv](https://github.com/namurproject/SAREnv) - Dataset and evaluation framework for UAV-based search-and-rescue algorithms, scenarios, metrics, and planners. `Source-available` `Dataset`
 - [SeaDronesSee](https://github.com/Ben93kie/SeaDronesSee) - Maritime search-and-rescue UAV vision benchmark with object detection, single-object tracking, and multi-object tracking tracks. `Source-available` `Dataset`
 - [AIR](https://github.com/Accenture/AIR) - Aerial Inspection RetinaNet framework for detecting visual clues in drone imagery during land search-and-rescue missions. `OSS` `Archive`
@@ -739,6 +748,8 @@
 
 ## Field Medical And Health Logistics
 
+- [OpenBoxes](https://github.com/openboxes/openboxes) - Medical supply chain software for warehouse inventory, stock expiry, shipment receipt and distribution. `OSS`
+- [OpenSim biomechanics](https://github.com/opensim-org/opensim-core) - Musculoskeletal modelling library used in published load-carriage and human-movement research. `OSS`
 - [OpenLMIS Reference Distribution](https://github.com/OpenLMIS/openlmis-ref-distro) - Authoritative deployable distribution of the health-commodity logistics platform used across more than 10,000 facilities in eight African geographies. `OSS` `Active`
 - [Bahmni](https://github.com/Bahmni) - Repository hub for the offline-capable electronic medical-record and hospital-management system deployed at more than 500 sites across over 50 countries. `Index` `Active`
 - [Glia Tourniquet](https://github.com/GliaX/tourniquet) - Open-source, field-deployed tourniquet design and test documentation for local production where medical supply chains are constrained. `OSS` `HW` `Active`
@@ -769,6 +780,8 @@
 
 ## High-Fidelity Simulation, Digital Twins, And Synthetic Data
 
+- [Project Chrono](https://github.com/projectchrono/chrono) - Multibody dynamics simulator with wheeled and tracked vehicle models, terrain interaction and tyre contact examples. `OSS`
+- [JSBSim](https://github.com/JSBSim-Team/jsbsim) - Flight dynamics library with XML aircraft models and documented integration with ArduPilot simulation. `OSS`
 - [SIMDIS SDK](https://github.com/USNavalResearchLaboratory/simdissdk) - Naval Research Laboratory C++ SDK for storing time-indexed scenario data and displaying track histories in 3D geospatial scenes. `Source-available`
 - [DARPA SubT Virtual Testbed](https://github.com/osrf/subt) - Historical Gazebo-based simulation worlds and scoring software for the DARPA Subterranean Challenge virtual competition. `OSS` `Archive`
 - [Project AirSim](https://github.com/iamaisim/ProjectAirSim) - Open-source evolution of AirSim for high-fidelity drone, robot, and autonomous-system simulation in Unreal Engine. `OSS` `Active`
@@ -817,6 +830,7 @@
 
 ## Maritime USVs And Naval Drone Operations
 
+- [Capytaine](https://github.com/capytaine/capytaine) - Python boundary-element solver for linear wave interaction with floating bodies, derived from NEMOH v2. `OSS`
 - [OpenCPN](https://github.com/OpenCPN/OpenCPN) - Open-source marine chartplotter and navigation system with electronic charts, GPS, AIS tracking, routing, alarms, and plugin support. `OSS` `Active`
 - [MOOS-IvP](https://github.com/moos-ivp/moos-ivp) - Open-source autonomy modules for robotic platforms, especially autonomous marine vehicles. `Source-available`
 - [Virtual RobotX](https://github.com/osrf/vrx) - Gazebo and ROS2 simulation environment for uncrewed surface vehicle autonomy and RobotX-style tasks. `OSS` `Active`
@@ -849,6 +863,11 @@
 
 ## Research Datasets
 
+- [SIPRI Arms Transfers Database](https://www.sipri.org/databases/armstransfers) - Historical estimates of international transfers of major conventional arms, with published methods and coverage limits. `Dataset`
+- [Correlates of War Arms Technology Data](https://correlatesofwar.org/data-sets/arms-technology-data-v1-0/) - Historical state-year adoption indicators for 31 categories of military technology from 1816 to 2023, with a versioned codebook. `Dataset`
+- [NIST AM Bench 2022 IN625 tensile data](https://doi.org/10.18434/mds2-2760) - Five measured stress and strain histories for additively manufactured IN625 specimens tested at two strain rates. `Dataset`
+- [NASA C-MAPSS turbofan degradation data](https://zenodo.org/records/15346912) - Four simulated turbofan degradation datasets with time histories and remaining-life labels for maintenance research. `Dataset`
+- [Naval propulsion condition monitoring](https://doi.org/10.24432/C5K31K) - Simulated steady-state frigate propulsion data with 16 sensor and operating features and two component degradation labels. `Dataset`
 - [ARL-SCOUT](https://github.com/USArmyResearchLab/ARL-SCOUT) - Multimodal corpus of human-guided robot exploration with dialogue, visual observations, maps and paired semantic annotations. `Dataset`
 - [Anti-UAV410](https://github.com/HwangBo94/Anti-UAV410) - Thermal infrared anti-UAV tracking benchmark. `Dataset`
 - [MMAUD](https://github.com/ntu-aris/MMAUD) - Multi-modal anti-UAV dataset. `Dataset`
