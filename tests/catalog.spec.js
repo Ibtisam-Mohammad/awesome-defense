@@ -2,6 +2,20 @@ import { expect, test } from "@playwright/test";
 
 const W1_SOURCES = 12;
 
+test("companion projects have one direct link in each resource record", async ({ page }) => {
+  const catalogue = await (await page.request.get("./catalog.json")).json();
+  for (const [name, label, repo] of [
+    ["MAGE Server", "MAGE Android", "ngageoint/mage-android"],
+    ["SAPIENT Middleware And Test Harness", "BSI Flex 335 v2 Test Harness", "dstl/BSI-Flex-335-v2-Test-Harness"],
+  ]) {
+    const resource = catalogue.resources.find((entry) => entry.name === name);
+    await page.goto("/?resource=" + resource.id);
+    const link = page.getByRole("dialog").getByRole("link", { name: label });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "https://github.com/" + repo);
+  }
+});
+
 test("loads the catalogue and exposes the curated source", async ({ page }) => {
   await page.goto("/");
 

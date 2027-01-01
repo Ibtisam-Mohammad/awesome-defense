@@ -697,6 +697,12 @@ def build_catalog(
             }
 
         resource = resources[canonical_url]
+        for label, url in re.findall(
+            r"\[([^\]]+)\]\((https://github\.com/[\w.-]+/[\w.-]+)\)", entry.description
+        ):
+            companions = resource.setdefault("companions", [])
+            if not any(link["url"] == url for link in companions):
+                companions.append({"name": label, "url": url})
         resource["appearances"].append(appearance)
         if entry.section == "Start Here":
             resource["featured"] = True

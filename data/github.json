@@ -405,6 +405,17 @@
         "date": "2026-09-24"
       }
     },
+    "ardupilot/webtools": {
+      "name": "ArduPilot/WebTools",
+      "stars": 70,
+      "pushed": "2026-12-19",
+      "created": "2023-05-22",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-3.0",
+      "language": "JavaScript",
+      "release": null
+    },
     "aredn/aredn": {
       "name": "aredn/aredn",
       "stars": 274,
@@ -1300,6 +1311,20 @@
         "date": "2016-01-29"
       }
     },
+    "dsgoficial/dsgtools": {
+      "name": "dsgoficial/DsgTools",
+      "stars": 65,
+      "pushed": "2026-12-31",
+      "created": "2014-10-10",
+      "archived": false,
+      "fork": false,
+      "license": "GPL-2.0",
+      "language": "Python",
+      "release": {
+        "tag": "5.4.1",
+        "date": "2026-12-15"
+      }
+    },
     "dss-extensions/opendssdirect.py": {
       "name": "dss-extensions/OpenDSSDirect.py",
       "stars": 121,
@@ -2089,6 +2114,20 @@
       "license": null,
       "language": "Python",
       "release": null
+    },
+    "hydrologicengineeringcenter/hec-fda": {
+      "name": "HydrologicEngineeringCenter/HEC-FDA",
+      "stars": 12,
+      "pushed": "2026-12-04",
+      "created": "2021-08-02",
+      "archived": false,
+      "fork": false,
+      "license": "0BSD",
+      "language": "C#",
+      "release": {
+        "tag": "v2.1.0",
+        "date": "2026-09-03"
+      }
     },
     "iamaisim/projectairsim": {
       "name": "iamaisim/ProjectAirSim",
@@ -3987,6 +4026,17 @@
       "language": "Roff",
       "release": null
     },
+    "osrf/subt": {
+      "name": "osrf/subt",
+      "stars": 375,
+      "pushed": "2024-05-07",
+      "created": "2020-04-09",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": null
+    },
     "osrf/vrx": {
       "name": "osrf/vrx",
       "stars": 783,
@@ -5193,6 +5243,20 @@
         "date": "2026-08-01"
       }
     },
+    "tak-product-center/atak-civ": {
+      "name": "TAK-Product-Center/atak-civ",
+      "stars": 327,
+      "pushed": "2026-02-06",
+      "created": "2025-10-24",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "Java",
+      "release": {
+        "tag": "5.5.1.8",
+        "date": "2025-10-28"
+      }
+    },
     "tak-product-center/server": {
       "name": "TAK-Product-Center/Server",
       "stars": 725,
@@ -5449,6 +5513,17 @@
         "date": "2021-03-05"
       }
     },
+    "usarmyresearchlab/arl-scout": {
+      "name": "USArmyResearchLab/ARL-SCOUT",
+      "stars": 10,
+      "pushed": "2026-06-26",
+      "created": "2023-12-01",
+      "archived": false,
+      "fork": false,
+      "license": "CC0-1.0",
+      "language": null,
+      "release": null
+    },
     "usepa/wntr": {
       "name": "USEPA/WNTR",
       "stars": 488,
@@ -5461,6 +5536,20 @@
       "release": {
         "tag": "1.5.0",
         "date": "2026-07-01"
+      }
+    },
+    "usnavalresearchlaboratory/simdissdk": {
+      "name": "USNavalResearchLaboratory/simdissdk",
+      "stars": 150,
+      "pushed": "2026-12-11",
+      "created": "2017-08-22",
+      "archived": false,
+      "fork": false,
+      "license": "NOASSERTION",
+      "language": "C++",
+      "release": {
+        "tag": "simdissdk-1.25",
+        "date": "2026-09-11"
       }
     },
     "usnavalresearchlaboratory/trackercomponentlibrary": {

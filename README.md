@@ -211,6 +211,7 @@
 
 ## Flight Logs, Telemetry Analytics, And Incident Review
 
+- [ArduPilot WebTools](https://github.com/ArduPilot/WebTools) - Browser-based ArduPilot log analysis tools for hardware inventories, configuration review and filter-response comparisons. `OSS`
 - [PX4 Flight Review](https://github.com/PX4/flight_review) - Web application for PX4 ULog flight-log upload, analysis, 3D review, and browser-based plotting. `OSS`
 - [pyulog](https://github.com/PX4/pyulog) - Python package and command-line tools for parsing, converting, and inspecting PX4 ULog files. `OSS`
 - [ulog_cpp](https://github.com/PX4/ulog_cpp) - C++17 ULog reader and writer library for streamed or immediate flight-log processing. `OSS`
@@ -461,7 +462,7 @@
 - [MMAUD](https://github.com/ntu-aris/MMAUD) - Multi-modal anti-UAV dataset combining multiple sensing modalities for miniature drone detection. `Dataset`
 - [SAPIENT Proto Files](https://github.com/dstl/SAPIENT-Proto-Files) - DSTL protocol buffer definitions for interoperable sensor, detection, and fusion-node messaging. `Source-available` `Standard`
 - [Apex SAPIENT Middleware](https://github.com/dstl/Apex-SAPIENT-Middleware) - Middleware implementation for routing, validating, filtering, archiving, and replaying SAPIENT messages. `Source-available` `Standard`
-- [SAPIENT Middleware And Test Harness](https://github.com/dstl/SAPIENT-Middleware-and-Test-Harness) - Legacy SAPIENT middleware and test harness retained for historical interoperability context; prefer Apex SAPIENT Middleware for current experiments. `Source-available` `Archive`
+- [SAPIENT Middleware And Test Harness](https://github.com/dstl/SAPIENT-Middleware-and-Test-Harness) - Archived SAPIENT middleware and test harness. Use the [BSI Flex 335 v2 Test Harness](https://github.com/dstl/BSI-Flex-335-v2-Test-Harness) for component compliance checks and Apex SAPIENT Middleware for message routing. `Source-available` `Archive`
 - [Stone Soup](https://github.com/dstl/Stone-Soup) - Target tracking, state-estimation, data-association, and sensor-fusion framework. `OSS`
 - [Tracker Component Library](https://github.com/USNavalResearchLaboratory/TrackerComponentLibrary) - U.S. NRL tracking, estimation, and sensor-fusion algorithm library. `Source-available`
 
@@ -530,6 +531,7 @@
 
 ## TAK, C2, And Situational Awareness
 
+- [ATAK-CIV](https://github.com/TAK-Product-Center/atak-civ) - Official Android Tactical Assault Kit civilian client source for mobile geospatial display and plugin integration. `OSS`
 - [TAK Server](https://github.com/TAK-Product-Center/Server) - Official TAK Server development repository. `Source-available`
 - [FreeTAKServer](https://github.com/FreeTAKTeam/FreeTakServer) - TAK-compatible situational awareness server. `OSS`
 - [OpenTAKServer](https://github.com/brian7704/OpenTAKServer) - Open-source TAK server for ATAK, iTAK, and WinTAK clients. `OSS`
@@ -571,7 +573,7 @@
 - [ws_uspace_control_room](https://github.com/manudelu/ws_uspace_control_room) - ROS2, PX4, MQTT, and AirSim/Unreal control room for coordinated UAV fleet management. `Source-available`
 - [Project Starling](https://github.com/StarlingUAS/ProjectStarling) - Containerized UAV simulation-to-reality infrastructure for single and multi-UAV systems. `Source-available` `Archive`
 - [ODINv2](https://github.com/syncpoint/ODINv2) - Offline-capable open-source tactical C2IS with mapping, Matrix collaboration, and military symbology. `OSS`
-- [MAGE Server](https://github.com/ngageoint/mage-server) - NGA Mobile Awareness GEOINT Environment server for field observation collection and situational awareness. `OSS`
+- [MAGE Server](https://github.com/ngageoint/mage-server) - NGA server for geotagged field reports and media. [MAGE Android](https://github.com/ngageoint/mage-android) supports offline layers and synchronises observations and attachments. `OSS`
 - [milsymbol](https://github.com/spatialillusions/milsymbol) - Military symbol renderer for operational graphics in shared pictures. `OSS`
 
 ## Field Communications And Mesh
@@ -659,6 +661,7 @@
 
 ## Geospatial Intelligence, Mapping, And Imagery
 
+- [DSG Tools](https://github.com/dsgoficial/DsgTools) - Brazilian Army QGIS plugin for cartographic production, structured geospatial databases and repeatable network and geometry checks. `OSS`
 - [OpenDroneMap](https://github.com/OpenDroneMap/ODM) - Command-line toolkit for drone imagery processing and reconstruction. `OSS`
 - [WebODM](https://github.com/WebODM/WebODM) - Web interface for processing aerial imagery. `OSS`
 - [DroneDB](https://github.com/DroneDB/DroneDB) - Open-source platform for geospatial data storage, visualization, and sharing. `OSS`
@@ -670,7 +673,7 @@
 - [GeoQ](https://github.com/ngageoint/geoq) - Historical NGA tasking and workflow platform for geographic event response. `OSS` `Archive`
 - [Hootenanny](https://github.com/ngageoint/hootenanny) - Geospatial conflation and data translation tools. `OSS`
 - [GeoPackage JS](https://github.com/ngageoint/geopackage-js) - JavaScript GeoPackage library. `OSS`
-- [MAGE Server](https://github.com/ngageoint/mage-server) - Mobile Awareness GEOINT Environment server. `OSS`
+- [MAGE Server](https://github.com/ngageoint/mage-server) - Server for sharing geotagged observations collected with [MAGE Android](https://github.com/ngageoint/mage-android), including photos and other attachments. `OSS`
 - [sarpy](https://github.com/ngageoint/sarpy) - Python tools for reading, writing, and processing SAR data. `OSS`
 - [MATLAB SAR](https://github.com/ngageoint/MATLAB_SAR) - MATLAB tools for synthetic aperture radar data. `OSS`
 - [QGIS](https://github.com/qgis/QGIS) - Free and open-source geographic information system for viewing, editing, analysis, and cartography. `OSS`
@@ -690,6 +693,7 @@
 
 ## Critical Infrastructure Protection And Damage Assessment
 
+- [HEC-FDA](https://github.com/HydrologicEngineeringCenter/HEC-FDA) - US Army Corps of Engineers software for estimating expected annual flood damage and uncertainty from hazard and exposure data. `OSS`
 - [Ukraine Damage Mapping Tool](https://github.com/prs-eth/ukraine-damage-mapping-tool) - Open-source tool for mapping war destruction in Ukraine using Sentinel-1 time series. `OSS`
 - [Open Access Damage Detection Using Sentinel-1](https://oballinger.github.io/PWTT/) - Open-access Sentinel-1 damage-detection platform and Battle Damage Dashboard resources. `Dataset`
 - [SKAI](https://github.com/google-research/skai) - Google Research tool for automatic building damage assessment from aerial imagery. `OSS`
@@ -761,10 +765,12 @@
 - [NETN-FOM](https://github.com/AMSP-04/NETN-FOM) - NATO Education and Training Network Federation Object Model artifacts. `Standard`
 - [Stone Soup](https://github.com/dstl/Stone-Soup) - DSTL framework for target tracking and state estimation research. `OSS`
 - [SAPIENT Proto Files](https://github.com/dstl/SAPIENT-Proto-Files) - DSTL protocol buffer definitions for SAPIENT sensor interoperability. `Source-available` `Standard`
-- [SAPIENT Middleware And Test Harness](https://github.com/dstl/SAPIENT-Middleware-and-Test-Harness) - Legacy SAPIENT middleware and test harness retained for historical interoperability context; prefer Apex SAPIENT Middleware for current experiments. `Source-available` `Archive`
+- [SAPIENT Middleware And Test Harness](https://github.com/dstl/SAPIENT-Middleware-and-Test-Harness) - Archived SAPIENT middleware and test harness. Use the [BSI Flex 335 v2 Test Harness](https://github.com/dstl/BSI-Flex-335-v2-Test-Harness) for component compliance checks and Apex SAPIENT Middleware for message routing. `Source-available` `Archive`
 
 ## High-Fidelity Simulation, Digital Twins, And Synthetic Data
 
+- [SIMDIS SDK](https://github.com/USNavalResearchLaboratory/simdissdk) - Naval Research Laboratory C++ SDK for storing time-indexed scenario data and displaying track histories in 3D geospatial scenes. `Source-available`
+- [DARPA SubT Virtual Testbed](https://github.com/osrf/subt) - Historical Gazebo-based simulation worlds and scoring software for the DARPA Subterranean Challenge virtual competition. `OSS` `Archive`
 - [Project AirSim](https://github.com/iamaisim/ProjectAirSim) - Open-source evolution of AirSim for high-fidelity drone, robot, and autonomous-system simulation in Unreal Engine. `OSS` `Active`
 - [AirSim](https://github.com/microsoft/AirSim) - Unreal/Unity simulator for drones, cars, autonomy research, PX4, ArduPilot, and synthetic-data generation. `Source-available` `Archive`
 - [Drone Colosseum](https://github.com/gist-ailab/drone-colosseum) - AirSim-derived open-source simulator for autonomous robotics on Unreal Engine 5 with PX4 and ArduPilot support. `Source-available` `Fork`
@@ -843,6 +849,7 @@
 
 ## Research Datasets
 
+- [ARL-SCOUT](https://github.com/USArmyResearchLab/ARL-SCOUT) - Multimodal corpus of human-guided robot exploration with dialogue, visual observations, maps and paired semantic annotations. `Dataset`
 - [Anti-UAV410](https://github.com/HwangBo94/Anti-UAV410) - Thermal infrared anti-UAV tracking benchmark. `Dataset`
 - [MMAUD](https://github.com/ntu-aris/MMAUD) - Multi-modal anti-UAV dataset. `Dataset`
 - [VisDrone Dataset](https://github.com/VisDrone/VisDrone-Dataset) - Aerial image and video object detection and tracking benchmark resources. `Dataset`

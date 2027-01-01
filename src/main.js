@@ -1710,6 +1710,11 @@ function renderResourceDialog(resource) {
         </div>
       </div>
       <p class="record-description">${escapeHtml(resource.description)}</p>
+      ${(resource.companions ?? []).map((link) => `
+        <p><a class="secondary-action" href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">
+          ${escapeHtml(link.name)} ${icon("external")}
+        </a></p>
+      `).join("")}
       <div class="record-actions">
         <a class="primary-action" href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer">
           Open project ${icon("external")}
